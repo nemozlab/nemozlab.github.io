@@ -11,6 +11,10 @@
     document.querySelector('.player-nav .design-link').setAttribute('aria-current', 'page');
     const variantLink = document.querySelector(`[data-design-link="${variant}"]`);
     variantLink.setAttribute('aria-current', 'page');
+    if (document.documentElement.dataset.artist === 'g-dragon') {
+      showArtistLP();
+      return;
+    }
     designCard.disabled = true;
     designCover.disabled = true;
     designCard.addEventListener('click', () => {
@@ -25,6 +29,45 @@
       designCover.textContent = open ? '커버 닫기' : '커버 열기';
       showDesignCover(open);
     });
+  }
+
+  function showArtistLP() {
+    const root = document.documentElement;
+    const view = document.querySelector('#artist-lp-view');
+    const frame = view.querySelector('iframe');
+    const heading = view.querySelector('.artist-lp-head');
+    const close = heading.querySelector('button');
+    const pageControls = document.querySelectorAll('.skip, .site-head, #title, .design-menu, .artist-options');
+    const mobile = matchMedia('(max-width: 730px), (max-height: 560px) and (pointer: coarse)');
+    const active = () => root.hasAttribute('data-lp-fullscreen');
+
+    function setFullscreen(open) {
+      if (open === active()) return;
+      root.toggleAttribute('data-lp-fullscreen', open);
+      heading.hidden = !open;
+      view.setAttribute('role', open ? 'dialog' : 'region');
+      if (open) view.setAttribute('aria-modal', 'true');
+      else view.removeAttribute('aria-modal');
+      for (const control of pageControls) control.inert = open;
+      if (open) close.focus({preventScroll: true});
+      else frame.focus({preventScroll: true});
+    }
+
+    document.querySelector('#artist-g-dragon-link').setAttribute('aria-current', 'page');
+    close.addEventListener('click', () => setFullscreen(false));
+    document.addEventListener('keydown', event => {
+      if (active() && event.key === 'Escape') setFullscreen(false);
+    });
+    mobile.addEventListener('change', () => {
+      if (!mobile.matches) setFullscreen(false);
+    });
+    window.addEventListener('message', event => {
+      if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+      if (event.data === 'nemoz-lp-open' && mobile.matches) setFullscreen(true);
+      if (event.data === 'nemoz-lp-close') setFullscreen(false);
+    });
+    view.hidden = false;
+    frame.src = frame.dataset.src;
   }
 
   const stage = document.querySelector('#demo-stage');

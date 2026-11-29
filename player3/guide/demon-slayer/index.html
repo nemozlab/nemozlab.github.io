@@ -16,7 +16,7 @@ header p,#operation-status,#decoration-status{margin:0;color:#536057}
 .viewport,.controls{border:1px solid #dfe5dd;background:#fff;border-radius:17px}
 .viewport{overflow:hidden}
 .view-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:12px 13px;border-bottom:1px solid #e6ebe4}
-#canvas-host{height:530px;position:relative;touch-action:none;background:linear-gradient(145deg,#e6ebe6,#f3f2ea)}
+#canvas-host{height:530px;position:relative;touch-action:none;background:radial-gradient(ellipse at 50% 30%,#f7f5ef,#e7e8e2 80%)}
 #canvas-host canvas{display:block;width:100%;height:100%;cursor:grab}
 #canvas-host:active canvas{cursor:grabbing}
 .controls{padding:17px;align-self:start}
@@ -31,7 +31,7 @@ button:disabled{opacity:.55;cursor:default}
 .slots{display:grid;grid-template-columns:1fr 1fr}
 .slots button{text-align:left}
 #operation-status,#decoration-status{font-size:13px;line-height:1.5}
-@media(max-width:770px){main{padding:17px 12px}.review{grid-template-columns:1fr}#canvas-host{height:380px}.controls{padding:13px}}
+@media(max-width:770px){main{padding:17px 12px}.review{grid-template-columns:1fr}#canvas-host{height:380px}.controls{padding:13px}button{min-height:44px}}
 </style>
 </head>
 <body>
@@ -99,8 +99,8 @@ const cardURL = "data:image/webp;base64,UklGRiYrBQBXRUJQVlA4IBorBQDwXw2dASoABgAE
   let yaw = .66, pitch = .45;
   const model = new THREE.Group();
   scene.add(model);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x819582,1.12));
-  for (const [color,intensity,pos] of [[0xfff6dd,1.2,[-95,100,120]],[0xd4ecd9,.66,[110,32,-60]]]) {
+  scene.add(new THREE.HemisphereLight(0xffffff,0xa8a096,1.05));
+  for (const [color,intensity,pos] of [[0xfff8ee,1.05,[-95,100,120]],[0xe4eced,.52,[110,32,-60]]]) {
     const light = new THREE.DirectionalLight(color,intensity);
     light.position.set(...pos);
     scene.add(light);
@@ -147,41 +147,73 @@ const cardURL = "data:image/webp;base64,UklGRiYrBQBXRUJQVlA4IBorBQDwXw2dASoABgAE
     return attach(parent,new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.12}),x,y,z);
   }
 
-  const outer=material('#a8bbab',.75);
-  const plate=material('#d1debf',.82);
-  const metal=material('#c9ae82',.56,.12);
-  const socketDark=material('#526252');
-  const sideTrim=material('#8b9e8d');
-  const charmBacking=['#835e56','#a0767b','#a47748','#827f77'].map(color=>material(color));
+  const outer=material('#8b998b',.72);
+  const plate=material('#d7cbb5',.85);
+  const metal=material('#ab9573',.59,.16);
+  const buttonMaterial=material('#c8bba0',.68);
+  const socketDark=material('#5b6258');
+  const socketRim=material('#b6ad99');
+  const sideTrim=material('#7f8a7d');
+  const charmBacking=['#896b61','#a58386','#b08c59','#86877e'].map(color=>material(color));
+  const wells=[[196,123,111],[182,122,137],[190,148,83],[113,146,141]];
   attach(model,roundedBox(64,64,64,3.9),outer);
   attach(model,roundedBox(59,59,2.5,1.15),plate,0,0,31.57);
-  attach(model,roundedBox(57,3.3,2.4,1.14),metal,0,26.4,32.1);
-  const name=canvasTexture(640,48,ink=>{
-    ink.fillStyle='#39473a';
-    ink.font='700 32px sans-serif';
+  const face=canvasTexture(700,700,ink=>{
+    const palette=ink.createLinearGradient(0,0,700,700);
+    palette.addColorStop(0,'#f5ecde');
+    palette.addColorStop(1,'#e8dfcd');
+    ink.fillStyle=palette;
+    ink.fillRect(0,0,700,700);
+    wells.forEach(([r,g,b],index)=>{
+      const x=index%2===0?12:366,y=index<2?104:403;
+      ink.fillStyle=`rgba(${r},${g},${b},.12)`;
+      ink.beginPath();
+      if(ink.roundRect)ink.roundRect(x,y,322,280,25);
+      else ink.rect(x,y,322,280);
+      ink.fill();
+    });
+    ink.strokeStyle='#b6aa96';
+    ink.lineWidth=1.5;
+    ink.beginPath();
+    ink.moveTo(27,77);
+    ink.lineTo(673,77);
+    ink.stroke();
+  });
+  decal(model,56.8,56.8,face,0,0,32.83);
+  const name=canvasTexture(640,50,ink=>{
+    ink.fillStyle='#363e36';
+    ink.font='750 34px sans-serif';
     ink.textAlign='left';
     ink.fillText('NEMOBi',10,34);
-    ink.font='600 24px sans-serif';
+    ink.font='650 28px sans-serif';
     ink.textAlign='right';
     ink.fillText('귀멸의 칼날',628,34);
   });
-  decal(model,53,3.16,name,0,26.4,33.34);
+  decal(model,52,4.2,name,0,25.1,32.865);
   const check=canvasTexture(320,320,ink=>{
-    ink.fillStyle='#a8baa5';
+    ink.fillStyle='#97a392';
     ink.fillRect(0,0,320,320);
     for(let row=0;row<6;row++) for(let col=0;col<6;col++){
-      if((row+col)%2===0){ink.fillStyle='#c0ceb5';ink.fillRect(col*54,row*54,54,54);}
+      if((row+col)%2===0){ink.fillStyle='#a4af9d';ink.fillRect(col*54,row*54,54,54);}
     }
   });
   const leftSkin=decal(model,58,52,check,-32.03,-1,0);
   leftSkin.rotation.y=-Math.PI/2;
-  const top=attach(model,roundedBox(55,1.3,29,.6),sideTrim,0,31.76,2);
-  top.position.y=32.0;
-  ['⏮','▶','⏭'].forEach((text,index)=>{
+  attach(model,roundedBox(46,.72,14,.75),sideTrim,0,32.1,2);
+  [0,1,2].forEach(index=>{
     const x=(index-1)*14;
-    attach(model,new THREE.CylinderGeometry(4.35,4.5,1.9,44),metal,x,33.28,2);
+    attach(model,new THREE.CylinderGeometry(4.35,4.5,1.9,44),buttonMaterial,x,33.28,2);
     const icon=canvasTexture(128,128,ink=>{
-      ink.fillStyle='#222e20';ink.font='700 53px sans-serif';ink.textAlign='center';ink.textBaseline='middle';ink.fillText(text,64,68);
+      ink.fillStyle='#42473c';
+      ink.translate(64,64);
+      if(index===0)ink.scale(-1,1);
+      ink.beginPath();
+      ink.moveTo(-19,-17);
+      ink.lineTo(13,0);
+      ink.lineTo(-19,17);
+      ink.closePath();
+      ink.fill();
+      if(index!==1)ink.fillRect(16,-17,6,34);
     });
     decal(model,7,7,icon,x,34.26,2).rotation.x=-Math.PI/2;
   });
@@ -200,7 +232,7 @@ const cardURL = "data:image/webp;base64,UklGRiYrBQBXRUJQVlA4IBorBQDwXw2dASoABgAE
 
   const names=['탄지로','네즈코','젠이츠','이노스케'];
   const positions=['왼쪽 위','오른쪽 위','왼쪽 아래','오른쪽 아래'];
-  const selectedSlots=[0,1,null,null];
+  const selectedSlots=[0,1,2,3];
   const slotMeshes=[];
   const pieces=[];
   let selected=0;
@@ -209,11 +241,9 @@ const cardURL = "data:image/webp;base64,UklGRiYrBQBXRUJQVlA4IBorBQDwXw2dASoABgAE
   const toolButtons=[...document.querySelectorAll('[data-character]')];
   for(let index=0;index<4;index++){
     const slot=new THREE.Group();
-    slot.position.set(index%2===0?-14:14,index<2?12.4:-13.2,32.87);
-    attach(slot,new THREE.CircleGeometry(7.38,56),material('#bacbb0'));
-    attach(slot,new THREE.RingGeometry(7.25,7.42,56),metal,0,0,.025);
-    attach(slot,new THREE.CircleGeometry(1.65,32),socketDark,0,0,.06);
-    attach(slot,new THREE.RingGeometry(1.65,1.97,32),metal,0,0,.075);
+    slot.position.set(index%2===0?-14.4:14.4,index<2?8.6:-14.6,32.87);
+    attach(slot,new THREE.CircleGeometry(1.72,32),socketDark,0,0,.06);
+    attach(slot,new THREE.RingGeometry(1.72,2.23,32),socketRim,0,0,.075);
     model.add(slot);
     slotMeshes.push(slot);
   }
@@ -323,6 +353,8 @@ const cardURL = "data:image/webp;base64,UklGRiYrBQBXRUJQVlA4IBorBQDwXw2dASoABgAE
     ink.fillStyle=grad;ink.fillRect(0,0,220,220);
   });
   const ground=decal(scene,117,117,shadow,0,-32.4,1);
+  ground.material.alphaTest=0;
+  ground.material.depthWrite=false;
   ground.rotation.x=-Math.PI/2;
   const views={angle:[.61,.46],front:[.01,.04],side:[1.25,.28],back:[3.11,.16]};
   function render(){

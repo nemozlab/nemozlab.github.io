@@ -520,17 +520,24 @@
       if (!response.ok) throw new Error('Could not load the model');
       return response.json();
     }
-    const [parts, controls, artwork, legacyFrontPrint] = await Promise.all([
+    const beatBlueCard = designMode && variant === 'basic';
+    const textures = new THREE.TextureLoader();
+    const [parts, controls, artwork, legacyFrontPrint, reverseArtwork] = await Promise.all([
       readParts('../parts.json'),
       readParts('control-parts.json'),
-      new THREE.TextureLoader().loadAsync('images/card.webp?v=mymy'),
-      new THREE.TextureLoader().loadAsync('images/basic-front-print.png?v=basic-design-markings'),
+      textures.loadAsync(beatBlueCard ? 'images/beat-blue-front.webp' : 'images/card.webp?v=mymy'),
+      textures.loadAsync('images/basic-front-print.png?v=basic-design-markings'),
+      beatBlueCard ? textures.loadAsync('images/beat-blue-back.webp') : null,
     ]);
     const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
     artwork.encoding = THREE.sRGBEncoding;
     artwork.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    if (reverseArtwork) {
+      reverseArtwork.encoding = artwork.encoding;
+      reverseArtwork.anisotropy = artwork.anisotropy;
+    }
 
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-58, 58, 43, -43, 1, 400);
@@ -720,14 +727,27 @@
     });
     cardGeometry.translate(0, 0, -cardThickness / 2);
     const positions = cardGeometry.getAttribute('position');
+    const normals = cardGeometry.getAttribute('normal');
     const uv = cardGeometry.getAttribute('uv');
     for (let i = 0; i < positions.count; i++) {
-      uv.setXY(i, positions.getX(i) / cardWidth + .5, positions.getY(i) / cardHeight + .5);
+      const x = positions.getX(i) / cardWidth + .5;
+      uv.setXY(i, reverseArtwork && normals.getZ(i) < -.5 ? 1 - x : x, positions.getY(i) / cardHeight + .5);
     }
-    const card = new THREE.Mesh(cardGeometry, [
+    const cardMaterials = [
       new THREE.MeshBasicMaterial({map: artwork}),
-      new THREE.MeshStandardMaterial({color: 0x3b2720, roughness: .92}),
-    ]);
+      new THREE.MeshStandardMaterial({color: beatBlueCard ? 0x283853 : 0x3b2720, roughness: .92}),
+    ];
+    if (reverseArtwork) {
+      // ExtrudeGeometry puts both caps in one group. Give each printed face its own texture.
+      const caps = cardGeometry.groups.find(group => group.materialIndex === 0);
+      const faceCount = caps.count / 2;
+      const backFirst = normals.getZ(caps.start) < 0;
+      caps.count = faceCount;
+      caps.materialIndex = backFirst ? 2 : 0;
+      cardGeometry.addGroup(caps.start + faceCount, faceCount, backFirst ? 0 : 2);
+      cardMaterials.push(new THREE.MeshBasicMaterial({map: reverseArtwork}));
+    }
+    const card = new THREE.Mesh(cardGeometry, cardMaterials);
     scene.add(card);
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

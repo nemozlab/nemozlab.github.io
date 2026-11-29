@@ -11,7 +11,7 @@ body{font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;color:#444;backg
 main{height:100%;display:flex;flex-direction:column}
 .view-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid #e4eaed}
 .mockup-label{margin:0 auto 0 0;color:#686868;font-size:13px}
-#canvas-host{position:relative;min-height:150px;flex:1 1 auto;touch-action:none;background:linear-gradient(145deg,#e9e9e2,#f3f1e9)}
+#canvas-host{position:relative;min-height:150px;flex:1 1 auto;touch-action:none;background:linear-gradient(145deg,#eaeae6,#f4f3ef)}
 #canvas-host canvas{display:block;width:100%;height:100%;cursor:grab}
 #canvas-host:active canvas{cursor:grabbing}
 button{min-height:40px;padding:6px 10px;color:#444;background:#fff;border:1px solid #e2e2e2;border-radius:8px;font:600 14px Pretendard,system-ui,sans-serif;cursor:pointer}
@@ -52,15 +52,15 @@ const atlasURL = "data:image/webp;base64,UklGRu6KEQBXRUJQVlA4TOKKEQAv5UQ5EY1QbCN
   let yaw = .66, pitch = .45;
   const model = new THREE.Group();
   scene.add(model);
-  scene.add(new THREE.HemisphereLight(0xffffff,0xa8a096,1.05));
-  for (const [color,intensity,pos] of [[0xfff8ee,1.05,[-95,100,120]],[0xe4eced,.52,[110,32,-60]]]) {
+  scene.add(new THREE.HemisphereLight(0xffffff,0xa29e94,1.03));
+  for (const [color,intensity,pos] of [[0xfffaf4,1.05,[-95,100,120]],[0xe7eeed,.5,[110,32,-60]]]) {
     const light = new THREE.DirectionalLight(color,intensity);
     light.position.set(...pos);
     scene.add(light);
   }
 
   function roundedBox(width,height,depth,radius){
-    const shape = new THREE.BoxGeometry(width,height,depth,12,12,12);
+    const shape = new THREE.BoxGeometry(width,height,depth,36,36,36);
     const position=shape.getAttribute('position');
     const normal=shape.getAttribute('normal');
     const base=new THREE.Vector3(), point=new THREE.Vector3(), direction=new THREE.Vector3();
@@ -100,34 +100,33 @@ const atlasURL = "data:image/webp;base64,UklGRu6KEQBXRUJQVlA4TOKKEQAv5UQ5EY1QbCN
     return attach(parent,new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.12}),x,y,z);
   }
 
-  const outer=material('#8b998b',.72);
-  const plate=material('#c3bdb2',.85);
-  const metal=material('#ab9573',.59,.16);
-  const buttonMaterial=material('#c8bba0',.68);
-  const socketDark=material('#5b6258');
-  const sideTrim=material('#7f8a7d');
-  const charmBacking=['#835e56','#a0767b','#a47748','#827f77'].map(color=>material(color));
-  attach(model,roundedBox(64,64,64,3.9),outer);
-  attach(model,roundedBox(59,59,2.5,1.15),plate,0,0,31.57);
-  attach(model,roundedBox(57,3.3,2.4,1.14),metal,0,26.4,32.1);
-  const name=canvasTexture(640,48,ink=>{
-    ink.fillStyle='#39473a';
-    ink.font='700 32px sans-serif';
+  const outer=material('#929a90',.68);
+  const plate=material('#c2c0b8',.79);
+  const metal=material('#a29c8e',.56,.14);
+  const buttonMaterial=material('#bdb8a9',.66);
+  const socketDark=material('#62655d');
+  const sideTrim=material('#848c81');
+  const charmBacking=['#664949','#635054','#786143','#665f58'].map(color=>material(color));
+  attach(model,roundedBox(64,64,64,3.2),outer);
+  attach(model,roundedBox(60,59,1.42,.6),plate,0,0,31.74);
+  const name=canvasTexture(600,45,ink=>{
+    ink.fillStyle='#51574f';
+    ink.font='600 26px sans-serif';
     ink.textAlign='left';
-    ink.fillText('NEMOBi',10,34);
+    ink.fillText('NEMOBi',12,32);
   });
-  decal(model,53,3.16,name,0,26.4,33.34);
-  attach(model,roundedBox(55,1.3,29,.6),sideTrim,0,32,2);
+  decal(model,51,3.2,name,0,25.45,32.47);
+  attach(model,roundedBox(44,.64,13,.32),sideTrim,0,32,2);
   for(let index=0;index<3;index++){
     const x=(index-1)*14;
-    attach(model,new THREE.CylinderGeometry(4.35,4.5,1.9,44),buttonMaterial,x,33.28,2);
+    attach(model,new THREE.CylinderGeometry(4.35,4.46,1.46,48),buttonMaterial,x,33,2);
     const icon=canvasTexture(128,128,ink=>{
       ink.fillStyle='#33382e';ink.translate(64,64);
       if(index===0)ink.scale(-1,1);
       ink.beginPath();ink.moveTo(-19,-17);ink.lineTo(13,0);ink.lineTo(-19,17);ink.closePath();ink.fill();
       if(index!==1)ink.fillRect(16,-17,6,34);
     });
-    decal(model,7,7,icon,x,34.26,2).rotation.x=-Math.PI/2;
+    decal(model,6.5,6.5,icon,x,33.76,2).rotation.x=-Math.PI/2;
   }
   attach(model,new THREE.SphereGeometry(.7,18,12),material('#b8beac'),25,32.1,12);
   attach(model,roundedBox(53,53,1.6,.75),plate,0,0,-31.72);
@@ -160,7 +159,7 @@ const atlasURL = "data:image/webp;base64,UklGRu6KEQBXRUJQVlA4TOKKEQAv5UQ5EY1QbCN
     return result;
   }
   function charm(tile,backingMaterial){
-    const size=19.6/Math.max(tile.width,tile.height);
+    const size=18.6/Math.max(tile.width,tile.height);
     const w=tile.width*size,h=tile.height*size,cx=tile.width/2,cy=tile.height/2;
     const pixels=tile.getContext('2d').getImageData(0,0,tile.width,tile.height).data;
     const outline=new THREE.Shape();
@@ -176,19 +175,17 @@ const atlasURL = "data:image/webp;base64,UklGRu6KEQBXRUJQVlA4TOKKEQAv5UQ5EY1QbCN
     }
     outline.closePath();
     const brand=new THREE.Group();
-    const backing=new THREE.ExtrudeGeometry(outline,{depth:1.75,bevelEnabled:true,bevelSize:.18,bevelThickness:.24,bevelSegments:2});
-    attach(brand,backing,backingMaterial,0,0,.48);
-    const peg=attach(brand,new THREE.CylinderGeometry(1.45,1.83,2,24),backingMaterial);
-    peg.rotation.x=Math.PI/2;
+    const backing=new THREE.ExtrudeGeometry(outline,{depth:.94,bevelEnabled:true,bevelSize:.09,bevelThickness:.12,bevelSegments:2});
+    attach(brand,backing,backingMaterial,0,0,.15);
     const map=new THREE.CanvasTexture(tile);
     map.encoding=THREE.sRGBEncoding;
-    decal(brand,w,h,map,0,0,2.49);
+    decal(brand,w,h,map,0,0,1.23);
     return brand;
   }
 
   const shadow=canvasTexture(220,220,ink=>{
     const grad=ink.createRadialGradient(110,110,12,110,110,105);
-    grad.addColorStop(0,'rgba(21,42,29,.34)');grad.addColorStop(1,'transparent');
+    grad.addColorStop(0,'rgba(35,38,34,.25)');grad.addColorStop(1,'transparent');
     ink.fillStyle=grad;ink.fillRect(0,0,220,220);
   });
   const ground=decal(scene,117,117,shadow,0,-32.4,1);
@@ -231,7 +228,7 @@ const atlasURL = "data:image/webp;base64,UklGRu6KEQBXRUJQVlA4TOKKEQAv5UQ5EY1QbCN
   atlas.onload=()=>{
     for(let index=0;index<charmBacking.length;index++){
       const piece=charm(tileArt(atlas,index),charmBacking[index]);
-      piece.position.set(index%2===0?-14:14,index<2?12.4:-13.2,32.87);
+      piece.position.set(index%2===0?-14:14,index<2?12.4:-13.2,32.47);
       model.add(piece);
     }
     render();

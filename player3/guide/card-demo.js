@@ -11,8 +11,8 @@
     document.querySelector('.player-nav .design-link').setAttribute('aria-current', 'page');
     const variantLink = document.querySelector(`[data-design-link="${variant}"]`);
     variantLink.setAttribute('aria-current', 'page');
-    if (document.documentElement.dataset.artist === 'g-dragon') {
-      showArtistLP();
+    if (document.documentElement.dataset.artist) {
+      showArtistPlayer(document.documentElement.dataset.artist);
       return;
     }
     designCard.disabled = true;
@@ -31,19 +31,21 @@
     });
   }
 
-  function showArtistLP() {
+  function showArtistPlayer(artist) {
     const root = document.documentElement;
-    const view = document.querySelector('#artist-lp-view');
+    const view = document.querySelector('#artist-player-view');
     const frame = view.querySelector('iframe');
-    const heading = view.querySelector('.artist-lp-head');
+    const heading = view.querySelector('.artist-player-head');
     const close = heading.querySelector('button');
+    const artistLink = document.querySelector(`[data-artist-player="${artist}"]`);
+    const label = artistLink.textContent;
     const pageControls = document.querySelectorAll('.skip, .site-head, #title, .design-menu, .artist-options');
     const mobile = matchMedia('(max-width: 730px), (max-height: 560px) and (pointer: coarse)');
-    const active = () => root.hasAttribute('data-lp-fullscreen');
+    const active = () => root.hasAttribute('data-artist-fullscreen');
 
     function setFullscreen(open) {
       if (open === active()) return;
-      root.toggleAttribute('data-lp-fullscreen', open);
+      root.toggleAttribute('data-artist-fullscreen', open);
       heading.hidden = !open;
       view.setAttribute('role', open ? 'dialog' : 'region');
       if (open) view.setAttribute('aria-modal', 'true');
@@ -53,7 +55,10 @@
       else frame.focus({preventScroll: true});
     }
 
-    document.querySelector('#artist-g-dragon-link').setAttribute('aria-current', 'page');
+    artistLink.setAttribute('aria-current', 'page');
+    heading.querySelector('strong').textContent = label;
+    view.setAttribute('aria-label', label);
+    frame.title = label + ' 3D 플레이어';
     close.addEventListener('click', () => setFullscreen(false));
     document.addEventListener('keydown', event => {
       if (active() && event.key === 'Escape') setFullscreen(false);
@@ -63,11 +68,11 @@
     });
     window.addEventListener('message', event => {
       if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
-      if (event.data === 'nemoz-lp-open' && mobile.matches) setFullscreen(true);
-      if (event.data === 'nemoz-lp-close') setFullscreen(false);
+      if (event.data === 'nemoz-artist-open' && mobile.matches) setFullscreen(true);
+      if (event.data === 'nemoz-artist-close') setFullscreen(false);
     });
     view.hidden = false;
-    frame.src = frame.dataset.src;
+    frame.src = artist === 'demon-slayer' ? './demon-slayer/player.html' : './g-dragon/';
   }
 
   const stage = document.querySelector('#demo-stage');

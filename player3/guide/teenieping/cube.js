@@ -5,6 +5,7 @@
   const viewButtons = [...document.querySelectorAll('[data-view]')];
   const reset = document.querySelector('#demo-reset');
   const auto = document.querySelector('#demo-auto');
+  const pieceToggle = document.querySelector('#demo-piece-toggle');
   const expand = document.querySelector('#cube-expand');
   const mobile = matchMedia('(max-width: 730px), (max-height: 560px) and (pointer: coarse)');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -229,7 +230,7 @@
     const beret = material('#284ea9');
     const iris = material('#57363a', .45);
     const blush = material('#efa09e');
-    const pedestal = mesh(doll, new THREE.CylinderGeometry(6.3, 6.7, 1.9, 48), white, 0, 32.1, 0);
+    const pedestal = mesh(cube, new THREE.CylinderGeometry(6.3, 6.7, 1.9, 48), white, 0, 32.1, -2);
     pedestal.receiveShadow = true;
     for (const side of [-1, 1]) {
       oval(doll, skin, side * 1.62, 34.2, .7, 1.55, 1.8, 2.0);
@@ -340,6 +341,13 @@
 
     for (const button of viewButtons) button.addEventListener('click', () => selectView(button.dataset.view));
     reset.addEventListener('click', () => selectView('home'));
+    pieceToggle.addEventListener('click', () => {
+      doll.visible = !doll.visible;
+      pieceToggle.setAttribute('aria-pressed', String(doll.visible));
+      pieceToggle.querySelector('[aria-hidden]').textContent = doll.visible ? 'ON' : 'OFF';
+      renderer.shadowMap.needsUpdate = true;
+      render();
+    });
     auto.addEventListener('click', () => {
       if (auto.getAttribute('aria-pressed') === 'true') {
         stop();
@@ -387,11 +395,11 @@
 
     new ResizeObserver(resize).observe(stage);
     resize();
-    for (const button of [...viewButtons, reset, auto]) button.disabled = false;
+    for (const button of [...viewButtons, reset, auto, pieceToggle]) button.disabled = false;
     canvas.addEventListener('webglcontextlost', () => {
       stop();
       error.hidden = false;
-      for (const button of [...viewButtons, reset, auto]) button.disabled = true;
+      for (const button of [...viewButtons, reset, auto, pieceToggle]) button.disabled = true;
     });
   }
 

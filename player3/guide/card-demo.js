@@ -874,15 +874,23 @@
     const cameraRight = new THREE.Vector3();
     const pieceRestMatrix = new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(pieceRest);
     const pieceClearance = 8;
+    const worldView = new THREE.Matrix4();
     const axis = new THREE.Vector3(1, 0, 0);
     const cardPosition = new THREE.Vector3();
-    const slide = new THREE.Vector3();
+    const liftedPosition = new THREE.Vector3();
+    const raisedDestination = new THREE.Vector3();
+    const liftEnd = .40;
+    const carryEnd = .76;
+    function phaseProgress(start, end) {
+      return THREE.MathUtils.smoothstep(cardOffset, start, end);
+    }
     function render() {
       hinge.rotation.x = coverAngle;
       skin.position.z = skinLift;
       placeCamera();
       camera.updateMatrixWorld(true);
       cardPosition.copy(slot).applyAxisAngle(axis, coverAngle).add(hinge.position);
+      let cardTilt = coverAngle;
       if (cardOffset > 0 && card.visible) {
         scene.updateMatrixWorld(true);
         findFrameBounds(camera.matrixWorldInverse, false);
@@ -891,11 +899,36 @@
         // Leave a gap to the right of the cabinet and open cover in the current view.
         cameraRight.setFromMatrixColumn(camera.matrixWorld, 0);
         stowedPosition.copy(pieceRest).addScaledVector(cameraRight, frameBounds.max.x + pieceClearance - meshBounds.min.x);
-        slide.set(0, 0, 23 * Math.sin(Math.PI * cardOffset)).applyAxisAngle(axis, coverAngle);
-        cardPosition.lerp(stowedPosition, cardOffset).add(slide);
+        findFrameBounds(worldView, false);
+        // If a rolled camera parks the piece over the cabinet in plan view, move it clear
+        // horizontally as well so the final descent still stays outside the cabinet.
+        if (cameraRight.z < -1e-6 &&
+            stowedPosition.x > frameBounds.min.x - halfWidth && stowedPosition.x < frameBounds.max.x + halfWidth &&
+            stowedPosition.y > frameBounds.min.y - cardThickness && stowedPosition.y < frameBounds.max.y + cardThickness) {
+          stowedPosition.x = cameraRight.x >= 0
+            ? frameBounds.max.x + halfWidth + pieceClearance
+            : frameBounds.min.x - halfWidth - pieceClearance;
+        }
+
+        const travelHeight = Math.max(stowedPosition.z, frameBounds.max.z + halfHeight + 4);
+        // First slide along the tilted holder, then carry the piece above the cabinet
+        // and lower it into its resting position. Reversing progress retraces the path.
+        const liftDistance = (travelHeight - cardPosition.z) / Math.cos(coverAngle);
+        liftedPosition.set(0, 0, liftDistance).applyAxisAngle(axis, coverAngle).add(cardPosition);
+        raisedDestination.copy(stowedPosition).setZ(travelHeight);
+        if (cardOffset <= liftEnd) {
+          cardPosition.lerp(liftedPosition, phaseProgress(0, liftEnd));
+        } else if (cardOffset <= carryEnd) {
+          const carry = phaseProgress(liftEnd, carryEnd);
+          cardPosition.lerpVectors(liftedPosition, raisedDestination, carry);
+          cardTilt *= 1 - carry;
+        } else {
+          cardPosition.lerpVectors(raisedDestination, stowedPosition, phaseProgress(carryEnd, 1));
+          cardTilt = 0;
+        }
       }
       card.position.copy(cardPosition);
-      card.rotation.x = Math.PI / 2 + coverAngle * (1 - cardOffset);
+      card.rotation.x = Math.PI / 2 + cardTilt;
       frameModel();
       renderer.render(scene, camera);
     }
@@ -909,9 +942,10 @@
         onComplete?.();
         return;
       }
+      const duration = cardOffset === targets[1] ? 460 : 760;
       const start = performance.now();
       function tick(now) {
-        const t = Math.min((now - start) / 460, 1);
+        const t = Math.min((now - start) / duration, 1);
         const ease = t * t * (3 - 2 * t);
         [coverAngle, cardOffset, skinLift] = from.map((value, i) => value + (targets[i] - value) * ease);
         render();
@@ -999,8 +1033,8 @@
     resize();
     update(step);
     if (designMode) {
-      function createDesignSticker() {
-        const sticker = new THREE.Mesh(new THREE.PlaneGeometry(53, 40), new THREE.MeshBasicMaterial());
+      function createDesignSticker(material = new THREE.MeshBasicMaterial()) {
+        const sticker = new THREE.Mesh(new THREE.PlaneGeometry(53, 40), material);
         sticker.rotation.x = Math.PI / 2;
         sticker.position.set(-1, 5.54, -1);
         scene.add(sticker);
@@ -1020,7 +1054,11 @@
         map.encoding = THREE.sRGBEncoding;
         return map;
       };
-      if (a2oMode) {
+      if (variant === 'basic') {
+        const stickerMaterial = shell.clone();
+        stickerMaterial.color.lerp(new THREE.Color(0xffffff), .08);
+        createDesignSticker(stickerMaterial);
+      } else if (a2oMode) {
         const sticker = createDesignSticker();
         // The original A2O SOUL prototype from the player introduction.
         const [wordmark, rearMark] = artistMarks;
@@ -1059,7 +1097,55 @@
         buttons.color.setStyle('#232428').convertSRGBToLinear();
         powerMaterial.color.copy(buttons.color);
         wheelMaterial.color.copy(buttons.color);
-        sticker.material.color.setStyle('#c5c7ca').convertSRGBToLinear();
+        sticker.material.map = canvasTexture(768, 580, ink => {
+          const {width, height} = ink.canvas;
+          const silver = ink.createLinearGradient(0, 0, width, height);
+          silver.addColorStop(0, '#475065');
+          silver.addColorStop(.48, '#697286');
+          silver.addColorStop(1, '#3c4358');
+          ink.fillStyle = silver;
+          ink.fillRect(0, 0, width, height);
+
+          ink.save();
+          ink.translate(width * .56, height * .46);
+          ink.rotate(-.42);
+          ink.scale(1, .35);
+          const haze = ink.createRadialGradient(0, 0, 16, 0, 0, width * .55);
+          haze.addColorStop(0, 'rgba(194, 204, 246, .48)');
+          haze.addColorStop(.58, 'rgba(151, 160, 227, .22)');
+          haze.addColorStop(1, 'rgba(151, 160, 227, 0)');
+          ink.fillStyle = haze;
+          ink.fillRect(-width, -height, 2 * width, 2 * height);
+          ink.restore();
+
+          const inks = ['#f8fbff', '#d6e6fb', '#b1b7ee'];
+          let seed = 23891;
+          const scatter = () => {
+            seed = seed * 48271 % 2147483647;
+            return seed / 2147483647;
+          };
+          for (let i = 0; i < 184; i++) {
+            const x = 12 + scatter() * (width - 24);
+            const drift = height * (.74 - .46 * x / width);
+            const y = i < 92 ? 12 + scatter() * (height - 24) : drift + (scatter() - .5) * 250;
+            ink.globalAlpha = .28 + scatter() * .64;
+            ink.fillStyle = inks[i % inks.length];
+            ink.beginPath();
+            ink.arc(x, y, 1.1 + scatter() ** 2 * 3.1, 0, Math.PI * 2);
+            ink.fill();
+          }
+          ink.globalAlpha = .88;
+          ink.fillStyle = '#f3f7ff';
+          for (const [x, y, r] of [[128, 182, 8], [243, 392, 6], [392, 274, 9], [558, 128, 7], [647, 362, 8]]) {
+            ink.beginPath();
+            ink.moveTo(x, y - r);
+            ink.quadraticCurveTo(x + 1, y - 1, x + r * .72, y);
+            ink.quadraticCurveTo(x + 1, y + 1, x, y + r);
+            ink.quadraticCurveTo(x - 1, y + 1, x - r * .72, y);
+            ink.quadraticCurveTo(x - 1, y - 1, x, y - r);
+            ink.fill();
+          }
+        });
         glass.color.setStyle('#e3e6e9').convertSRGBToLinear();
         glass.opacity = .16;
         card.material[1].color.setHex(0x212123);

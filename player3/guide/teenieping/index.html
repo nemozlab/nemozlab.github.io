@@ -20,13 +20,22 @@
       container-type: size;
     }
     .cube-photo {
-      width: min(100%, 100cqh);
+      /* Match the product scale and optical center of the neighboring LP viewer. */
+      width: min(71cqw, calc((100cqh - 88px) * .95));
+      transform: translateY(-28px);
       mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent),
         linear-gradient(transparent, black 4%, black 96%, transparent);
       mask-composite: intersect;
     }
     .cube-photo img { width: 100%; height: auto; }
+    .cube-photo img[data-photo="back"] { transform: scale(.97); }
     .cube-photo img[hidden] { display: none; }
+    @media (max-width: 420px) {
+      .cube-photo { transform: translateY(-36px); }
+    }
+    @media (max-width: 340px) {
+      .cube-photo { width: min(65cqw, calc((100cqh - 88px) * .95)); transform: translateY(-28px); }
+    }
   </style>
   <script defer src="views.js?v=two-photos"></script>
 </head>

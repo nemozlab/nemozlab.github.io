@@ -1107,8 +1107,10 @@
         const kidsPrintActive = {value: false};
         const popPrintActive = {value: false};
         const kidsOrnaments = new THREE.Group();
+        const ornamentRow = drawingLed.position.y;
         const flower = new THREE.Group();
-        flower.position.set(25.5, 15.2, 25.55);
+        flower.position.set(24.4, ornamentRow, 25.65);
+        flower.scale.set(1.43, 1.24, 1.28);
         const materialForFlower = color => new THREE.MeshStandardMaterial({
           color: new THREE.Color(color).convertSRGBToLinear(), roughness: .74,
         });
@@ -1152,9 +1154,11 @@
           bevelSegments: 12, curveSegments: 20,
         });
         cloudGeometry.rotateX(Math.PI / 2);
+        cloudGeometry.computeBoundingBox();
         const cloud = new THREE.Mesh(cloudGeometry,
           new THREE.MeshStandardMaterial({color: new THREE.Color('#dd8159').convertSRGBToLinear(), roughness: .71}));
-        cloud.position.set(-23.7, 10.7, 25.88);
+        const cloudDepthCenter = (cloudGeometry.boundingBox.min.y + cloudGeometry.boundingBox.max.y) / 2;
+        cloud.position.set(-24.4, ornamentRow - cloudDepthCenter, 25.88);
         printMark(cloud, 14, 8, [0, -3.13, 4.0], [Math.PI / 2, 0, 0], ink => {
           ink.fillStyle = '#b993cb';
           for (const x of [-3.8, 3.8]) {
@@ -1174,9 +1178,9 @@
         });
         kidsOrnaments.add(cloud);
         skin.add(kidsOrnaments);
-        const [kidsPattern, kidsRearArt, kidsEarth, popRear] = await Promise.all([
+        const [kidsPattern, kidsWrap, kidsEarth, popRear] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
-          loadPrint('images/kids-rear-characters.webp'),
+          loadPrint('images/kids-connected-print.webp'),
           loadPrint('images/kids-grille-earth-ink.webp'),
           loadPrint('images/pop-retro-rear.webp'),
         ]);
@@ -1217,7 +1221,6 @@
           }
           ink.restore();
         });
-        const rearArtwork = {value: kidsRearArt};
         const popFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
           const mark = document.createElement('canvas');
           mark.width = ink.canvas.width;
@@ -1254,7 +1257,8 @@
             shader.uniforms.lacquerPrint = lacquerPrint;
             shader.uniforms.kidsPrintActive = kidsPrintActive;
             shader.uniforms.popPrintActive = popPrintActive;
-            shader.uniforms.rearArtwork = rearArtwork;
+            shader.uniforms.rearArtwork = {value: popRear};
+            shader.uniforms.kidsWrap = {value: kidsWrap};
             shader.uniforms.kidsEarth = {value: kidsEarth};
             shader.uniforms.najeonInkActive = najeonInkActive;
             shader.uniforms.najeonPrintHeight = {value: najeonPrintHeight};
@@ -1271,6 +1275,7 @@
                 uniform bool kidsPrintActive;
                 uniform bool popPrintActive;
                 uniform sampler2D rearArtwork;
+                uniform sampler2D kidsWrap;
                 uniform sampler2D kidsEarth;
                 uniform float najeonInkActive;
                 uniform float najeonAspect;
@@ -1281,15 +1286,42 @@
                 }`)
               .replace('#include <color_fragment>', `#include <color_fragment>
                 vec3 axis = abs(printNormal);
-                if (kidsPrintActive || popPrintActive) {
+                if (kidsPrintActive) {
+                  vec2 point = printPosition.xz;
+                  float radius = length(point);
+                  bool rearBody = printPosition.y > 12.0 && printNormal.y > 0.0;
+                  bool raisedGrille = printPosition.y > 21.5 && radius <= 22.35;
+                  bool frontRim = printNormal.y < -0.12 && printPosition.y < 3.0;
+                  bool outsideEdge = abs(point.x) > 31.1 || abs(point.y) > 24.1;
+                  if (rearBody || raisedGrille || frontRim || outsideEdge) {
+                    // Unfold from the rear across every return. The whole model uses
+                    // the same print sheet and the bend never switches textures.
+                    vec2 foldPoint = vec2(-point.x, point.y);
+                    // The top skin sits above the rear cap. Register both levels
+                    // to the same folded edge so the artwork lines up at their joint.
+                    foldPoint.y = mix(foldPoint.y, 25.88, smoothstep(24.42, 24.85, foldPoint.y));
+                    vec2 edge = smoothstep(vec2(30.0, 23.2), vec2(32.35, 24.85), abs(foldPoint));
+                    float fromRear = max(0.0, 24.27 - printPosition.y);
+                    vec2 netPoint = foldPoint + sign(foldPoint) * edge * fromRear;
+                    if (rearBody || raisedGrille) {
+                      netPoint *= mix(.66, 1.0, smoothstep(13.4, 22.35, radius));
+                    }
+                    vec2 netUv = vec2(0.5) + netPoint / vec2(116.0, 104.0);
+                    vec3 inkColor = sRGBToLinear(texture2D(kidsWrap, netUv)).rgb;
+                    if (rearBody || raisedGrille) {
+                      vec2 earthUv = vec2(0.5) + foldPoint / 28.1;
+                      vec4 earthColor = sRGBToLinear(texture2D(kidsEarth, clamp(earthUv, 0.0, 1.0)));
+                      inkColor = mix(inkColor, earthColor.rgb, earthColor.a);
+                    }
+                    diffuseColor.rgb = inkColor;
+                  }
+                } else if (popPrintActive) {
                   bool rearBody = printPosition.y > 12.0 && printNormal.y > 0.0;
                   bool raisedGrille = printPosition.y > 21.5 && length(printPosition.xz) <= 22.35;
                   bool frontRim = printNormal.y < -0.12 && printPosition.y < 3.0;
                   bool outsideEdge = abs(printPosition.x) > 31.1 || abs(printPosition.z) > 24.1;
                   if (rearBody || raisedGrille || frontRim || outsideEdge) {
                     vec2 point = printPosition.xz;
-                    float radius = length(point);
-                    // Shift the print continuously over the curved edges, including their corners.
                     vec2 edge = smoothstep(vec2(30.0, 23.2), vec2(32.35, 25.45), abs(point));
                     float fromFront = max(0.0, printPosition.y - 0.4);
                     vec2 unfolded = point + sign(point) * edge * fromFront;
@@ -1297,14 +1329,7 @@
                     float rearWeight = raisedGrille ? 1.0 :
                       smoothstep(0.10, 0.83, printNormal.y) * smoothstep(12.0, 21.8, printPosition.y);
                     vec2 rearUv = vec2(-point.x / 64.95, point.y / 51.5);
-                    float artSpread = kidsPrintActive ? mix(0.72, 1.0, smoothstep(11.75, 22.35, radius)) : 1.0;
-                    vec3 rearColor = sRGBToLinear(texture2D(rearArtwork, vec2(0.5) + rearUv * artSpread)).rgb;
-                    if (kidsPrintActive) {
-                      // The globe has an opaque print interior and antialiasing at the silhouette only.
-                      vec2 earthUv = vec2(0.5) + vec2(-point.x, point.y) / 24.6;
-                      vec4 earthColor = sRGBToLinear(texture2D(kidsEarth, clamp(earthUv, 0.0, 1.0)));
-                      rearColor = mix(rearColor, earthColor.rgb, earthColor.a);
-                    }
+                    vec3 rearColor = sRGBToLinear(texture2D(rearArtwork, vec2(0.5) + rearUv)).rgb;
                     diffuseColor.rgb = mix(wrapColor, rearColor, rearWeight);
                   }
                 } else if (najeonInkActive > 0.5) {
@@ -1366,7 +1391,6 @@
           const pop = edition === 'pop';
           rearShell.geometry = najeon ? (flatRear ??= createFlatRear()) : raisedRear;
           const surface = {najeon: najeonArtwork, kids: kidsPattern, pop: popWrap}[edition];
-          rearArtwork.value = pop ? popRear : kidsRearArt;
           exteriorPrint.value = surface || najeonArtwork;
           lacquerPrint.value = najeon;
           kidsPrintActive.value = edition === 'kids';

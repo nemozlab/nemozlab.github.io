@@ -1,7 +1,7 @@
 {
  "name": "네모 플레이어 외관 금형",
  "short_name": "네모 금형",
- "start_url": "./",
+ "start_url": "./skin/",
  "scope": "./",
  "display": "fullscreen",
  "display_override": [

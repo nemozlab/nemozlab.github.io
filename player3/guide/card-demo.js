@@ -605,7 +605,8 @@
     const skinMaterial = shell.clone();
     const skin = mesh('16', skinMaterial);
     const rearShell = mesh('1', shell);
-    scene.add(mesh('0', shell), rearShell);
+    const frontShell = mesh('0', shell);
+    scene.add(frontShell, rearShell);
     scene.add(skin);
     scene.add(mesh('13', portMaterial));
     const buttons = new THREE.MeshStandardMaterial({color: 0xaab2ba, roughness: .94, side: THREE.DoubleSide});
@@ -1097,55 +1098,117 @@
         buttons.color.setStyle('#232428').convertSRGBToLinear();
         powerMaterial.color.copy(buttons.color);
         wheelMaterial.color.copy(buttons.color);
-        sticker.material.map = canvasTexture(768, 580, ink => {
+        // One print in cabinet coordinates, shared by the screw-hole liner and the fixed surround.
+        const printArea = new THREE.Vector4(-32.5, -25.8, 65, 43);
+        const constellation = canvasTexture(960, 636, ink => {
           const {width, height} = ink.canvas;
-          const silver = ink.createLinearGradient(0, 0, width, height);
-          silver.addColorStop(0, '#475065');
-          silver.addColorStop(.48, '#697286');
-          silver.addColorStop(1, '#3c4358');
-          ink.fillStyle = silver;
+          const night = ink.createLinearGradient(0, 0, width, height);
+          night.addColorStop(0, '#171d2b');
+          night.addColorStop(.53, '#252d43');
+          night.addColorStop(1, '#111622');
+          ink.fillStyle = night;
           ink.fillRect(0, 0, width, height);
 
-          ink.save();
-          ink.translate(width * .56, height * .46);
-          ink.rotate(-.42);
-          ink.scale(1, .35);
-          const haze = ink.createRadialGradient(0, 0, 16, 0, 0, width * .55);
-          haze.addColorStop(0, 'rgba(194, 204, 246, .48)');
-          haze.addColorStop(.58, 'rgba(151, 160, 227, .22)');
-          haze.addColorStop(1, 'rgba(151, 160, 227, 0)');
-          ink.fillStyle = haze;
-          ink.fillRect(-width, -height, 2 * width, 2 * height);
-          ink.restore();
+          const cx = 475, cy = 336;
+          const halo = ink.createRadialGradient(cx, cy, 9, cx, cy, 385);
+          halo.addColorStop(0, 'rgba(160, 179, 230, .33)');
+          halo.addColorStop(.52, 'rgba(115, 133, 198, .13)');
+          halo.addColorStop(1, 'rgba(115, 133, 198, 0)');
+          ink.fillStyle = halo;
+          ink.fillRect(0, 0, width, height);
 
-          const inks = ['#f8fbff', '#d6e6fb', '#b1b7ee'];
           let seed = 23891;
           const scatter = () => {
             seed = seed * 48271 % 2147483647;
             return seed / 2147483647;
           };
-          for (let i = 0; i < 184; i++) {
-            const x = 12 + scatter() * (width - 24);
-            const drift = height * (.74 - .46 * x / width);
-            const y = i < 92 ? 12 + scatter() * (height - 24) : drift + (scatter() - .5) * 250;
-            ink.globalAlpha = .28 + scatter() * .64;
-            ink.fillStyle = inks[i % inks.length];
+          for (let i = 0; i < 96; i++) {
+            ink.fillStyle = i % 3 === 0 ? '#bfcbf5' : '#f6faff';
+            ink.globalAlpha = .20 + scatter() * .52;
             ink.beginPath();
-            ink.arc(x, y, 1.1 + scatter() ** 2 * 3.1, 0, Math.PI * 2);
+            ink.arc(scatter() * width, scatter() * height, 1.3 + scatter() ** 2 * 2.6, 0, Math.PI * 2);
             ink.fill();
           }
-          ink.globalAlpha = .88;
-          ink.fillStyle = '#f3f7ff';
-          for (const [x, y, r] of [[128, 182, 8], [243, 392, 6], [392, 274, 9], [558, 128, 7], [647, 362, 8]]) {
+
+          ink.globalAlpha = 1;
+          ink.save();
+          ink.translate(cx, cy);
+          ink.rotate(-.29);
+          ink.lineCap = 'round';
+          const orbits = [
+            [102, 55, -.50, 1.73], [102, 55, 2.31, 4.73],
+            [169, 91, -1.78, .29], [169, 91, .86, 3.02],
+            [246, 135, -1.09, .88], [246, 135, 1.52, 3.60],
+            [334, 185, -1.87, -.21], [334, 185, .37, 2.34], [334, 185, 2.90, 3.73],
+            [435, 246, -.91, .63], [435, 246, 1.12, 3.15], [435, 246, 3.63, 4.30],
+          ];
+          for (const [rx, ry, start, end] of orbits) {
+            ink.strokeStyle = rx > 300 ? 'rgba(202, 221, 255, .45)' : 'rgba(224, 235, 255, .65)';
+            ink.lineWidth = rx > 300 ? 2.4 : 3;
             ink.beginPath();
-            ink.moveTo(x, y - r);
-            ink.quadraticCurveTo(x + 1, y - 1, x + r * .72, y);
-            ink.quadraticCurveTo(x + 1, y + 1, x, y + r);
-            ink.quadraticCurveTo(x - 1, y + 1, x - r * .72, y);
-            ink.quadraticCurveTo(x - 1, y - 1, x, y - r);
+            ink.ellipse(0, 0, rx, ry, 0, start, end);
+            ink.stroke();
+
+            ink.fillStyle = '#f2f6ff';
+            for (const angle of [start, (start + end) / 2, end]) {
+              ink.beginPath();
+              ink.arc(rx * Math.cos(angle), ry * Math.sin(angle), angle === start ? 5.8 : 3.8, 0, Math.PI * 2);
+              ink.fill();
+            }
+          }
+          ink.restore();
+
+          for (const [x, y, radius] of [[cx, cy, 36], [148, 171, 16], [286, 495, 17], [703, 136, 19], [821, 421, 17]]) {
+            const glow = ink.createRadialGradient(x, y, 1, x, y, radius * 1.5);
+            glow.addColorStop(0, 'rgba(216, 230, 255, .62)');
+            glow.addColorStop(1, 'rgba(216, 230, 255, 0)');
+            ink.fillStyle = glow;
+            ink.fillRect(x - 2 * radius, y - 2 * radius, 4 * radius, 4 * radius);
+            ink.fillStyle = '#fafdff';
+            ink.beginPath();
+            ink.moveTo(x, y - radius);
+            ink.quadraticCurveTo(x + 2, y - 2, x + radius * .76, y);
+            ink.quadraticCurveTo(x + 2, y + 2, x, y + radius);
+            ink.quadraticCurveTo(x - 2, y + 2, x - radius * .76, y);
+            ink.quadraticCurveTo(x - 2, y - 2, x, y - radius);
             ink.fill();
           }
         });
+        const {width, height} = sticker.geometry.parameters;
+        constellation.repeat.set(width / printArea.z, height / printArea.w);
+        constellation.offset.set(
+          (sticker.position.x - width / 2 - printArea.x) / printArea.z,
+          (sticker.position.z - height / 2 - printArea.y) / printArea.w,
+        );
+        sticker.material.map = constellation;
+
+        frontShell.material = shell.clone();
+        frontShell.material.onBeforeCompile = shader => {
+          shader.uniforms.constellation = {value: constellation};
+          shader.uniforms.printArea = {value: printArea};
+          const cabinetVaryings = 'varying vec3 cabinetPoint; varying vec3 cabinetNormal;';
+          shader.vertexShader = shader.vertexShader
+            .replace('#include <common>', `#include <common>\n${cabinetVaryings}`)
+            .replace('#include <begin_vertex>', '#include <begin_vertex>\ncabinetPoint = position; cabinetNormal = normal;');
+          shader.fragmentShader = shader.fragmentShader
+            .replace('#include <common>', `#include <common>
+              ${cabinetVaryings}
+              uniform sampler2D constellation;
+              uniform vec4 printArea;
+            `)
+            .replace('#include <tonemapping_fragment>', `
+              vec2 stickerUv = (cabinetPoint.xz - printArea.xy) / printArea.zw;
+              bool frontSurround = cabinetPoint.y < 9.35 &&
+                (abs(cabinetPoint.x) < 31.8 || cabinetPoint.x * cabinetNormal.x < 17.0);
+              if (frontSurround && all(greaterThanEqual(stickerUv, vec2(0.0))) &&
+                  all(lessThanEqual(stickerUv, vec2(1.0)))) {
+                vec3 ink = sRGBToLinear(texture2D(constellation, stickerUv)).rgb;
+                float face = max(0.0, -normalize(cabinetNormal).y);
+                gl_FragColor.rgb = ink * mix(.79, 1.0, face);
+              }
+              #include <tonemapping_fragment>
+            `);
+        };
         glass.color.setStyle('#e3e6e9').convertSRGBToLinear();
         glass.opacity = .16;
         card.material[1].color.setHex(0x212123);

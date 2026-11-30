@@ -612,28 +612,30 @@
       next: 'M 0.842 -0.777 C 0.804 -0.777 0.773 -0.746 0.773 -0.708 L 0.773 -0.005 L -0.393 -0.631 C -0.458 -0.666 -0.537 -0.618 -0.537 -0.544 L -0.537 0.718 C -0.537 0.792 -0.458 0.839 -0.393 0.804 L 0.773 0.179 L 0.773 0.881 C 0.773 0.919 0.804 0.950 0.842 0.950 C 0.880 0.950 0.911 0.919 0.911 0.881 L 0.911 -0.708 C 0.911 -0.746 0.880 -0.777 0.842 -0.777 Z',
     };
 
+    const buttonIconInk = new THREE.Color(0x3d4042).convertSRGBToLinear();
     function buttonIcon(type) {
       const artwork = document.createElement('canvas');
       artwork.width = artwork.height = 128;
       const ink = artwork.getContext('2d');
       ink.translate(64, 64);
       ink.scale(128 / 4.8, 128 / 4.8);
-      ink.fillStyle = '#3d4042';
+      ink.fillStyle = '#fff';
       ink.fill(new Path2D(buttonPrint[type]));
       const texture = new THREE.CanvasTexture(artwork);
       texture.encoding = THREE.sRGBEncoding;
       return new THREE.Mesh(
         new THREE.PlaneGeometry(4.8, 4.8),
-        new THREE.MeshBasicMaterial({map: texture, transparent: true, alphaTest: .3}),
+        new THREE.MeshBasicMaterial({map: texture, color: buttonIconInk, transparent: true, alphaTest: .3}),
       );
     }
     const trackActions = ['previous', 'play', 'next'];
-    for (const [index, type] of trackActions.entries()) {
+    const trackIcons = trackActions.map((type, index) => {
       const icon = buttonIcon(type);
       icon.position.set((index - 1) * 10.2, 9.6, 27.31);
       icon.userData.trackAction = type;
       scene.add(icon);
-    }
+      return icon;
+    });
 
 
     function printMark(parent, width, height, position, rotation, paint) {
@@ -1184,21 +1186,27 @@
           ink.scale(10, 10);
           ink.fillStyle = '#f8d831';
           ink.fillRect(0, 0, 116, 104);
-          ink.fillStyle = '#bd271f';
-          for (let y = 0; y < 104; y += 1.6) {
-            for (let x = (Math.round(y / 1.6) % 2) * .8; x < 116; x += 1.6) {
+          const dotSpacing = 1.16;
+          function paintHalftone(color, radius) {
+            ink.fillStyle = color;
+            for (let row = 0; row * dotSpacing < 104; row++) {
+              const y = row * dotSpacing;
               ink.beginPath();
-              ink.arc(x, y, .26, 0, Math.PI * 2);
+              for (let x = (row % 2) * dotSpacing / 2; x < 116; x += dotSpacing) {
+                ink.moveTo(x + radius, y);
+                ink.arc(x, y, radius, 0, Math.PI * 2);
+              }
               ink.fill();
             }
           }
+          paintHalftone('#bd271f', .19);
 
           const bands = [
-            ['#171413', 'M -4 58 C 28 37 48 8 92 0 L 118 0 C 72 16 51 40 -4 68 Z'],
-            ['#f9e2b6', 'M -4 63 C 39 42 59 20 99 11 C 81 28 66 45 63 62 C 37 76 18 86 -4 89 Z'],
-            ['#181413', 'M 55 105 C 73 74 77 36 119 12 L 119 23 C 86 46 81 90 69 105 Z'],
+            ['#171413', 'M -4 58 C 28 37 48 8 92 0 L 112 -3 C 71 6 48 26 27 46 C 17 54 7 60 -4 66 Z'],
+            ['#f9e2b6', 'M -4 66 C 7 60 17 54 27 46 C 48 26 71 6 112 -3 C 81 28 66 45 63 62 C 37 76 18 86 -4 89 Z'],
+            ['#181413', 'M 59 105 C 77 75 80 39 119 16 L 119 23 C 86 46 81 90 69 105 Z'],
             ['#df3026', 'M 63 105 C 81 75 84 42 119 20 L 119 74 C 98 77 89 99 86 105 Z'],
-            ['#171413', 'M 77 105 C 93 84 94 64 119 52 L 119 57 C 98 72 98 89 88 105 Z'],
+            ['#171413', 'M 80 105 C 96 84 97 66 119 53 L 119 57 C 98 72 98 89 87 105 Z'],
           ];
           for (const [color, path] of bands) {
             ink.fillStyle = color;
@@ -1207,14 +1215,7 @@
 
           ink.save();
           ink.clip(new Path2D(bands[1][1]));
-          ink.fillStyle = '#c5392b';
-          for (let y = 12; y < 90; y += 1.6) {
-            for (let x = (Math.round(y / 1.6) % 2) * .8; x < 100; x += 1.6) {
-              ink.beginPath();
-              ink.arc(x, y, .23, 0, Math.PI * 2);
-              ink.fill();
-            }
-          }
+          paintHalftone('#c5392b', .17);
           ink.restore();
         });
         const rearArtwork = {value: kidsRearArt};
@@ -1357,6 +1358,11 @@
           material.needsUpdate = true;
         }
         const editionMarks = {kids: kidsFrontMark, pop: popFrontMark, najeon: najeonFront};
+<<<<<<< Updated upstream
+=======
+        const popButtonIconInk = new THREE.Color(0xfff3d7).convertSRGBToLinear();
+        setCardAttached(true);
+>>>>>>> Stashed changes
         function applyPalette(selected) {
           selected.dataset.palette.split(',').forEach((hex, index) => {
             materials[index].color.setStyle(`#${hex}`).convertSRGBToLinear();
@@ -1364,6 +1370,7 @@
           const edition = selected.dataset.windowArt;
           const najeon = edition === 'najeon';
           const pop = edition === 'pop';
+          for (const icon of trackIcons) icon.material.color.copy(pop ? popButtonIconInk : buttonIconInk);
           rearShell.geometry = najeon ? (flatRear ??= createFlatRear()) : raisedRear;
           const surface = {najeon: najeonArtwork, kids: kidsPattern, pop: popWrap}[edition];
           rearArtwork.value = pop ? popRear : kidsRearArt;

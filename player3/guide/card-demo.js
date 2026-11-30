@@ -56,7 +56,7 @@
 
     heading.querySelector('strong').textContent = label;
     view.setAttribute('aria-label', label);
-    frame.title = label + ' 3D 플레이어';
+    frame.title = label + (artist === 'teenieping' ? ' 이미지 뷰어' : ' 3D 플레이어');
     close.addEventListener('click', () => setFullscreen(false));
     document.addEventListener('keydown', event => {
       if (active() && event.key === 'Escape') setFullscreen(false);
@@ -70,7 +70,7 @@
       if (event.data === 'nemoz-artist-close') setFullscreen(false);
     });
     view.hidden = false;
-    frame.src = artist === 'teenieping' ? './teenieping/' : './g-dragon/';
+    frame.src = artist === 'teenieping' ? './teenieping/?v=two-photos' : './g-dragon/';
   }
 
   const stage = document.querySelector('#demo-stage');

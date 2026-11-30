@@ -79,6 +79,7 @@
   const photo = preview.querySelector('.demo-product');
   const looseCard = stage.querySelector('.demo-loose-card');
   const next = document.querySelector('#demo-next');
+  const pieceToggle = document.querySelector('#demo-piece-toggle');
   const stepLabel = next.querySelector('.step-label');
   const reset = document.querySelector('#demo-reset');
   const auto = document.querySelector('#demo-auto');
@@ -790,9 +791,10 @@
     let aspect = 1;
     let desktopHeightRatio = 1;
 
-    function findFrameBounds(cameraView) {
+    function findFrameBounds(cameraView, includeCard = true) {
       frameBounds.makeEmpty();
       for (const mesh of modelMeshes) {
+        if (mesh === card && (!includeCard || !card.visible)) continue;
         viewMatrix.multiplyMatrices(cameraView, mesh.matrixWorld);
         meshBounds.copy(mesh.geometry.boundingBox).applyMatrix4(viewMatrix);
         frameBounds.union(meshBounds);
@@ -801,14 +803,19 @@
 
     function frameModel() {
       scene.updateMatrixWorld(true);
-      camera.updateMatrixWorld(true);
-      // Use the default angle for scale and the current angle for centering.
-      findFrameBounds(homeViewMatrix);
+      // Keep the usual scale unless the detached piece needs more room at the current angle.
+      findFrameBounds(homeViewMatrix, cardOffset === 0);
       frameBounds.getSize(frameSize);
-      const fitHeight = Math.max(62, frameSize.y / .88, frameSize.x / (.9 * aspect * desktopHeightRatio));
+      let {x: width, y: heightNeeded} = frameSize;
+      findFrameBounds(camera.matrixWorldInverse);
+      if (cardOffset > 0 && card.visible) {
+        frameBounds.getSize(frameSize);
+        width = Math.max(width, frameSize.x);
+        heightNeeded = Math.max(heightNeeded, frameSize.y);
+      }
+      const fitHeight = Math.max(62, heightNeeded / .88, width / (.9 * aspect * desktopHeightRatio));
       const height = mobileViewer.matches && !fullscreen.open ? fitHeight / .68 : fitHeight * desktopHeightRatio;
 
-      findFrameBounds(camera.matrixWorldInverse);
       frameBounds.getCenter(frameCenter);
       const centerX = frameCenter.x + panOffset.x;
       const centerY = frameCenter.y + panOffset.y;
@@ -861,18 +868,33 @@
       cameraFrame = requestAnimationFrame(tick);
     }
     const slot = new THREE.Vector3(0, 2.6, -.85).sub(hinge.position);
-    const stowedPosition = new THREE.Vector3(65, -19, 6);
+    const pieceRest = new THREE.Vector3(0, -19, 6);
+    const stowedPosition = new THREE.Vector3();
+    const cameraRight = new THREE.Vector3();
+    const pieceRestMatrix = new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(pieceRest);
+    const pieceClearance = 8;
     const axis = new THREE.Vector3(1, 0, 0);
     const cardPosition = new THREE.Vector3();
     const slide = new THREE.Vector3();
     function render() {
       hinge.rotation.x = coverAngle;
-      cardPosition.copy(slot).applyAxisAngle(axis, coverAngle).add(hinge.position);
-      slide.set(0, 0, 23 * Math.sin(Math.PI * cardOffset)).applyAxisAngle(axis, coverAngle);
-      card.position.copy(cardPosition).lerp(stowedPosition, cardOffset).add(slide);
-      card.rotation.x = Math.PI / 2 + coverAngle * (1 - cardOffset);
       skin.position.z = skinLift;
       placeCamera();
+      camera.updateMatrixWorld(true);
+      cardPosition.copy(slot).applyAxisAngle(axis, coverAngle).add(hinge.position);
+      if (cardOffset > 0 && card.visible) {
+        scene.updateMatrixWorld(true);
+        findFrameBounds(camera.matrixWorldInverse, false);
+        viewMatrix.multiplyMatrices(camera.matrixWorldInverse, pieceRestMatrix);
+        meshBounds.copy(cardGeometry.boundingBox).applyMatrix4(viewMatrix);
+        // Leave a gap to the right of the cabinet and open cover in the current view.
+        cameraRight.setFromMatrixColumn(camera.matrixWorld, 0);
+        stowedPosition.copy(pieceRest).addScaledVector(cameraRight, frameBounds.max.x + pieceClearance - meshBounds.min.x);
+        slide.set(0, 0, 23 * Math.sin(Math.PI * cardOffset)).applyAxisAngle(axis, coverAngle);
+        cardPosition.lerp(stowedPosition, cardOffset).add(slide);
+      }
+      card.position.copy(cardPosition);
+      card.rotation.x = Math.PI / 2 + coverAngle * (1 - cardOffset);
       frameModel();
       renderer.render(scene, camera);
     }
@@ -946,7 +968,7 @@
       const bounds = canvas.getBoundingClientRect();
       mouse.set(2 * (event.clientX - bounds.left) / bounds.width - 1, 1 - 2 * (event.clientY - bounds.top) / bounds.height);
       ray.setFromCamera(mouse, camera);
-      const hit = ray.intersectObjects(modelMeshes, false)[0];
+      const hit = ray.intersectObjects(modelMeshes, false).find(({object}) => object.visible);
       if (!hit) return;
       if (hit.object === trackButtons) {
         return trackActions[THREE.MathUtils.clamp(Math.round(hit.point.x / 10.2) + 1, 0, 2)];
@@ -1479,6 +1501,7 @@
       selectModelView = toggleModelSkin = resetSkin = rotateModel = pickModelPart = cardNeedsStowing = null;
       stage.classList.remove('has-model');
       skinPanel.hidden = true;
+      pieceToggle.hidden = true;
       canvas.hidden = true;
       showPhotoPreview();
       selectView('home');
@@ -1488,6 +1511,13 @@
     stage.disabled = false;
     canvas.hidden = false;
     preview.hidden = true;
+    pieceToggle.hidden = false;
+    pieceToggle.addEventListener('click', () => {
+      card.visible = !card.visible;
+      pieceToggle.setAttribute('aria-pressed', String(card.visible));
+      pieceToggle.querySelector('span').textContent = card.visible ? 'ON' : 'OFF';
+      render();
+    });
     syncControls();
   }
 

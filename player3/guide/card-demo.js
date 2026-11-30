@@ -1187,10 +1187,11 @@
         });
         kidsOrnaments.add(cloud);
         skin.add(kidsOrnaments);
-        const [kidsPattern, kidsWrap, kidsEarth, popRear] = await Promise.all([
+        const [kidsPattern, kidsWrap, kidsEarth, kidsInterior, popRear] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
           loadPrint('images/kids-connected-print-bloom.webp'),
           loadPrint('images/kids-grille-earth-ink.webp'),
+          loadPrint('images/kids-interior-garden.webp'),
           loadPrint('images/pop-retro-rear.webp'),
         ]);
         const popWrap = canvasTexture(1160, 1040, ink => {
@@ -1416,6 +1417,7 @@
           material.needsUpdate = true;
         }
         const editionMarks = {kids: kidsFrontMark, pop: popFrontMark, najeon: najeonFront};
+        const interiorArtwork = {kids: kidsInterior, pop: popFrame};
         const popButtonIconInk = new THREE.Color(0xfff3d7).convertSRGBToLinear();
         function applyPalette(selected) {
           selected.dataset.palette.split(',').forEach((hex, index) => {
@@ -1433,12 +1435,14 @@
           kidsOrnaments.visible = kidsPrintActive.value;
           popPrintActive.value = pop;
           najeonInkActive.value = Number(Boolean(surface) && !pop);
-          const frame = pop ? popFrame : null;
+          const frame = interiorArtwork[edition] || null;
           if (sticker.material.map !== frame) {
             sticker.material.map = frame;
             sticker.material.needsUpdate = true;
           }
-          sticker.material.color.setStyle(`#${selected.dataset.stickerColor}`).convertSRGBToLinear();
+          sticker.material.color
+            .setStyle(kidsPrintActive.value ? '#ffffff' : `#${selected.dataset.stickerColor}`)
+            .convertSRGBToLinear();
           wheelMaterial.color.setHex(pop ? 0x221c1b : 0xa5a9ae);
           frontMark.material.map = editionMarks[edition] || frontPrint;
           markGeneralOption(selected);

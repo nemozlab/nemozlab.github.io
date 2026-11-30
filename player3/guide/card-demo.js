@@ -2,10 +2,6 @@
   const designMode = document.documentElement.classList.contains('player-design');
   const variant = document.documentElement.dataset.design;
   const a2oMode = designMode && variant === 'artist' && !document.documentElement.dataset.artist;
-  const designCard = document.querySelector('#design-card');
-  const designCover = document.querySelector("#design-cover");
-  let showDesignCard;
-  let showDesignCover;
   if (designMode) {
     document.querySelector('#title').textContent = '네모 플레이어 디자인';
     document.querySelector('.player-nav .guide-link').removeAttribute('aria-current');
@@ -16,18 +12,6 @@
       showArtistPlayer(document.documentElement.dataset.artist);
       return;
     }
-    designCard.disabled = true;
-    designCover.disabled = true;
-    designCard.addEventListener('click', () => {
-      const attached = designCard.getAttribute('aria-pressed') !== 'true';
-      showDesignCard(attached);
-    });
-    designCover.addEventListener('click', () => {
-      const open = designCover.getAttribute('aria-pressed') !== 'true';
-      designCover.setAttribute('aria-pressed', String(open));
-      designCover.textContent = open ? '커버 닫기' : '커버 열기';
-      showDesignCover(open);
-    });
   }
 
   function showArtistPlayer(artist) {
@@ -95,7 +79,7 @@
     {src: 'audio/yongyong-orange-sunny-angel-demo.mp3', label: '용용 · 오렌지 태양을 삼킨 천사 · 30초'},
     {src: 'audio/yongyong-rainy-night-demo.mp3', label: '용용 · 밤비 : Rainy night · 30초'},
   ];
-  if (!designMode) audio.src = tracks[0].src;
+  if (tracks.length) audio.src = tracks[0].src;
   let trackIndex = 0;
   const viewMenu = document.querySelector('.demo-views');
   const viewButtons = [...viewMenu.querySelectorAll('[data-view]')];
@@ -104,7 +88,7 @@
   const expand = document.querySelector('#demo-expand');
   const closeFullscreen = document.querySelector('#demo-fullscreen-close');
   const mobileFullscreen = matchMedia('(max-width: 730px), (max-height: 560px) and (pointer: coarse)');
-  const supportsFullscreen = (!designMode || a2oMode) && typeof fullscreen.showModal === 'function';
+  const supportsFullscreen = typeof fullscreen.showModal === 'function';
   let fullscreenTrigger;
   let fullscreenScrollTop;
   const skinPanel = document.querySelector('.demo-skin');
@@ -176,11 +160,12 @@
   }
 
   function canPlay() {
-    return tracks.length > 0 && !transitioning && (step === 0 || step === steps.length);
+    return tracks.length > 0 && (!designMode || drawModel) && !transitioning && (step === 0 || step === steps.length);
   }
 
   function syncControls() {
-    if (a2oMode) {
+    if (designMode) {
+      stage.disabled = !drawModel;
       next.disabled = reset.disabled = auto.disabled = !drawModel;
       for (const button of viewButtons) button.disabled = !drawModel;
     }
@@ -230,9 +215,9 @@
       stepLabel.textContent = `${step + 1}. ${action}`;
       next.setAttribute('aria-label', stepLabel.textContent);
     }
-    stage.setAttribute('aria-label', designMode ? '네모 플레이어 디자인 3D 모델' : action);
+    stage.setAttribute('aria-label', a2oMode ? '네모 플레이어 디자인 3D 모델' : action);
     stage.dataset.step = step;
-    if (!drawModel && !a2oMode) {
+    if (!drawModel && !designMode) {
       const image = step === 2 ? 'cad-demo-open-empty.webp?v=rounded-card' :
         step === 1 || step === 3 ? 'cad-cover-open.webp?v=rounded-card' : 'cad-home-45.webp';
       photo.src = 'images/' + (photoViews[activeView] || image);
@@ -258,7 +243,7 @@
   }
 
   function advance() {
-    if (transitioning || (a2oMode && !drawModel)) return;
+    if (transitioning || (designMode && !drawModel)) return;
     if (activeView !== 'home' && !drawModel) selectView('home');
     if (step === steps.length) {
       pausePlayback();
@@ -334,7 +319,6 @@
   skinToggle.addEventListener('click', toggleSkin);
   stage.addEventListener('dragstart', event => event.preventDefault());
   stage.addEventListener('click', event => {
-    if (designMode && !a2oMode) return;
     const keyboard = event.detail === 0;
     const wasDragged = dragged;
     dragged = false;
@@ -514,7 +498,7 @@
   }
 
   for (const event of ['playing', 'pause', 'ended']) audio.addEventListener(event, show);
-  stage.disabled = a2oMode;
+  if (!designMode) stage.disabled = false;
   next.hidden = reset.hidden = auto.hidden = playback.hidden = false;
   show();
 
@@ -524,15 +508,12 @@
       if (!response.ok) throw new Error('Could not load the model');
       return response.json();
     }
-    const beatBlueCard = designMode && variant === 'basic';
     const textures = new THREE.TextureLoader();
-    const [parts, controls, artwork, legacyFrontPrint, reverseArtwork, artistMarks] = await Promise.all([
+    const [parts, controls, artwork, legacyFrontPrint, artistMarks] = await Promise.all([
       readParts('../parts.json'),
       readParts('control-parts.json'),
-      textures.loadAsync(a2oMode ? 'images/a2o-superstar.webp' :
-        beatBlueCard ? 'images/beat-blue-front.webp' : 'images/card.webp?v=mymy'),
+      textures.loadAsync(a2oMode ? 'images/a2o-superstar.webp' : 'images/card.webp?v=mymy'),
       textures.loadAsync('images/basic-front-print.png?v=basic-design-markings'),
-      beatBlueCard ? textures.loadAsync('images/beat-blue-back.webp') : null,
       a2oMode ? Promise.all([
         textures.loadAsync('images/a2o-wordmark.png'),
         textures.loadAsync('images/a2o-rear-mark.png'),
@@ -543,10 +524,6 @@
     renderer.outputEncoding = THREE.sRGBEncoding;
     artwork.encoding = THREE.sRGBEncoding;
     artwork.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    if (reverseArtwork) {
-      reverseArtwork.encoding = artwork.encoding;
-      reverseArtwork.anisotropy = artwork.anisotropy;
-    }
 
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-58, 58, 43, -43, 1, 400);
@@ -558,10 +535,28 @@
     scene.add(key, rearLight);
 
     const shell = new THREE.MeshStandardMaterial({color: 0xc5cad0, roughness: .94, side: THREE.DoubleSide});
+    const sharedDesignLid = designMode && !a2oMode;
     const glass = new THREE.MeshPhysicalMaterial({
       color: 0x829ba8, roughness: .60, metalness: 0,
-      transparent: true, opacity: .25, depthWrite: false,
+      transparent: true, opacity: sharedDesignLid ? .32 : .25, depthWrite: false,
+      clearcoat: sharedDesignLid ? .65 : 0, clearcoatRoughness: .24,
     });
+    if (sharedDesignLid) {
+      // The molded bevel is denser than the clear face, even when the lid is open.
+      glass.onBeforeCompile = shader => {
+        const lidNormal = 'varying vec3 lidNormal;';
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', `#include <common>\n${lidNormal}`)
+          .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nlidNormal = objectNormal;');
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', `#include <common>\n${lidNormal}`)
+          .replace('#include <normal_fragment_maps>', `
+            #include <normal_fragment_maps>
+            float lidBevel = 1.0 - smoothstep(0.20, 0.94, abs(normalize(lidNormal).y));
+            diffuseColor.a = mix(diffuseColor.a, 0.70, lidBevel);
+          `);
+      };
+    }
     const rotation = new THREE.Matrix4().makeBasis(
       new THREE.Vector3(0, 0, 1),
       new THREE.Vector3(1, 0, 0),
@@ -737,26 +732,14 @@
     });
     cardGeometry.translate(0, 0, -cardThickness / 2);
     const positions = cardGeometry.getAttribute('position');
-    const normals = cardGeometry.getAttribute('normal');
     const uv = cardGeometry.getAttribute('uv');
     for (let i = 0; i < positions.count; i++) {
-      const x = positions.getX(i) / cardWidth + .5;
-      uv.setXY(i, reverseArtwork && normals.getZ(i) < -.5 ? 1 - x : x, positions.getY(i) / cardHeight + .5);
+      uv.setXY(i, positions.getX(i) / cardWidth + .5, positions.getY(i) / cardHeight + .5);
     }
     const cardMaterials = [
       new THREE.MeshBasicMaterial({map: artwork}),
-      new THREE.MeshStandardMaterial({color: beatBlueCard ? 0x283853 : 0x3b2720, roughness: .92}),
+      new THREE.MeshStandardMaterial({color: 0x3b2720, roughness: .92}),
     ];
-    if (reverseArtwork) {
-      // ExtrudeGeometry puts both caps in one group. Give each printed face its own texture.
-      const caps = cardGeometry.groups.find(group => group.materialIndex === 0);
-      const faceCount = caps.count / 2;
-      const backFirst = normals.getZ(caps.start) < 0;
-      caps.count = faceCount;
-      caps.materialIndex = backFirst ? 2 : 0;
-      cardGeometry.addGroup(caps.start + faceCount, faceCount, backFirst ? 0 : 2);
-      cardMaterials.push(new THREE.MeshBasicMaterial({map: reverseArtwork}));
-    }
     const card = new THREE.Mesh(cardGeometry, cardMaterials);
     scene.add(card);
 
@@ -976,13 +959,6 @@
     resize();
     update(step);
     if (designMode) {
-      function setCardAttached(attached) {
-        card.visible = attached;
-        designCard.setAttribute('aria-pressed', String(attached));
-        designCard.textContent = attached ? '피스 빼기' : '피스 장착';
-      }
-      setCardAttached(variant === 'artist');
-
       function createDesignSticker() {
         const stickerOutline = new THREE.Shape();
         stickerOutline.moveTo(-26.5, -20);
@@ -1130,13 +1106,6 @@
         const lacquerPrint = {value: true};
         const kidsPrintActive = {value: false};
         const popPrintActive = {value: false};
-        const coverPrint = {value: false};
-        const coverPrintButton = document.querySelector('#edition-cover-print');
-        coverPrintButton.addEventListener('click', () => {
-          coverPrint.value = !coverPrint.value;
-          coverPrintButton.setAttribute('aria-pressed', String(coverPrint.value));
-          render();
-        });
         const kidsOrnaments = new THREE.Group();
         const flower = new THREE.Group();
         flower.position.set(25.5, 15.2, 25.55);
@@ -1279,15 +1248,12 @@
           ink.drawImage(mark.image, 0, 0);
         });
         const kidsFrontMark = outlineFrontMark(frontPrint, kidsBackground);
-        for (const material of [shell, skinMaterial, glass]) {
-          const isCover = {value: material === glass};
+        for (const material of [shell, skinMaterial]) {
           material.onBeforeCompile = shader => {
             shader.uniforms.najeonArtwork = exteriorPrint;
             shader.uniforms.lacquerPrint = lacquerPrint;
             shader.uniforms.kidsPrintActive = kidsPrintActive;
             shader.uniforms.popPrintActive = popPrintActive;
-            shader.uniforms.isCover = isCover;
-            shader.uniforms.coverPrint = coverPrint;
             shader.uniforms.rearArtwork = rearArtwork;
             shader.uniforms.kidsEarth = {value: kidsEarth};
             shader.uniforms.najeonInkActive = najeonInkActive;
@@ -1304,8 +1270,6 @@
                 uniform bool lacquerPrint;
                 uniform bool kidsPrintActive;
                 uniform bool popPrintActive;
-                uniform bool isCover;
-                uniform bool coverPrint;
                 uniform sampler2D rearArtwork;
                 uniform sampler2D kidsEarth;
                 uniform float najeonInkActive;
@@ -1317,22 +1281,7 @@
                 }`)
               .replace('#include <color_fragment>', `#include <color_fragment>
                 vec3 axis = abs(printNormal);
-                if (isCover) {
-                  if (najeonInkActive > 0.5 && coverPrint) {
-                    bool leftOrRight = abs(printPosition.x) > 28.2;
-                    bool lowerLip = printPosition.z < -21.9;
-                    bool coverFront = printNormal.y < -0.12 && printPosition.y < 3.0;
-                    bool sideReturn = leftOrRight && printPosition.x * printNormal.x > 3.5;
-                    bool bottomReturn = lowerLip && printNormal.z < -0.12;
-                    if ((leftOrRight || lowerLip) && (coverFront || sideReturn || bottomReturn)) {
-                      vec2 unfolded = printPosition.xz;
-                      float fromFront = max(0.0, printPosition.y - 0.4);
-                      if (sideReturn) unfolded.x += sign(printPosition.x) * fromFront;
-                      if (bottomReturn) unfolded.y -= fromFront;
-                      diffuseColor = sRGBToLinear(texture2D(najeonArtwork, wrapUv(unfolded)));
-                    }
-                  }
-                } else if (kidsPrintActive || popPrintActive) {
+                if (kidsPrintActive || popPrintActive) {
                   bool rearBody = printPosition.y > 12.0 && printNormal.y > 0.0;
                   bool raisedGrille = printPosition.y > 21.5 && length(printPosition.xz) <= 22.35;
                   bool frontRim = printNormal.y < -0.12 && printPosition.y < 3.0;
@@ -1408,7 +1357,6 @@
           material.needsUpdate = true;
         }
         const editionMarks = {kids: kidsFrontMark, pop: popFrontMark, najeon: najeonFront};
-        setCardAttached(true);
         function applyPalette(selected) {
           selected.dataset.palette.split(',').forEach((hex, index) => {
             materials[index].color.setStyle(`#${hex}`).convertSRGBToLinear();
@@ -1424,12 +1372,10 @@
           kidsPrintActive.value = edition === 'kids';
           kidsOrnaments.visible = kidsPrintActive.value;
           popPrintActive.value = pop;
-          coverPrintButton.hidden = !surface || pop;
           najeonInkActive.value = Number(Boolean(surface) && !pop);
           sticker.material.color.setStyle(`#${selected.dataset.stickerColor}`).convertSRGBToLinear();
           wheelMaterial.color.setHex(pop ? 0x221c1b : 0xa5a9ae);
           frontMark.material.map = editionMarks[edition] || frontPrint;
-          glass.opacity = .16;
           for (const choice of choices) {
             if (choice === selected) choice.setAttribute('aria-current', 'page');
             else choice.removeAttribute('aria-current');
@@ -1452,13 +1398,6 @@
         window.addEventListener('popstate', selectEditionFromUrl);
         selectEditionFromUrl();
       }
-      showDesignCard = attached => {
-        setCardAttached(attached);
-        render();
-      };
-      showDesignCover = open => update(open ? 1 : 0);
-      designCard.disabled = false;
-      designCover.disabled = false;
       render();
     }
     const observer = new ResizeObserver(resize);
@@ -1470,6 +1409,7 @@
       zoomModel = panModel = null;
       transitioning = false;
       drawModel = null;
+      if (designMode) pausePlayback();
       stopAutomatic();
       selectModelView = toggleModelSkin = resetSkin = rotateModel = pickModelPart = cardNeedsStowing = null;
       stage.classList.remove('has-model');
@@ -1488,9 +1428,6 @@
 
   function showPhotoPreview() {
     if (designMode) {
-      designCard.disabled = true;
-      designCover.disabled = true;
-      if (a2oMode) stage.disabled = true;
       document.querySelector('#design-unavailable').hidden = false;
       return;
     }

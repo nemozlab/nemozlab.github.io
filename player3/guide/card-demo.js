@@ -579,13 +579,13 @@
     const shell = new THREE.MeshStandardMaterial({color: 0xc5cad0, roughness: .94, side: THREE.DoubleSide});
     const clearCoverColor = 0x829ba8;
     const glass = new THREE.MeshPhysicalMaterial({
-      color: a2oMode ? 0x42464d : clearCoverColor, roughness: .60, metalness: 0,
+      color: a2oMode ? 0x525c66 : clearCoverColor, roughness: .60, metalness: 0,
       transparent: true, opacity: a2oMode ? .15 : designMode ? .32 : .25, depthWrite: false,
       clearcoat: designMode ? .65 : 0, clearcoatRoughness: .24,
     });
     if (designMode) {
-      // Keep the A2O cover bevel smoked to match its graphite side panel.
-      const bevelOpacity = a2oMode ? '0.28' : '0.70';
+      // Keep the narrow A2O edge translucent against the dark side panel.
+      const bevelOpacity = a2oMode ? '0.21' : '0.70';
       glass.onBeforeCompile = shader => {
         const lidNormal = 'varying vec3 lidNormal;';
         shader.vertexShader = shader.vertexShader
@@ -772,6 +772,17 @@
     hinge.position.set(0, 2.2, -24);
     scene.add(hinge);
     const door = controlMesh('door', glass);
+    if (a2oMode) {
+      // Tuck the exposed face and lower edge in while retaining the molded hinge.
+      const panel = door.geometry.getAttribute('position');
+      for (let i = 0; i < panel.count; i++) {
+        const y = panel.getY(i), z = panel.getZ(i);
+        const inset = 2.2 * (1 - THREE.MathUtils.smoothstep(y, .4, 6.25));
+        const trim = 1.9 * (1 - THREE.MathUtils.smoothstep(z, -25.84, -22));
+        panel.setXYZ(i, panel.getX(i) * .984, y + inset, z + trim);
+      }
+      door.geometry.computeVertexNormals();
+    }
     door.position.copy(hinge.position).negate();
     door.renderOrder = 1;
     hinge.add(door);
@@ -914,7 +925,7 @@
       }
       cameraFrame = requestAnimationFrame(tick);
     }
-    const slot = new THREE.Vector3(0, 2.6, -.85).sub(hinge.position);
+    const slot = new THREE.Vector3(0, a2oMode ? 4.6 : 2.6, -.85).sub(hinge.position);
     const pieceRest = new THREE.Vector3(0, -19, 6);
     const stowedPosition = new THREE.Vector3();
     const cameraRight = new THREE.Vector3();
@@ -1304,13 +1315,14 @@
             `)
             .replace('#include <tonemapping_fragment>', `
               vec2 stickerUv = (cabinetPoint.xz - printArea.xy) / printArea.zw;
-              bool frontSurround = cabinetPoint.y < 9.35 &&
-                (abs(cabinetPoint.x) < 31.8 || cabinetPoint.x * cabinetNormal.x < 17.0);
+              float face = -normalize(cabinetNormal).y;
+              bool frontSurround = cabinetPoint.y < 9.35 && face > 0.35;
               if (frontSurround && all(greaterThanEqual(stickerUv, vec2(0.0))) &&
                   all(lessThanEqual(stickerUv, vec2(1.0)))) {
                 vec3 ink = sRGBToLinear(texture2D(constellation, stickerUv)).rgb;
-                float face = max(0.0, -normalize(cabinetNormal).y);
-                gl_FragColor.rgb = ink * mix(.79, 1.0, face);
+                float coverage = smoothstep(.35, .85, face) *
+                  (1.0 - smoothstep(8.0, 9.35, cabinetPoint.y));
+                gl_FragColor.rgb = mix(gl_FragColor.rgb, ink, coverage);
               }
               #include <tonemapping_fragment>
             `);

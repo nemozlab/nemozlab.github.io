@@ -1197,6 +1197,8 @@
               const y = row * dotSpacing;
               ink.beginPath();
               for (let x = (row % 2) * dotSpacing / 2; x < 116; x += dotSpacing) {
+                // Leave clean print around the two front markings in the unfolded artwork.
+                if (y > 26 && y < 31 && ((x > 29 && x < 42) || (x > 71 && x < 83))) continue;
                 ink.moveTo(x + radius, y);
                 ink.arc(x, y, radius, 0, Math.PI * 2);
               }
@@ -1206,8 +1208,8 @@
           paintHalftone('#bd271f', .19);
 
           const bands = [
-            ['#171413', 'M -4 58 C 28 37 48 8 92 0 L 112 -3 C 71 6 48 26 27 46 C 17 54 7 60 -4 66 Z'],
-            ['#f9e2b6', 'M -4 66 C 7 60 17 54 27 46 C 48 26 71 6 112 -3 C 81 28 66 45 63 62 C 37 76 18 86 -4 89 Z'],
+            ['#171413', 'M -4 58 C 45 42 56 8 92 0 L 112 -3 C 77 6 62 26 39 46 C 26 55 9 61 -4 66 Z'],
+            ['#f9e2b6', 'M -4 66 C 9 61 26 55 39 46 C 62 26 77 6 112 -3 C 81 28 66 45 63 62 C 37 76 18 86 -4 89 Z'],
             ['#181413', 'M 59 105 C 77 75 80 39 119 16 L 119 23 C 86 46 81 90 69 105 Z'],
             ['#df3026', 'M 63 105 C 81 75 84 42 119 20 L 119 74 C 98 77 89 99 86 105 Z'],
             ['#171413', 'M 80 105 C 96 84 97 66 119 53 L 119 57 C 98 72 98 89 87 105 Z'],
@@ -1223,26 +1225,10 @@
           ink.restore();
         });
         const popFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
-          const mark = document.createElement('canvas');
-          mark.width = ink.canvas.width;
-          mark.height = ink.canvas.height;
-          const markInk = mark.getContext('2d');
-          markInk.drawImage(frontPrint.image, 0, 0);
-          markInk.globalCompositeOperation = 'source-in';
-          markInk.fillStyle = '#211817';
-          markInk.fillRect(0, 0, mark.width, mark.height);
-
-          // A dark keyline keeps both printed marks readable across the halftone and stripes.
-          const radius = 4;
-          for (let y = -radius; y <= radius; y++) {
-            for (let x = -radius; x <= radius; x++) {
-              if (x * x + y * y <= radius * radius) ink.drawImage(mark, x, y);
-            }
-          }
-
-          markInk.fillStyle = '#fff8e9';
-          markInk.fillRect(0, 0, mark.width, mark.height);
-          ink.drawImage(mark, 0, 0);
+          ink.drawImage(frontPrint.image, 0, 0);
+          ink.globalCompositeOperation = 'source-in';
+          ink.fillStyle = '#211817';
+          ink.fillRect(0, 0, ink.canvas.width, ink.canvas.height);
         });
         const kidsBackground = '#fef6df';
         const outlineFrontMark = (mark, outline) => canvasTexture(mark.image.width, mark.image.height, ink => {

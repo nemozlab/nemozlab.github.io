@@ -1448,10 +1448,9 @@
         });
         kidsOrnaments.add(cloud);
         skin.add(kidsOrnaments);
-        const [kidsPattern, kidsWrap, kidsEarth, kidsInterior, popRear, popListening, najeonInterior] = await Promise.all([
+        const [kidsPattern, kidsWrap, kidsInterior, popRear, popListening, najeonInterior] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
-          loadPrint('images/kids-surface-print.webp?v=world-art'),
-          loadPrint('images/kids-grille-earth-ink.webp'),
+          loadPrint('images/kids-surface-print.webp?v=picnic-scene'),
           loadPrint('images/kids-interior-garden.webp'),
           loadPrint('images/pop-retro-rear.webp'),
           loadPrint('images/pop-interior-listening.webp'),
@@ -1545,11 +1544,11 @@
         const kidsFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
           // A soft patch of sky and leaves connects the small marks on the front.
           const ribbon = ink.createLinearGradient(269, 12, 712, 90);
-          ribbon.addColorStop(0, '#bce6ef00');
-          ribbon.addColorStop(.21, '#bce6ef');
-          ribbon.addColorStop(.50, '#d4c6ec');
-          ribbon.addColorStop(.76, '#f6c2d6');
-          ribbon.addColorStop(1, '#f6c2d600');
+          ribbon.addColorStop(0, '#fffef100');
+          ribbon.addColorStop(.21, '#fffef185');
+          ribbon.addColorStop(.50, '#fffef1c0');
+          ribbon.addColorStop(.76, '#fffef190');
+          ribbon.addColorStop(1, '#fffef100');
           ink.fillStyle = ribbon;
           ink.fill(new Path2D('M 259 46 C 303 19 343 29 391 24 C 432 17 462 12 507 26 ' +
             'C 547 36 575 20 615 23 C 664 22 702 33 721 51 C 705 73 670 81 632 78 ' +
@@ -1636,7 +1635,6 @@
             shader.uniforms.popPrintActive = popPrintActive;
             shader.uniforms.rearArtwork = {value: popRear};
             shader.uniforms.kidsWrap = {value: kidsWrap};
-            shader.uniforms.kidsEarth = {value: kidsEarth};
             shader.uniforms.najeonInkActive = najeonInkActive;
             shader.uniforms.najeonPrintHeight = {value: najeonPrintHeight};
             shader.uniforms.najeonAspect = {value: najeonArtwork.image.width / najeonArtwork.image.height};
@@ -1653,7 +1651,6 @@
                 uniform bool popPrintActive;
                 uniform sampler2D rearArtwork;
                 uniform sampler2D kidsWrap;
-                uniform sampler2D kidsEarth;
                 uniform float najeonInkActive;
                 uniform float najeonAspect;
                 uniform float najeonPrintHeight;
@@ -1671,18 +1668,15 @@
                   bool frontRim = printNormal.y < -0.12 && printPosition.y < 3.0;
                   bool outsideEdge = abs(point.x) > 31.1 || abs(point.y) > 24.1;
                   if (rearBody || raisedGrille || frontRim || outsideEdge) {
-                    // Each printed panel has its own unwarped coordinates on the sheet.
-                    // Cream margins meet across the molded curves and hardware returns.
+                    // Continue the picnic scene through the grille with the same rear coordinates.
                     vec2 rearPoint = vec2(-point.x, point.y);
                     float depth = clamp(printPosition.y, 0.0, 24.27);
-                    vec3 paper = sRGBToLinear(vec4(0.988, 0.965, 0.898, 1.0)).rgb;
-                    vec3 inkColor = paper;
+                    vec3 ground = vec3(0.33333, 0.68235, 0.25098);
+                    vec3 sky = vec3(1.0, 0.82745, 0.22353);
+                    vec3 inkColor = sRGBToLinear(vec4(mix(ground, sky, smoothstep(-14.0, -12.4, point.y)), 1.0)).rgb;
                     if (rearBody || raisedGrille) {
                       vec2 rearUv = vec2(0.5) + rearPoint / vec2(116.0, 104.0);
                       inkColor = sRGBToLinear(texture2D(kidsWrap, rearUv)).rgb;
-                      vec2 earthUv = vec2(0.5) + rearPoint / 28.1;
-                      vec4 earthColor = sRGBToLinear(texture2D(kidsEarth, clamp(earthUv, 0.0, 1.0)));
-                      inkColor = mix(inkColor, earthColor.rgb, earthColor.a);
                     } else if (axis.z >= max(axis.x, axis.y) && abs(point.y) > 24.1) {
                       float row = point.y > 0.0 ? 50.15 - depth : -51.5 + depth;
                       vec2 deckUv = vec2(0.5) + vec2(-point.x, row) / vec2(116.0, 104.0);
@@ -1756,6 +1750,14 @@
                     }
                     diffuseColor.rgb = lacquerPrint ? max(diffuseColor.rgb, inlayColor) : mix(diffuseColor.rgb, inlayColor / max(coverage, 0.001), coverage);
                   }
+                }`)
+              .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+                if (kidsPrintActive) {
+                  // Light the rear artwork as one surface. Keep the perforation walls and bevels shaded.
+                  float face = smoothstep(20.0, 21.7, printPosition.y) *
+                    smoothstep(0.48, 0.92, printNormal.y);
+                  vec3 rearNormal = normalize(mat3(viewMatrix) * vec3(0.0, 1.0, 0.0));
+                  normal = normalize(mix(normal, rearNormal, face));
                 }`);
           };
           material.needsUpdate = true;

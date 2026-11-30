@@ -535,10 +535,28 @@
     scene.add(key, rearLight);
 
     const shell = new THREE.MeshStandardMaterial({color: 0xc5cad0, roughness: .94, side: THREE.DoubleSide});
+    const sharedDesignLid = designMode && !a2oMode;
     const glass = new THREE.MeshPhysicalMaterial({
       color: 0x829ba8, roughness: .60, metalness: 0,
-      transparent: true, opacity: .25, depthWrite: false,
+      transparent: true, opacity: sharedDesignLid ? .32 : .25, depthWrite: false,
+      clearcoat: sharedDesignLid ? .65 : 0, clearcoatRoughness: .24,
     });
+    if (sharedDesignLid) {
+      // The molded bevel is denser than the clear face, even when the lid is open.
+      glass.onBeforeCompile = shader => {
+        const lidNormal = 'varying vec3 lidNormal;';
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', `#include <common>\n${lidNormal}`)
+          .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nlidNormal = objectNormal;');
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', `#include <common>\n${lidNormal}`)
+          .replace('#include <normal_fragment_maps>', `
+            #include <normal_fragment_maps>
+            float lidBevel = 1.0 - smoothstep(0.20, 0.94, abs(normalize(lidNormal).y));
+            diffuseColor.a = mix(diffuseColor.a, 0.70, lidBevel);
+          `);
+      };
+    }
     const rotation = new THREE.Matrix4().makeBasis(
       new THREE.Vector3(0, 0, 1),
       new THREE.Vector3(1, 0, 0),
@@ -1358,7 +1376,6 @@
           sticker.material.color.setStyle(`#${selected.dataset.stickerColor}`).convertSRGBToLinear();
           wheelMaterial.color.setHex(pop ? 0x221c1b : 0xa5a9ae);
           frontMark.material.map = editionMarks[edition] || frontPrint;
-          glass.opacity = .16;
           for (const choice of choices) {
             if (choice === selected) choice.setAttribute('aria-current', 'page');
             else choice.removeAttribute('aria-current');

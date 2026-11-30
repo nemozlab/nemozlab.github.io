@@ -1082,6 +1082,9 @@
         const [wordmark, rearMark] = artistMarks;
         frontMark.material.map = canvasTexture(1280, 138, ink => {
           ink.drawImage(wordmark.image, 366, 25, 548, 92);
+          ink.globalCompositeOperation = 'source-in';
+          ink.fillStyle = '#eef0f4';
+          ink.fillRect(366, 25, 548, 92);
         });
         printMark(scene, 6.1, 6.35, [-27.15, 22.24, -20.85], [Math.PI / 2, 0, Math.PI], ink => {
           ink.drawImage(rearMark.image, -3.05, -3.175, 6.1, 6.35);
@@ -1109,7 +1112,7 @@
         pmrem.dispose();
         studio.dispose();
         const [left, right, front, back, bottom, top] = [
-          '#756e88', '#54727b', '#c1bbce', '#525c73', '#39414f', '#d2d8e3',
+          '#4e545e', '#414955', '#575d67', '#4a515e', '#373d46', '#9ba3ae',
         ].map(tint => new THREE.Color(tint).convertSRGBToLinear());
         for (const part of [frontShell, rearShell, skin, originalOpening]) {
           const normals = part.geometry.getAttribute('normal');
@@ -1148,7 +1151,7 @@
         // Match the plain liner over the screw holes to the surrounding fixed face.
         const liner = shell.clone();
         liner.vertexColors = false;
-        liner.color.setStyle('#464552').convertSRGBToLinear();
+        liner.color.setStyle('#272b33').convertSRGBToLinear();
         createDesignSticker(liner);
 
         frontShell.material = shell.clone();

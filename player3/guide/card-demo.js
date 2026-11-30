@@ -533,7 +533,6 @@
       a2oMode ? Promise.all([
         textures.loadAsync('images/a2o-wordmark.png'),
         textures.loadAsync('images/a2o-rear-mark.png'),
-        textures.loadAsync('images/a2o-superstar-official-cover.webp'),
       ]) : null,
     ]);
     const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
@@ -1079,49 +1078,16 @@
         stickerMaterial.color.lerp(new THREE.Color(0xffffff), .08);
         createDesignSticker(stickerMaterial);
       } else if (a2oMode) {
-        const sticker = createDesignSticker();
         // The original A2O SOUL prototype from the player introduction.
-        const [wordmark, rearMark, cover] = artistMarks;
+        const [wordmark, rearMark] = artistMarks;
         frontMark.material.map = canvasTexture(1280, 138, ink => {
           ink.drawImage(wordmark.image, 366, 25, 548, 92);
-        });
-        printMark(skin, 60, 6, [0, .23, 21.1], [Math.PI / 2, 0, 0], ink => {
-          ink.strokeStyle = '#65758d';
-          ink.fillStyle = '#526179';
-          ink.lineWidth = .22;
-          ink.beginPath();
-          ink.moveTo(-27, 1.55);
-          ink.quadraticCurveTo(-24.2, -1.42, -18, -1.18);
-          ink.moveTo(18, 1.14);
-          ink.quadraticCurveTo(23, 1.02, 27, -1.45);
-          ink.stroke();
-          for (const [x, y] of [[-27, 1.55], [-18, -1.18], [18, 1.14], [27, -1.45]]) {
-            ink.beginPath();
-            ink.arc(x, y, .38, 0, Math.PI * 2);
-            ink.fill();
-          }
         });
         printMark(scene, 6.1, 6.35, [-27.15, 22.24, -20.85], [Math.PI / 2, 0, Math.PI], ink => {
           ink.drawImage(rearMark.image, -3.05, -3.175, 6.1, 6.35);
           ink.globalCompositeOperation = 'source-in';
           ink.fillStyle = '#c2ccda';
           ink.fillRect(-3.05, -3.175, 6.1, 6.35);
-        });
-        printMark(scene, 61, 47, [0, 22.34, 0], [Math.PI / 2, 0, Math.PI], ink => {
-          const orbits = [[25.8, 22.45, -.84, .69], [25.8, 22.45, 2.26, 3.96],
-            [29.05, 23.05, -.57, .43], [29.05, 23.05, 2.78, 3.44]];
-          ink.strokeStyle = '#a1b1c7';
-          ink.fillStyle = '#c9d4e4';
-          ink.lineWidth = .34;
-          ink.rotate(-.12);
-          for (const [rx, ry, start, end] of orbits) {
-            ink.beginPath();
-            ink.ellipse(0, 0, rx, ry, 0, start, end);
-            ink.stroke();
-            ink.beginPath();
-            ink.arc(rx * Math.cos(end), ry * Math.sin(end), .55, 0, Math.PI * 2);
-            ink.fill();
-          }
         });
 
         const studio = canvasTexture(512, 256, ink => {
@@ -1142,12 +1108,35 @@
         const reflection = pmrem.fromEquirectangular(studio).texture;
         pmrem.dispose();
         studio.dispose();
+        const [left, right, front, back, bottom, top] = [
+          '#756e88', '#54727b', '#c1bbce', '#525c73', '#39414f', '#d2d8e3',
+        ].map(tint => new THREE.Color(tint).convertSRGBToLinear());
+        for (const part of [frontShell, rearShell, skin, originalOpening]) {
+          const normals = part.geometry.getAttribute('normal');
+          const colors = new THREE.BufferAttribute(new Float32Array(normals.count * 3), 3);
+          for (let i = 0; i < normals.count; i++) {
+            const x = normals.getX(i), y = normals.getY(i), z = normals.getZ(i);
+            // Mix adjacent face colors only across the rounded CAD edges.
+            const wx = x ** 4, wy = y ** 4, wz = z ** 4;
+            const weight = wx + wy + wz;
+            const side = x < 0 ? left : right;
+            const end = y < 0 ? front : back;
+            const cap = z < 0 ? bottom : top;
+            colors.setXYZ(i,
+              (side.r * wx + end.r * wy + cap.r * wz) / weight,
+              (side.g * wx + end.g * wy + cap.g * wz) / weight,
+              (side.b * wx + end.b * wy + cap.b * wz) / weight,
+            );
+          }
+          part.geometry.setAttribute('color', colors);
+        }
         for (const material of [shell, skinMaterial]) {
-          material.color.setStyle(material === shell ? '#545e6c' : '#bdc6d2').convertSRGBToLinear();
-          material.roughness = .74;
-          material.metalness = .16;
+          material.color.setHex(0xffffff);
+          material.vertexColors = true;
+          material.roughness = .76;
+          material.metalness = .13;
           material.envMap = reflection;
-          material.envMapIntensity = .55;
+          material.envMapIntensity = .50;
           material.needsUpdate = true;
         }
         buttons.color.setStyle('#262e3b').convertSRGBToLinear();
@@ -1156,33 +1145,15 @@
         ).convertSRGBToLinear();
         powerMaterial.color.copy(buttons.color);
         wheelMaterial.color.copy(buttons.color);
-        // One print in cabinet coordinates, shared by the screw-hole liner and the fixed surround.
-        const printArea = new THREE.Vector4(-32.5, -25.8, 65, 43);
-        const constellation = canvasTexture(960, 636, ink => {
-          const {width, height} = ink.canvas;
-          const source = cover.image;
-          // Use the complete constellation between the cover title and footer at its original aspect ratio.
-          const artworkTop = Math.round(source.height * .19);
-          const artworkBottom = Math.round(source.height * .925);
-          const artworkHeight = artworkBottom - artworkTop;
-          const artworkWidth = height * source.width / artworkHeight;
-          ink.fillStyle = '#231f20';
-          ink.fillRect(0, 0, width, height);
-          ink.drawImage(source, 0, artworkTop, source.width, artworkHeight,
-            (width - artworkWidth) / 2, 0, artworkWidth, height);
-        });
-        const {width, height} = sticker.geometry.parameters;
-        constellation.repeat.set(width / printArea.z, height / printArea.w);
-        constellation.offset.set(
-          (sticker.position.x - width / 2 - printArea.x) / printArea.z,
-          (sticker.position.z - height / 2 - printArea.y) / printArea.w,
-        );
-        sticker.material.map = constellation;
+        // Match the plain liner over the screw holes to the surrounding fixed face.
+        const liner = shell.clone();
+        liner.vertexColors = false;
+        liner.color.setStyle('#464552').convertSRGBToLinear();
+        createDesignSticker(liner);
 
         frontShell.material = shell.clone();
         frontShell.material.onBeforeCompile = shader => {
-          shader.uniforms.constellation = {value: constellation};
-          shader.uniforms.printArea = {value: printArea};
+          shader.uniforms.linerColor = {value: liner.color};
           const cabinetVaryings = 'varying vec3 cabinetPoint; varying vec3 cabinetNormal;';
           shader.vertexShader = shader.vertexShader
             .replace('#include <common>', `#include <common>\n${cabinetVaryings}`)
@@ -1190,20 +1161,15 @@
           shader.fragmentShader = shader.fragmentShader
             .replace('#include <common>', `#include <common>
               ${cabinetVaryings}
-              uniform sampler2D constellation;
-              uniform vec4 printArea;
+              uniform vec3 linerColor;
             `)
-            .replace('#include <tonemapping_fragment>', `
-              vec2 stickerUv = (cabinetPoint.xz - printArea.xy) / printArea.zw;
+            .replace('#include <color_fragment>', `
+              #include <color_fragment>
               bool frontSurround = cabinetPoint.y < 9.35 &&
                 (abs(cabinetPoint.x) < 31.8 || cabinetPoint.x * cabinetNormal.x < 17.0);
-              if (frontSurround && all(greaterThanEqual(stickerUv, vec2(0.0))) &&
-                  all(lessThanEqual(stickerUv, vec2(1.0)))) {
-                vec3 ink = sRGBToLinear(texture2D(constellation, stickerUv)).rgb;
-                float face = max(0.0, -normalize(cabinetNormal).y);
-                gl_FragColor.rgb = ink * mix(.79, 1.0, face);
+              if (frontSurround && cabinetPoint.z >= -25.8 && cabinetPoint.z <= 17.2) {
+                diffuseColor.rgb = linerColor;
               }
-              #include <tonemapping_fragment>
             `);
         };
         glass.color.setStyle('#e3e6e9').convertSRGBToLinear();

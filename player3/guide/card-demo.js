@@ -1512,17 +1512,25 @@
           ink.lineWidth = .8;
           ink.strokeRect(5, 5, 96, 70);
         });
-        const popFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
-          ink.drawImage(frontPrint.image, 0, 0);
+        const popFrontMark = canvasTexture(2048, 256, ink => {
+          ink.imageSmoothingQuality = 'high';
+          ink.drawImage(frontPrint.image, 0, 0, ink.canvas.width, ink.canvas.height);
           const print = ink.getImageData(0, 0, ink.canvas.width, ink.canvas.height);
           const {data} = print;
+          const wordmarkInk = [33, 24, 23];
+          const nfcInk = [98, 84, 71];
           for (let i = 0; i < data.length; i += 4) {
-            if (isWaveformInk(data[i], data[i + 1], data[i + 2])) continue;
-            data[i] = 33;
-            data[i + 1] = 24;
-            data[i + 2] = 23;
+            if (!data[i + 3] || isWaveformInk(data[i], data[i + 1], data[i + 2])) continue;
+            // The right half of the source print contains only the NFC PLAYER label.
+            const label = (i / 4) % print.width >= print.width / 2;
+            data.set(label ? nfcInk : wordmarkInk, i);
           }
           ink.putImageData(print, 0, 0);
+        });
+        popFrontMark.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        const standardFrontMaterial = frontMark.material;
+        const popFrontMaterial = new THREE.MeshBasicMaterial({
+          map: popFrontMark, transparent: true, depthWrite: false,
         });
         const kidsFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
           // A soft patch of sky and leaves connects the small marks on the front.
@@ -1742,7 +1750,7 @@
           };
           material.needsUpdate = true;
         }
-        const editionMarks = {kids: kidsFrontMark, pop: popFrontMark, najeon: najeonFront};
+        const editionMarks = {kids: kidsFrontMark, najeon: najeonFront};
         const interiorArtwork = {kids: kidsInterior, pop: popFrame, najeon: najeonInterior};
         const popButtonIconInk = new THREE.Color(0xfff3d7).convertSRGBToLinear();
         function applyPalette(selected) {
@@ -1770,7 +1778,8 @@
             .setStyle(frame ? '#ffffff' : `#${selected.dataset.stickerColor}`)
             .convertSRGBToLinear();
           wheelMaterial.color.setHex(pop ? 0x221c1b : 0xa5a9ae);
-          frontMark.material.map = editionMarks[edition] || frontPrint;
+          standardFrontMaterial.map = editionMarks[edition] || frontPrint;
+          frontMark.material = pop ? popFrontMaterial : standardFrontMaterial;
           markGeneralOption(selected);
           render();
         }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="네모 플레이어 앨범·시리즈 구조, 재생 방식, NFC 태그 흐름과 피스 URL 규칙">
+  <meta name="description" content="네모 플레이어 앨범·시리즈 구조, 재생 방식, NFC 인식 흐름과 피스 URL 규칙">
   <meta name="theme-color" content="#1b2233">
   <title>네모 플레이어 API 규칙</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
@@ -49,7 +49,7 @@
 
   <main>
     <h1>API 규칙</h1>
-    <p class="lead">앨범·시리즈 구조, 재생 방식, NFC 태그 흐름과 피스 URL 규칙</p>
+    <p class="lead">앨범·시리즈 구조, 재생 방식, NFC 인식 흐름과 피스 URL 규칙</p>
 
     <section id="structure">
       <h2>1. 구조</h2>
@@ -82,7 +82,7 @@
     <section id="flow">
       <h2>3. 태그 흐름</h2>
       <ol class="flow">
-        <li>NFC 태그를 읽는다.</li>
+        <li>피스의 NFC를 읽는다.</li>
         <li>URL에서 <code>album_no</code>를 추출한다.</li>
         <li>이미 받아 둔 앨범이면 저장된 음원의 첫 곡을 바로 재생한다.</li>
         <li>받지 않은 앨범이면 Wi-Fi 연결을 확인한다. 연결되어 있으면 다운로드 시작 안내 → 음원 정보 API 호출 → 다운로드 → 완료 안내 후 재생한다.</li>

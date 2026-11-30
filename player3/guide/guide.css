@@ -311,13 +311,11 @@ html:has(.demo-fullscreen[open]) { overflow: hidden; }
 .player-design[data-design="artist"]:not([data-artist]) .guide-track-label { display: none; }
 .player-design[data-design="artist"]:not([data-artist]) .a2o-track-label { display: inline; }
 .player-design[data-design="artist"]:not([data-artist]) .demo-stage:not(.has-model) .a2o-preview { display: grid; }
-.player-design .design-options :is(button, a) { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); padding: 8px 14px; font: inherit; cursor: pointer; }
-.player-design .artist-options :is(button, a) { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.player-design .design-options :is(button, a) { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); padding: 8px 14px; font: inherit; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; }
 .player-design .artist-options .artist-a2o-link,
 .player-design[data-artist] :is(.artist-options button, .demo-views, .demo-viewer, .design-note) { display: none; }
 .player-design[data-artist] .artist-options .artist-a2o-link { display: inline-flex; }
-.player-design .color-options a { text-decoration: none; }
-.player-design :is(.color-options, .artist-options) a[aria-current="page"] { border-color: var(--green); background: var(--mist); color: var(--green); }
+.player-design :is(.general-options, .artist-options) a[aria-current="page"] { border-color: var(--green); background: var(--mist); color: var(--green); }
 .artist-player-view { margin-top: 10px; overflow: hidden; border: 1px solid #e4eaed; border-radius: 14px; background: #f4f7f8; }
 .artist-player-view iframe { display: block; width: 100%; height: clamp(440px, 73dvh, 680px); border: 0; }
 [data-artist="g-dragon"] .artist-player-view { overflow: visible; border: 0; background: var(--paper); }
@@ -370,7 +368,7 @@ html[data-artist-fullscreen] .artist-player-view iframe { flex: 1; min-height: 0
 .led-sounds span { display: block; font-size: 0.85em; }
 .led-sounds audio { display: block; width: 220px; max-width: 100%; height: 40px; }
 
-.player-design :is(.color-options, .artist-options) { display: none; }
-.player-design[data-design="color"] .color-options,
+.player-design :is(.general-options, .artist-options) { display: none; }
+.player-design:not([data-design="artist"]) .general-options,
 .player-design[data-design="artist"] .artist-options { display: flex; flex-wrap: wrap; gap: 8px; }
 .player-design[data-design="color"] .design-note { display: none; }

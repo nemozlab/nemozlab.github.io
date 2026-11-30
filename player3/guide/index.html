@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
   <link rel="stylesheet" href="../player-header.css?v=title-unify">
-  <link rel="stylesheet" href="guide.css?v=shared-card-demo">
+  <link rel="stylesheet" href="guide.css?v=design-groups">
   <script>
     try {
       const preferredLanguage = localStorage.getItem('nemo-lang');
@@ -64,12 +64,12 @@
         <a href="#sounds">안내음</a>
       </nav>
       <nav class="design-menu section-tabs view-menu" aria-label="디자인 유형">
-        <a href="./?view=design" data-design-link="basic">기본</a>
-        <a href="./?view=design&amp;type=color&amp;edition=pop" data-design-link="color">에디션</a>
-        <a href="./?view=design&amp;type=artist" data-design-link="artist">아티스트</a>
+        <a href="./?view=design" data-design-link="general">일반형</a>
+        <a href="./?view=design&amp;type=artist" data-design-link="artist">아티스트형</a>
       </nav>
-      <div class="design-options color-options" role="group" aria-label="에디션 선택">
-        <a href="./?view=design&amp;type=color&amp;edition=pop" data-palette="df3026,df3026,f8f2e9,df3026,221c1b" data-window-art="pop" data-sticker-color="201b19" aria-current="page">팝아트</a>
+      <div class="design-options general-options" role="group" aria-label="일반형 디자인 선택">
+        <a href="./?view=design">기본</a>
+        <a href="./?view=design&amp;type=color&amp;edition=pop" data-palette="df3026,df3026,f8f2e9,df3026,221c1b" data-window-art="pop" data-sticker-color="201b19">팝아트</a>
         <a href="./?view=design&amp;type=color&amp;edition=najeon" data-palette="161719,141517,202124,c9d0d7,c9d0d7" data-window-art="najeon" data-sticker-color="202328">나전칠기</a>
         <a href="./?view=design&amp;type=color&amp;edition=kids" data-palette="fef6df,fef6df,ddeeff,ffbd32,ef544c" data-window-art="kids" data-sticker-color="fef6df">키즈</a>
       </div>
@@ -395,7 +395,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script defer src="../language-picker.js?v=1"></script>
   <script defer src="guide.js?v=language-picker"></script>
-  <script defer src="card-demo.js?v=kids-bloom-print"></script>
+  <script defer src="card-demo.js?v=design-groups"></script>
   <script defer src="../top-button.js?v=1"></script>
 </body>
 </html>

@@ -1182,7 +1182,7 @@
         skin.add(kidsOrnaments);
         const [kidsPattern, kidsWrap, kidsEarth, popRear] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
-          loadPrint('images/kids-connected-print.webp'),
+          loadPrint('images/kids-connected-print-bloom.webp'),
           loadPrint('images/kids-grille-earth-ink.webp'),
           loadPrint('images/pop-retro-rear.webp'),
         ]);
@@ -1230,14 +1230,26 @@
           ink.fillStyle = '#211817';
           ink.fillRect(0, 0, ink.canvas.width, ink.canvas.height);
         });
-        const kidsBackground = '#fef6df';
-        const outlineFrontMark = (mark, outline) => canvasTexture(mark.image.width, mark.image.height, ink => {
-          ink.shadowColor = outline;
-          ink.shadowBlur = 7;
-          ink.drawImage(mark.image, 0, 0);
-          ink.drawImage(mark.image, 0, 0);
+        const kidsFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
+          // Give the wordmark a quiet patch of the same illustrated cloud material.
+          const cloud = new Path2D(
+            'M 13 53 C 12 39 23 28 38 28 C 45 15 59 10 74 15 ' +
+            'C 87 5 107 5 122 15 C 136 7 155 9 168 19 C 184 15 196 24 201 34 ' +
+            'C 218 34 228 43 228 57 C 230 71 219 80 203 81 C 192 91 174 92 159 86 ' +
+            'C 143 94 118 94 102 87 C 85 94 65 91 54 85 C 38 87 20 81 16 70 Z'
+          );
+          const cloudInk = ink.createLinearGradient(0, 9, 0, 93);
+          cloudInk.addColorStop(0, '#fff8e8');
+          cloudInk.addColorStop(.65, '#fff8e8');
+          cloudInk.addColorStop(1, '#d8eaf0');
+          ink.fillStyle = cloudInk;
+          ink.fill(cloud);
+          ink.strokeStyle = '#323031';
+          ink.lineWidth = 3.3;
+          ink.lineJoin = 'round';
+          ink.stroke(cloud);
+          ink.drawImage(frontPrint.image, 0, 0);
         });
-        const kidsFrontMark = outlineFrontMark(frontPrint, kidsBackground);
         for (const material of [shell, skinMaterial]) {
           material.onBeforeCompile = shader => {
             shader.uniforms.najeonArtwork = exteriorPrint;

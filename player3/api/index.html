@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="네모 플레이어 앨범·시리즈 구조, 재생 방식, NFC 태그 흐름과 카드 URL 규칙">
+  <meta name="theme-color" content="#1b2233">
+  <title>네모 플레이어 API 규칙</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../player-header.css?v=nav-dividers">
+  <style>
+    :root{--fg:#111;--muted:#666;--line:#ddd;--paper:#fff;color-scheme:light}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--fg);font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+    .site-head{max-width:760px;margin:0 auto;padding:12px 16px 0}
+    main{max-width:760px;margin:0 auto;padding:8px 16px 64px}
+    h1{font-size:28px;line-height:1.3;margin:24px 0 8px}
+    .lead{margin:0 0 32px;color:var(--fg)}
+    section{border-top:1px solid var(--line);padding:28px 0 8px}
+    h2{font-size:20px;margin:0 0 12px}
+    ul,ol{margin:0 0 16px;padding-inline-start:22px}
+    li{margin:4px 0}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f3f3;padding:1px 5px;border-radius:4px;word-break:break-all}
+    table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+    th,td{border:1px solid #ccc;padding:8px 10px;text-align:left;vertical-align:top}
+    th{background:#1b2233;color:#fff;font-weight:600}
+    .flow{list-style:none;padding:0;counter-reset:f}
+    .flow li{counter-increment:f;position:relative;padding:10px 12px 10px 44px;border:1px solid #ccc;border-radius:6px;margin:0 0 8px}
+    .flow li::before{content:counter(f);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:#1b2233;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+    .figure{margin:8px 0 20px}
+    .figure img{display:block;width:100%;height:auto}
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="player-header">
+      <div class="page-heading">
+        <a class="home-link" href="/player3/" aria-label="홈" title="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+        <nav class="player-nav" aria-label="네모 플레이어 메뉴">
+          <a class="guide-link" href="../guide/"><span lang="ko">사용법</span></a>
+          <a class="design-link" href="../guide/?view=design"><span lang="ko">디자인</span></a>
+          <a href="/player3/"><span lang="ko">스킨</span></a>
+          <a href="./" aria-current="page"><span lang="ko">API 규칙</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1>API 규칙</h1>
+    <p class="lead">앨범·시리즈 구조, 재생 방식, NFC 태그 흐름과 카드 URL 규칙</p>
+
+    <section id="structure">
+      <h2>1. 구조</h2>
+      <ul>
+        <li>시리즈는 앨범을 묶는 단위이고, 앨범 하나는 시리즈 하나에만 들어간다.</li>
+        <li>시리즈에 들어간 앨범은 플레이어와 네모즈 앱에서 모두 재생된다.</li>
+        <li>시리즈에 들어가지 않은 앨범은 네모즈 앱에서만 재생된다.</li>
+      </ul>
+      <table>
+        <thead><tr><th>구분</th><th>재생</th><th>카드 URL</th></tr></thead>
+        <tbody>
+          <tr><td>시리즈 소속 앨범</td><td>플레이어 + 네모즈 앱</td><td><code>https://n1.nemoz.io/a/{16자}?album_no=N</code></td></tr>
+          <tr><td>시리즈 미소속 앨범</td><td>네모즈 앱</td><td><code>https://n1.nemoz.io/a/{16자}</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="playback">
+      <h2>2. 재생 방식</h2>
+      <table>
+        <thead><tr><th>유형</th><th>다운로드</th><th>재생</th></tr></thead>
+        <tbody>
+          <tr><td>앨범형 (우선 개발)</td><td>카드를 태그하면 그 앨범이 속한 시리즈의 음원을 전부 받는다.</td><td>첫 곡부터 재생한다.</td></tr>
+          <tr><td>가차형</td><td>Wi-Fi에 연결되면 앨범 소유와 관계없이 가차형 시리즈 음원(약 20곡)을 미리 모두 받는다.</td><td>카드를 넣을 때마다 그 카드의 1곡만 재생하고, 곡이 끝나면 처음부터 반복한다. 받아 둔 뒤에는 Wi-Fi 없이 재생된다.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="flow">
+      <h2>3. 태그 흐름</h2>
+      <ol class="flow">
+        <li>NFC 태그를 읽는다.</li>
+        <li>URL에서 <code>album_no</code>를 추출한다.</li>
+        <li>이미 받아 둔 앨범이면 저장된 음원의 첫 곡을 바로 재생한다.</li>
+        <li>받지 않은 앨범이면 Wi-Fi 연결을 확인한다. 연결되어 있으면 다운로드 시작 안내 → 음원 정보 API 호출 → 다운로드 → 완료 안내 후 재생한다.</li>
+        <li>Wi-Fi가 연결되어 있지 않으면 재생할 수 없다.</li>
+      </ol>
+    </section>
+
+    <section id="issues">
+      <h2>4. 수정 필요 사항</h2>
+      <table>
+        <thead><tr><th>항목</th><th>현재</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>카드 URL 형식</td><td>파트너 어드민에서 발급한 URL에 <code>?album_no=</code>가 붙지 않는다. (발급 창, URL 복사, 엑셀 출력 모두 동일)</td><td><code>https://n1.nemoz.io/a/{16자}?album_no=N</code></td></tr>
+          <tr><td>카드당 URL 개수</td><td>카드 한 장에 URL이 여러 개 들어 있다.</td><td>카드 1장에 URL 1개</td></tr>
+          <tr><td>album_no 의미</td><td>DB 앨범 번호인지 시리즈 안 순번인지 정해지지 않았다.</td><td>개발팀과 확정</td></tr>
+          <tr><td>card_no</td><td>API 명세서상 앨범마다 카드별 <code>card_no</code>가 있다.</td><td>카드 URL·재생 규칙과의 관계 확정</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

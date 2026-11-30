@@ -1288,9 +1288,9 @@ const MODEL_B64="KOHVQVhNoEFmZjxC9RDbQSuWbUFmZjxCKOHVQVhNoEGamTNC9RDbQSuWbUGamTN
   const h=man.hinge, LID_OPEN=-100;
   const lidPivot=new THREE.Group(); lidPivot.position.set(0,h[1],h[2]); root.add(lidPivot);
   const lidGeo=geom('cover');
-  const lidMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.05,metalness:0,transparent:true,opacity:0.14,clearcoat:1,clearcoatRoughness:0.04,depthWrite:false,side:THREE.DoubleSide});
+  const lidMat=new THREE.MeshPhysicalMaterial({color:0x52575c,roughness:0.05,metalness:0,transparent:true,opacity:0.18,clearcoat:1,clearcoatRoughness:0.04,depthWrite:false,side:THREE.DoubleSide});
   const lidMesh=new THREE.Mesh(lidGeo,lidMat); lidMesh.position.set(0,-h[1],-h[2]); lidMesh.renderOrder=2; lidPivot.add(lidMesh);
-  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(lidGeo,35),new THREE.LineBasicMaterial({color:0x748991,transparent:true,opacity:0.5}));
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(lidGeo,35),new THREE.LineBasicMaterial({color:0x5d686f,transparent:true,opacity:0.5}));
   edges.position.copy(lidMesh.position); lidPivot.add(edges);
 
   let lidT=0,lidTarget=0,armT=0,armTarget=0,discT=0,discTarget=0,spin=0,spinTarget=0;

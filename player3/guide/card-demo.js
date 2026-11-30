@@ -119,8 +119,10 @@
   };
   const horizontalViews = viewButtons.filter(button => button.hasAttribute('data-yaw'));
   const swipeViews = horizontalViews.map(button => button.dataset.view);
-  const requestedAngle = generalDesignMode ? new URLSearchParams(location.search).get('angle') : null;
+  const designParams = generalDesignMode ? new URLSearchParams(location.search) : null;
+  const requestedAngle = designParams?.get('angle');
   let activeView = viewButtons.some(button => button.dataset.view === requestedAngle) ? requestedAngle : 'home';
+  let pieceVisible = designParams?.get('piece') !== 'off';
   let selectModelView;
   let toggleModelSkin;
   let resetSkin;
@@ -315,14 +317,24 @@
   function markView(name) {
     activeView = name;
     for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.view === name));
-    if (generalDesignMode) {
-      for (const option of generalOptions) {
-        const target = new URL(option.href);
-        if (name && name !== 'home') target.searchParams.set('angle', name);
-        else target.searchParams.delete('angle');
-        option.href = target.href;
-      }
+    updateGeneralLinks();
+  }
+
+  function updateGeneralLinks() {
+    if (!generalDesignMode) return;
+    for (const option of generalOptions) {
+      const target = new URL(option.href);
+      if (activeView && activeView !== 'home') target.searchParams.set('angle', activeView);
+      else target.searchParams.delete('angle');
+      if (pieceVisible) target.searchParams.delete('piece');
+      else target.searchParams.set('piece', 'off');
+      option.href = target.href;
     }
+  }
+
+  function syncPieceToggle() {
+    pieceToggle.setAttribute('aria-pressed', String(pieceVisible));
+    pieceToggle.querySelector('span').textContent = pieceVisible ? 'ON' : 'OFF';
   }
 
   function selectView(name, resetZoom = false) {
@@ -792,6 +804,7 @@
       new THREE.MeshStandardMaterial({color: 0x3b2720, roughness: .92}),
     ];
     const card = new THREE.Mesh(cardGeometry, cardMaterials);
+    card.visible = pieceVisible;
     scene.add(card);
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1885,11 +1898,13 @@
     stage.disabled = false;
     canvas.hidden = false;
     preview.hidden = true;
+    syncPieceToggle();
     pieceToggle.hidden = false;
     pieceToggle.addEventListener('click', () => {
-      card.visible = !card.visible;
-      pieceToggle.setAttribute('aria-pressed', String(card.visible));
-      pieceToggle.querySelector('span').textContent = card.visible ? 'ON' : 'OFF';
+      pieceVisible = !pieceVisible;
+      card.visible = pieceVisible;
+      syncPieceToggle();
+      updateGeneralLinks();
       render();
     });
     syncControls();

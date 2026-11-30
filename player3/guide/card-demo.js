@@ -977,14 +977,7 @@
     update(step);
     if (designMode) {
       function createDesignSticker() {
-        const stickerOutline = new THREE.Shape();
-        stickerOutline.moveTo(-26.5, -20);
-        stickerOutline.lineTo(26.5, -20);
-        stickerOutline.lineTo(26.5, 20);
-        stickerOutline.lineTo(-26.5, 20);
-        stickerOutline.closePath();
-        const stickerGeometry = new THREE.ShapeGeometry(stickerOutline);
-        const sticker = new THREE.Mesh(stickerGeometry, new THREE.MeshBasicMaterial());
+        const sticker = new THREE.Mesh(new THREE.PlaneGeometry(53, 40), new THREE.MeshBasicMaterial());
         sticker.rotation.x = Math.PI / 2;
         sticker.position.set(-1, 5.54, -1);
         scene.add(sticker);
@@ -1238,6 +1231,34 @@
           paintHalftone('#c5392b', .17);
           ink.restore();
         });
+        const popFrame = canvasTexture(1060, 800, ink => {
+          ink.scale(10, 10);
+          ink.fillStyle = '#df3026';
+          ink.fillRect(0, 0, 106, 80);
+          ink.fillStyle = '#f9e2b6';
+          ink.fillRect(5, 5, 96, 70);
+
+          const corners = new Path2D('M 5 5 H 29 L 5 25 Z M 101 75 H 77 L 101 55 Z');
+          ink.save();
+          ink.clip(corners);
+          ink.fillStyle = '#f8d831';
+          ink.fillRect(5, 5, 96, 70);
+          ink.fillStyle = '#bd271f';
+          for (let row = 0; row < 36; row++) {
+            const y = 5 + row * 2;
+            ink.beginPath();
+            for (let x = 5 + row % 2; x < 101; x += 2) {
+              ink.moveTo(x + .29, y);
+              ink.arc(x, y, .29, 0, Math.PI * 2);
+            }
+            ink.fill();
+          }
+          ink.restore();
+
+          ink.strokeStyle = '#211817';
+          ink.lineWidth = .8;
+          ink.strokeRect(5, 5, 96, 70);
+        });
         const popFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
           ink.drawImage(frontPrint.image, 0, 0);
           ink.globalCompositeOperation = 'source-in';
@@ -1412,6 +1433,11 @@
           kidsOrnaments.visible = kidsPrintActive.value;
           popPrintActive.value = pop;
           najeonInkActive.value = Number(Boolean(surface) && !pop);
+          const frame = pop ? popFrame : null;
+          if (sticker.material.map !== frame) {
+            sticker.material.map = frame;
+            sticker.material.needsUpdate = true;
+          }
           sticker.material.color.setStyle(`#${selected.dataset.stickerColor}`).convertSRGBToLinear();
           wheelMaterial.color.setHex(pop ? 0x221c1b : 0xa5a9ae);
           frontMark.material.map = editionMarks[edition] || frontPrint;

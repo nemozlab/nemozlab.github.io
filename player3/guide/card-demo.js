@@ -1144,14 +1144,14 @@
         nameBadge.position.set(24.1, ornamentRow + 5.25, 25.63);
         nameBadge.rotation.x = Math.PI * .32;
         const nameOutline = new THREE.Shape();
-        nameOutline.moveTo(-1.15, .22);
+        nameOutline.moveTo(-1.15, -.30);
         nameOutline.quadraticCurveTo(-1.36, 1.20, -2.45, 1.32);
         nameOutline.bezierCurveTo(-4.55, 1.42, -6.6, 1.93, -6.7, 3.93);
         nameOutline.bezierCurveTo(-6.82, 5.58, -5.55, 6.69, -3.78, 6.80);
         nameOutline.bezierCurveTo(-1.22, 7.08, 2.31, 7.02, 4.22, 6.72);
         nameOutline.bezierCurveTo(6.06, 6.48, 6.82, 5.45, 6.67, 3.84);
         nameOutline.bezierCurveTo(6.4, 1.91, 4.61, 1.39, 2.43, 1.30);
-        nameOutline.quadraticCurveTo(1.39, 1.25, 1.12, .22);
+        nameOutline.quadraticCurveTo(1.39, 1.25, 1.12, -.30);
         nameOutline.closePath();
         const nameGeometry = new THREE.ExtrudeGeometry(nameOutline, {
           depth: .78, bevelThickness: .46, bevelSize: .44, bevelSegments: 8, curveSegments: 18,

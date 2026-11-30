@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="네모 플레이어 첫 설정, 피스 삽입, 버튼 조작과 상태 LED 안내">
+  <meta name="description" content="nemoB 첫 설정, 피스 삽입, 버튼 조작과 상태 LED 안내">
   <meta name="theme-color" content="#1b2233">
-  <title>네모 플레이어 사용법</title>
+  <title>nemoB 사용법</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -28,7 +28,7 @@
         if (artist === 'g-dragon') document.documentElement.dataset.artist = artist;
         if (artist === 'teenieping' || artist === 'demon-slayer') document.documentElement.dataset.artist = 'teenieping';
       }
-      document.title = '네모 플레이어 디자인';
+      document.title = 'nemoB 디자인';
     }
   </script>
 </head>
@@ -38,7 +38,7 @@
     <div class="player-header">
       <div class="page-heading">
         <a class="home-link" href="/player3/" aria-label="홈" title="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
-        <nav class="player-nav" aria-label="네모 플레이어 메뉴">
+        <nav class="player-nav" aria-label="nemoB 메뉴">
           <a class="guide-link" href="./" aria-current="page"><span lang="ko">사용법</span> <span lang="zh-Hans" class="nav-zh">使用指南</span></a>
           <a href="../api/"><span lang="ko">API 규칙</span> <span lang="zh-Hans" class="nav-zh">API 规则</span></a>
           <a class="design-link" href="./?view=design"><span lang="ko">디자인</span> <span lang="zh-Hans" class="nav-zh">设计</span></a><a href="../skin/"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a>
@@ -59,7 +59,7 @@
 
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="title">
-      <h1 id="title" class="page-title">네모 플레이어 사용법</h1>
+      <h1 id="title" class="page-title">nemoB 사용법</h1>
       <nav class="contents section-tabs view-menu" aria-label="목차">
         <a href="#setup" aria-current="location">사용 순서</a>
         <a href="#controls">버튼 조작</a>
@@ -153,7 +153,7 @@
       </div>
       <dialog class="demo-fullscreen" id="demo-fullscreen" aria-labelledby="demo-fullscreen-title">
         <header class="demo-fullscreen-head">
-          <h2 id="demo-fullscreen-title">네모 플레이어</h2>
+          <h2 id="demo-fullscreen-title">nemoB</h2>
           <button type="button" class="demo-reset" id="demo-fullscreen-close" autofocus>닫기</button>
         </header>
       </dialog>
@@ -172,29 +172,17 @@
             <h3>처음 한 번, Wi-Fi 연결</h3>
             <p><strong>플레이어에 Wi-Fi 연결하기</strong></p>
             <ol class="wifi-steps">
-              <li>휴대폰의 블루투스를 켜고 Wi-Fi 연결 앱을 여세요.</li>
+              <li>휴대폰의 블루투스를 켜고 NEMOZ 앱을 여세요.</li>
               <li>플레이어 오른쪽 측면의 전원 버튼을 누르세요. 처음 켜면 Wi-Fi 설정 모드가 시작되고 윗면 LED가 파란색으로 천천히 깜빡여요.</li>
-              <li>Wi-Fi 연결 앱에서 플레이어를 검색해 블루투스(BLE)로 연결하세요.</li>
+              <li>NEMOZ 앱에서 플레이어를 검색해 블루투스(BLE)로 연결하세요.</li>
               <li>앱의 Wi-Fi 목록에서 공유기의 <strong>2.4GHz 네트워크</strong>를 선택하고 비밀번호를 입력하세요. 플레이어는 5GHz Wi-Fi를 지원하지 않아요. “Wi-Fi 설정에 성공했습니다”라는 안내가 나오면 연결이 끝나요.</li>
             </ol>
-            <p>앨범 피스나 시리즈 피스를 휴대폰에 태그해 등록할 때는 NEMOZ 앱을 사용하세요.</p>
+            <p>앨범 피스나 시리즈 피스를 휴대폰에 태그해 등록할 때도 같은 NEMOZ 앱을 사용해요.</p>
           </div>
           <a class="step-photo power-photo" href="images/cad-right.webp?v=contrast" data-zoom="side" aria-label="오른쪽 전원 버튼 위치 확대">
             <img src="images/cad-right.webp?v=contrast" alt="오른쪽 측면 아래의 전원 버튼" loading="lazy">
             <span class="power-caption"><span aria-hidden="true">←</span> 전원 버튼</span>
           </a>
-          <details class="wifi-install">
-            <summary>Android Wi-Fi 연결 앱 다운로드 및 설치</summary>
-            <div class="wifi-install-body">
-              <p><a href="downloads/nemoplayer-tool-app-release-261107_02.apk" download>Android Wi-Fi 연결 앱 다운로드 (APK)</a></p>
-              <ol class="wifi-steps">
-                <li>Android 휴대폰에서 위 링크를 눌러 APK를 다운로드하세요. 다운로드가 끝나면 알림을 누르거나 <strong>내 파일 → 다운로드</strong>에서 APK를 여세요.</li>
-                <li>이 출처에서 설치할 수 없다는 안내가 뜨면 <strong>설정 → 이 출처 허용</strong>을 켜세요. 휴대폰에 따라 <strong>이 앱 허용</strong>으로 표시될 수 있어요. APK를 연 앱(Chrome 또는 내 파일)에만 허용하면 돼요.</li>
-                <li>설치 화면으로 돌아가 <strong>설치 → 열기</strong>를 누르세요. Play Protect가 검사를 제안하면 검사 결과를 확인하세요. 유해 앱으로 차단됐거나 설치가 계속 실패하면 오류 화면을 캡처해 고객센터에 문의하세요.</li>
-              </ol>
-              <p><a href="https://support.google.com/pixelphone/answer/7391672?hl=ko">Android의 외부 앱 설치 안내</a></p>
-            </div>
-          </details>
         </li>
         <li id="play">
           <div class="step-copy"><h3>전면 커버 열기</h3><p>앞쪽의 투명 커버를 앞으로 여세요. 커버는 35°까지 열려요.</p></div>
@@ -206,7 +194,7 @@
         <li>
           <div class="step-copy">
             <h3>앨범 피스·시리즈 피스로 등록하고 듣기</h3>
-            <p>같은 앨범 피스나 시리즈 피스를 NEMOZ 앱에 등록하고 네모 플레이어에서도 재생할 수 있어요.</p>
+            <p>같은 앨범 피스나 시리즈 피스를 NEMOZ 앱에 등록하고 nemoB에서도 재생할 수 있어요. 플레이어에서는 시리즈에 들어간 앨범만 재생돼요.</p>
             <ul class="wifi-steps">
               <li><strong>앱에 등록하기</strong> · 피스를 휴대폰에 태그하면 NEMOZ 연결 링크가 떠요. 링크를 열어 앱에서 등록하세요.</li>
               <li><strong>플레이어에서 재생하기</strong> · 같은 피스를 열린 커버 안쪽의 피스 거치부에 넣으세요.</li>
@@ -226,7 +214,7 @@
       <div class="questions">
         <details>
           <summary>휴대폰에 태그하는 것과 플레이어에 넣는 건 어떻게 달라요?</summary>
-          <p>휴대폰에 태그하면 NEMOZ 앱에 피스를 등록할 수 있어요. 네모 플레이어에서 음악을 들으려면 같은 피스를 플레이어에 넣고 커버를 닫으세요. 음원이 플레이어에 저장되면 휴대폰 없이도 들을 수 있어요.</p>
+          <p>휴대폰에 태그하면 NEMOZ 앱에 피스를 등록할 수 있어요. nemoB에서 음악을 들으려면 같은 피스를 플레이어에 넣고 커버를 닫으세요. 음원이 플레이어에 저장되면 휴대폰 없이도 들을 수 있어요.</p>
         </details>
         <details>
           <summary>휴대폰에 태그했는데 NEMOZ 링크가 안 떠요.</summary>
@@ -234,8 +222,8 @@
         </details>
         <details>
           <summary>Wi-Fi 변경 및 연결 실패 시 다시 설정하기</summary>
-          <p>제품 사양에서 ‘설정 버튼’으로 표기된 버튼을 3초간 눌러 Wi-Fi 설정 모드로 들어가세요. 실제 제품에서 어느 버튼인지는 확인 중이에요.</p>
-          <p>파란 LED가 깜빡이면 Wi-Fi 연결 앱에서 플레이어에 연결한 뒤 2.4GHz Wi-Fi를 선택하고 비밀번호를 입력하세요. 5분 안에 설정을 마치지 못하면 설정 모드가 종료되고 실패 안내가 나와요.</p>
+          <p>처음 연결할 때와 같이 오른쪽 측면의 전원 버튼을 사용해요. 전원 버튼을 3초간 누르면 Wi-Fi 설정 모드로 들어가요.</p>
+          <p>파란 LED가 깜빡이면 NEMOZ 앱에서 플레이어에 연결한 뒤 2.4GHz Wi-Fi를 선택하고 비밀번호를 입력하세요. 5분 안에 설정을 마치지 못하면 설정 모드가 종료되고 실패 안내가 나와요.</p>
         </details>
         <details>
           <summary>인터넷 없이도 들을 수 있나요?</summary>
@@ -243,12 +231,12 @@
         </details>
         <details>
           <summary>앨범 피스는 곡이 몇 개 재생되나요?</summary>
-          <p>앨범 한 장에 연결된 피스예요. 피스 안에 NFC가 들어 있어요. 피스를 넣고 커버를 닫으면 해당 앨범의 수록곡을 모두 들을 수 있어요. 음원이 저장되어 있지 않으면 Wi-Fi에 연결된 상태에서 앨범 피스를 인식할 때 그 앨범이 속한 시리즈의 음원을 모두 다운로드해요. 윗면의 이전·다음 버튼으로 앨범 안에서 곡을 바꿀 수 있어요.</p>
+          <p>앨범 한 장에 연결된 피스예요. 피스 안에 NFC가 들어 있어요. 피스를 넣고 커버를 닫으면 해당 앨범의 수록곡을 모두 들을 수 있어요. 음원이 저장되어 있지 않으면 Wi-Fi에 연결된 상태에서 앨범 피스를 인식할 때 그 앨범이 속한 시리즈(앨범형 시리즈)의 음원을 모두 다운로드해요. 윗면의 이전·다음 버튼으로 앨범 안에서 곡을 바꿀 수 있어요.</p>
         </details>
         <details>
           <summary>시리즈 피스는 어떻게 다운로드하고 재생하나요?</summary>
-          <p>장르, 아티스트, 특정 연도, 데뷔 기념일처럼 하나의 주제로 엮은 음악을 피스 한 장에 한 곡씩 모을 수 있는 피스예요. 특정 연도에 발표된 곡을 모아 그해의 음악을 돌아보거나, ‘빅뱅 데뷔 20주년 기념 시리즈’처럼 한 아티스트의 활동을 곡으로 되짚어 볼 수 있어요.</p>
-          <p><strong>다운로드</strong> — 플레이어가 Wi-Fi에 연결되면 피스를 넣기 전에도 시리즈 음원을 미리 다운로드해요. 예를 들어 20곡으로 구성된 시리즈라면 20곡을 내려받아요.</p>
+          <p>장르, 아티스트, 특정 연도, 데뷔 기념일처럼 하나의 주제로 엮은 음악을 피스 한 장에 한 곡씩 모을 수 있는 피스예요. 이렇게 엮은 시리즈를 가차형 시리즈라고 해요. 특정 연도에 발표된 곡을 모아 그해의 음악을 돌아보거나, ‘빅뱅 데뷔 20주년 기념 시리즈’처럼 한 아티스트의 활동을 곡으로 되짚어 볼 수 있어요.</p>
+          <p><strong>다운로드</strong> — 플레이어가 Wi-Fi에 연결되면 피스를 넣기 전에도 가차형 시리즈 음원을 모두 미리 다운로드해요. 갖고 있는 앨범과 관계없이 받아요. 예를 들어 20곡으로 구성되어 있다면 20곡을 내려받아요. 앨범형 시리즈 음원을 먼저 받고, 그다음 가차형 시리즈 음원을 받아요.</p>
           <p><strong>재생</strong> — 피스 한 장에는 재생할 곡 한 곡이 연결돼 있어요. 1번 피스를 넣고 커버를 닫으면 1번 곡만 재생되고, 2번 곡을 들으려면 2번 피스를 넣으면 돼요. 곡이 끝나면 처음부터 다시 반복 재생돼요. 해당 음원이 저장된 뒤에는 Wi-Fi 없이도 재생할 수 있어요.</p>
         </details>
       </div>
@@ -350,7 +338,7 @@
           ledObserver.observe(ledTable);
         }
       </script>
-      <p class="fine-print">상태가 겹치면 저전력(빨강), 페어링(파랑), Wi-Fi 미연결(노랑), 음원 다운로드 중(흰색) 순으로 우선 표시돼요.</p>
+      <p class="fine-print">상태가 겹치면 저전력(빨강), 앱 연결·Wi-Fi 설정(파랑), Wi-Fi 미연결(노랑), 음원 다운로드 중(흰색) 순으로 우선 표시돼요.</p>
       <details class="troubleshoot">
         <summary>피스를 넣었는데 음악이 바로 나오지 않아요.</summary>
         <p>피스가 피스 거치부에 들어갔는지, 커버가 완전히 닫혔는지, 볼륨 휠이 무음 위치에 있는지 확인하세요. 흰색 LED가 깜빡이면 음원을 다운로드하는 중이에요. Wi-Fi 연결 안내가 들리면 연결 상태를 확인하세요.</p>
@@ -359,7 +347,7 @@
     <section id="sounds" class="guide-section" aria-labelledby="sounds-heading">
       <div class="section-head">
         <h2 id="sounds-heading">음성 안내와 효과음</h2>
-        <p>제작 검토용 음원을 미리 들을 수 있어요. 음원 길이와 언어 구성, 30초 이후 안내는 양산 사양을 확인 중이에요.</p>
+        <p>플레이어에서 나오는 음성 안내와 효과음을 미리 들을 수 있어요.</p>
       </div>
       <ol class="sound-list">
         <li><div><h3>전원 켜짐 <time class="sound-duration" datetime="PT4.0S">4.0초</time></h3><p>플레이어 전원을 켤 때 · 초록 LED가 빠르게 4번 깜빡여요.</p></div><audio controls preload="none" src="audio/01_sfx_power_on.mp3" aria-label="전원 켜짐 미리 듣기"></audio></li>
@@ -372,12 +360,13 @@
         <li><div><h3>Wi-Fi 다시 연결됨 <time class="sound-duration" datetime="PT1.8S">1.8초</time></h3><p>Wi-Fi가 다시 연결됐을 때</p></div><audio controls preload="none" src="audio/08_sfx_wifi_connected.mp3" aria-label="Wi-Fi 다시 연결됨 미리 듣기"></audio></li>
         <li><div><h3>Wi-Fi 연결 필요 <time class="sound-duration" datetime="PT11.3S">11.3초</time></h3><p>피스의 음원이 저장되어 있지 않고 Wi-Fi에도 연결되어 있지 않을 때</p><p class="voice-line">“Wi-Fi에 연결해 주세요.”</p></div><audio controls preload="none" src="audio/09_voice_wifi_connect_request.mp3" aria-label="Wi-Fi 연결 필요 미리 듣기"></audio></li>
         <li><div><h3>다운로드 중 첫 안내 <time class="sound-duration" datetime="PT8.8S">8.8초</time></h3><p>다운로드가 필요한 상태에서 피스를 넣고 3초가 지났을 때</p><p class="voice-line">“다운로드 중입니다.”</p></div><audio controls preload="none" src="audio/10_voice_downloading_1.mp3" aria-label="다운로드 중 첫 안내 미리 듣기"></audio></li>
-        <li><div><h3>다운로드 중 두 번째 안내 <time class="sound-duration" datetime="PT17.0S">17.0초</time></h3><p>설계 문서에는 다운로드가 끝나지 않은 채 30초가 지났을 때로 기록되어 있어요.</p><p class="voice-line">“다운로드 중입니다. 잠시만 기다려 주세요.”</p></div><audio controls preload="none" src="audio/11_voice_downloading_2.mp3" aria-label="다운로드 중 두 번째 안내 미리 듣기"></audio></li>
+        <li><div><h3>다운로드 중 두 번째 안내 <time class="sound-duration" datetime="PT17.0S">17.0초</time></h3><p>다운로드가 끝나지 않은 채 30초가 지났을 때</p><p class="voice-line">“다운로드 중입니다. 잠시만 기다려 주세요.”</p></div><audio controls preload="none" src="audio/11_voice_downloading_2.mp3" aria-label="다운로드 중 두 번째 안내 미리 듣기"></audio></li>
         <li><div><h3>랜덤 재생 켜기 <time class="sound-duration" datetime="PT1.8S">1.8초</time></h3><p>재생·일시정지 버튼을 3초간 눌러 랜덤 재생을 켤 때</p></div><audio controls preload="none" src="audio/12_sfx_shuffle_mode_enter.mp3" aria-label="랜덤 재생 켜기 미리 듣기"></audio></li>
         <li><div><h3>랜덤 재생 끄기 <time class="sound-duration" datetime="PT1.7S">1.7초</time></h3><p>재생·일시정지 버튼을 다시 3초간 눌러 랜덤 재생을 끌 때</p></div><audio controls preload="none" src="audio/13_sfx_shuffle_mode_exit.mp3" aria-label="랜덤 재생 끄기 미리 듣기"></audio></li>
         <li>
           <div>
             <h3>Wi-Fi에 이미 연결됨 <time class="sound-duration" datetime="PT9.6S">9.6초</time></h3>
+            <p>Wi-Fi 설정 중 플레이어에 이미 연결된 Wi-Fi를 다시 선택했을 때 · 설정 성공 안내 대신 나와요.</p>
             <p class="voice-line">“Wi-Fi에 이미 연결되어 있습니다.”</p>
             <p>한국어 → 일본어 → 영어 → 중국어</p>
           </div>

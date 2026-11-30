@@ -7,7 +7,7 @@
   const generalOptions = [...document.querySelectorAll('.general-options a')];
   const editionOptions = generalOptions.filter(option => option.hasAttribute('data-palette'));
   if (designMode) {
-    document.querySelector('#title').textContent = '네모 플레이어 디자인';
+    document.querySelector('#title').textContent = 'nemoB 디자인';
     document.querySelector('.player-nav .guide-link').removeAttribute('aria-current');
     document.querySelector('.player-nav .design-link').setAttribute('aria-current', 'page');
     const group = variant === 'artist' ? 'artist' : 'general';
@@ -238,7 +238,7 @@
       stepLabel.textContent = `${step + 1}. ${action}`;
       next.setAttribute('aria-label', stepLabel.textContent);
     }
-    stage.setAttribute('aria-label', a2oMode ? '네모 플레이어 디자인 3D 모델' : action);
+    stage.setAttribute('aria-label', a2oMode ? 'nemoB 디자인 3D 모델' : action);
     stage.dataset.step = step;
     if (!drawModel && !designMode) {
       const image = step === 2 ? 'cad-demo-open-empty.webp?v=rounded-card' :

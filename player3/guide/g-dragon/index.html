@@ -1262,10 +1262,8 @@ const MODEL_B64="KOHVQVhNoEFmZjxC9RDbQSuWbUFmZjxCKOHVQVhNoEGamTNC9RDbQSuWbUGamTN
   const discGroup=new THREE.Group(); discHolder.add(discGroup);
   const dTex=new THREE.TextureLoader().load('disc.webp'); dTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
   const DZ=PT, DR=25, DH=5.8, DT=1.2;
-  const discFinish=new THREE.MeshStandardMaterial({
-    map:dTex,emissive:0xffffff,emissiveMap:dTex,emissiveIntensity:.14,
-    transparent:true,roughness:.25,metalness:.35
-  });
+  // The print already contains the foil reflections shown in the album artwork.
+  const discFinish=new THREE.MeshBasicMaterial({map:dTex,transparent:true});
   const dTop=new THREE.Mesh(new THREE.RingGeometry(DH,DR,128,1),discFinish);
   // ring UVs: map to the square texture
   { const pos=dTop.geometry.attributes.position, uv=dTop.geometry.attributes.uv; for(let i=0;i<pos.count;i++){uv.setXY(i,pos.getX(i)/(2*DR)+0.5,pos.getY(i)/(2*DR)+0.5);} uv.needsUpdate=true; }

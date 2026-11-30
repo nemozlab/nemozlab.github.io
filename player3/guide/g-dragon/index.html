@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>G-DRAGON · 네모즈 LP 플레이어</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="../guide.css?v=artist-lp-controls">
+<link rel="stylesheet" href="../guide.css?v=piece-extraction">
 <style>
 html, body { height: 100%; }
 .wrap { display: flex; flex-direction: column; height: 100%; }
@@ -73,7 +73,10 @@ html, body { height: 100%; }
           <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg>
         </button>
       </div>
-      <button class="primary-link" type="button" id="demo-next" disabled>1. 커버 열기</button>
+      <div class="demo-step-actions">
+        <button class="demo-reset" type="button" id="demo-piece-toggle" aria-pressed="true" disabled><span>피스 표시</span> <span aria-hidden="true">ON</span></button>
+        <button class="primary-link" type="button" id="demo-next" disabled>1. 커버 열기</button>
+      </div>
     </div>
     <p class="demo-track"><span id="track-label">G-DRAGON · HOME SWEET HOME · 30초</span><span id="time"></span></p>
   </div>
@@ -93,6 +96,7 @@ const I18N = {
   '플레이어 보는 방향': {zh:'播放器视角', ja:'プレーヤーの視点'},
   '처음부터': {zh:'从头开始', ja:'最初から'},
   '자동 시연': {zh:'自动演示', ja:'自動デモ'},
+  '피스 표시': {zh:'显示唱片', ja:'ディスクを表示'},
   '재생 조작': {zh:'播放控制', ja:'再生操作'},
   '이전 곡': {zh:'上一首', ja:'前の曲'},
   '다음 곡': {zh:'下一首', ja:'次の曲'},
@@ -1292,6 +1296,12 @@ const MODEL_B64="KOHVQVhNoEFmZjxC9RDbQSuWbUFmZjxCKOHVQVhNoEGamTNC9RDbQSuWbUGamTN
   let lidT=0,lidTarget=0,armT=0,armTarget=0,discT=0,discTarget=0,spin=0,spinTarget=0;
   let playing=false,automatic=false,autoTimer,fadeTimer,toastTimer,playAttempt=0;
   const next=$('demo-next'), playback=$('demo-playback'), auto=$('demo-auto');
+  const pieceToggle=$('demo-piece-toggle');
+  pieceToggle.addEventListener('click',()=>{
+    discHolder.visible=!discHolder.visible;
+    pieceToggle.setAttribute('aria-pressed',String(discHolder.visible));
+    pieceToggle.querySelector('[aria-hidden]').textContent=discHolder.visible?'ON':'OFF';
+  });
   const stepLabels={
     open:'1. 커버 열기', remove:'2. NFC DISC 분리', insert:'3. NFC DISC 장착',
     play:'4. 톤암으로 재생', stop:'5. 재생 정지', close:'6. 커버 닫기'
@@ -1462,7 +1472,7 @@ const MODEL_B64="KOHVQVhNoEFmZjxC9RDbQSuWbUFmZjxCKOHVQVhNoEGamTNC9RDbQSuWbUGamTN
     }
     const r=canvas.getBoundingClientRect(); ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
     ray.setFromCamera(ptr,camera);
-    const hits=ray.intersectObjects(lidT>=.9 && !playing ? [armMesh,camMesh,lidMesh,dTop] : [armMesh,camMesh,lidMesh],false);
+    const hits=ray.intersectObjects(lidT>=.9 && !playing && discHolder.visible ? [armMesh,camMesh,lidMesh,dTop] : [armMesh,camMesh,lidMesh],false);
     if(!hits.length) return;
     const object=hits[0].object;
     if(object===lidMesh) toggleLid();
@@ -1498,7 +1508,7 @@ const MODEL_B64="KOHVQVhNoEFmZjxC9RDbQSuWbUFmZjxCKOHVQVhNoEGamTNC9RDbQSuWbUGamTN
   }
   root.updateMatrixWorld(true);
   const bodyBounds=new THREE.Box3();
-  root.children.filter(child=>child!==lidPivot).forEach(child=>bodyBounds.expandByObject(child));
+  root.children.filter(child=>child!==lidPivot && child!==discHolder).forEach(child=>bodyBounds.expandByObject(child));
   lidGeo.computeBoundingBox();
   const lidLocalCorners=boxCorners(lidGeo.boundingBox);
   const lidWorldCorners=lidLocalCorners.map(corner=>corner.clone());
@@ -1506,7 +1516,8 @@ const MODEL_B64="KOHVQVhNoEFmZjxC9RDbQSuWbUFmZjxCKOHVQVhNoEGamTNC9RDbQSuWbUGamTN
     new THREE.Vector3(-DR,-DR,DZ),new THREE.Vector3(DR,DR,DZ+DT)
   ));
   const discWorldCorners=discLocalCorners.map(corner=>corner.clone());
-  const silhouetteCorners=[...boxCorners(bodyBounds),...lidWorldCorners,...discWorldCorners];
+  const silhouetteCorners=[...boxCorners(bodyBounds),...lidWorldCorners];
+  const silhouetteWithDisc=[...silhouetteCorners,...discWorldCorners];
   const openBounds=new THREE.Box3();
   const closedCenter=new THREE.Vector3(0,24,0), openCenter=new THREE.Vector3();
   const orbitOffset=new THREE.Vector3(), viewDirection=new THREE.Vector3();
@@ -1517,12 +1528,13 @@ const MODEL_B64="KOHVQVhNoEFmZjxC9RDbQSuWbUFmZjxCKOHVQVhNoEGamTNC9RDbQSuWbUGamTN
     const scale=1+0.30*progress;
     const intendedDistance=Math.max(controls.minDistance,(orbitOffset.length()-fitPadding)/previousScale*scale);
     previousScale=scale;
+    const visibleCorners=discHolder.visible?silhouetteWithDisc:silhouetteCorners;
     if(progress>0){
       lidPivot.updateMatrixWorld(true);
       lidWorldCorners.forEach((corner,index)=>corner.copy(lidLocalCorners[index]).applyMatrix4(lidMesh.matrixWorld));
       discHolder.updateMatrixWorld(true);
       discWorldCorners.forEach((corner,index)=>corner.copy(discLocalCorners[index]).applyMatrix4(discHolder.matrixWorld));
-      openBounds.setFromPoints(silhouetteCorners).getCenter(openCenter);
+      openBounds.setFromPoints(visibleCorners).getCenter(openCenter);
       controls.target.copy(closedCenter).lerp(openCenter,progress);
     }else controls.target.copy(closedCenter);
     camera.position.copy(controls.target).add(orbitOffset.setLength(intendedDistance));
@@ -1539,7 +1551,7 @@ const MODEL_B64="KOHVQVhNoEFmZjxC9RDbQSuWbUFmZjxCKOHVQVhNoEGamTNC9RDbQSuWbUGamTN
     const horizontalLimit=verticalLimit*camera.aspect;
     // Fit both the chassis and the moving lid in the rotated perspective frame.
     let fit=distance;
-    for(const corner of silhouetteCorners){
+    for(const corner of visibleCorners){
       pointOffset.subVectors(corner,controls.target);
       const depth=pointOffset.dot(viewDirection);
       fit=Math.max(fit,depth+Math.abs(pointOffset.dot(viewRight))/horizontalLimit,
@@ -1569,7 +1581,7 @@ const MODEL_B64="KOHVQVhNoEFmZjxC9RDbQSuWbUFmZjxCKOHVQVhNoEGamTNC9RDbQSuWbUGamTN
     renderer.render(scene,camera);
     requestAnimationFrame(frame);
   }
-  $('demo-reset').disabled=playback.disabled=auto.disabled=false;
+  $('demo-reset').disabled=playback.disabled=auto.disabled=pieceToggle.disabled=false;
   ui(); requestAnimationFrame(frame);
 })().catch(err=>{const status=document.getElementById('toast');status.hidden=false;status.textContent=tr('3D 모델을 불러오지 못했어요. 페이지를 새로 고쳐 주세요.');console.error(err);});
 </script>

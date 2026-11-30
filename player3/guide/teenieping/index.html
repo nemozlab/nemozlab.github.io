@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>티니핑 큐브 · 네모 플레이어 디자인</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../guide.css?v=teenieping-cube">
+  <link rel="stylesheet" href="../guide.css?v=piece-extraction">
   <style>
     html, body, main { height: 100%; }
     main { display: flex; flex-direction: column; }
@@ -21,7 +21,7 @@
     .demo-expand[hidden] { display: none; }
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-  <script defer src="cube.js?v=1"></script>
+  <script defer src="cube.js?v=piece-visibility"></script>
 </head>
 <body>
   <main>
@@ -48,6 +48,9 @@
             <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"/></svg>
           </button>
           <button type="button" class="demo-reset" id="demo-auto" aria-label="자동 회전" aria-pressed="false" disabled>AUTO</button>
+        </div>
+        <div class="demo-step-actions">
+          <button class="demo-reset" type="button" id="demo-piece-toggle" aria-pressed="true" disabled><span>피스 표시</span> <span aria-hidden="true">ON</span></button>
         </div>
       </div>
     </div>

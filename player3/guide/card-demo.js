@@ -1033,8 +1033,8 @@
     resize();
     update(step);
     if (designMode) {
-      function createDesignSticker() {
-        const sticker = new THREE.Mesh(new THREE.PlaneGeometry(53, 40), new THREE.MeshBasicMaterial());
+      function createDesignSticker(material = new THREE.MeshBasicMaterial()) {
+        const sticker = new THREE.Mesh(new THREE.PlaneGeometry(53, 40), material);
         sticker.rotation.x = Math.PI / 2;
         sticker.position.set(-1, 5.54, -1);
         scene.add(sticker);
@@ -1055,7 +1055,9 @@
         return map;
       };
       if (variant === 'basic') {
-        createDesignSticker().material.color.setHex(0xffffff);
+        const stickerMaterial = shell.clone();
+        stickerMaterial.color.lerp(new THREE.Color(0xffffff), .08);
+        createDesignSticker(stickerMaterial);
       } else if (a2oMode) {
         const sticker = createDesignSticker();
         // The original A2O SOUL prototype from the player introduction.
@@ -1095,7 +1097,55 @@
         buttons.color.setStyle('#232428').convertSRGBToLinear();
         powerMaterial.color.copy(buttons.color);
         wheelMaterial.color.copy(buttons.color);
-        sticker.material.color.setStyle('#c5c7ca').convertSRGBToLinear();
+        sticker.material.map = canvasTexture(768, 580, ink => {
+          const {width, height} = ink.canvas;
+          const silver = ink.createLinearGradient(0, 0, width, height);
+          silver.addColorStop(0, '#475065');
+          silver.addColorStop(.48, '#697286');
+          silver.addColorStop(1, '#3c4358');
+          ink.fillStyle = silver;
+          ink.fillRect(0, 0, width, height);
+
+          ink.save();
+          ink.translate(width * .56, height * .46);
+          ink.rotate(-.42);
+          ink.scale(1, .35);
+          const haze = ink.createRadialGradient(0, 0, 16, 0, 0, width * .55);
+          haze.addColorStop(0, 'rgba(194, 204, 246, .48)');
+          haze.addColorStop(.58, 'rgba(151, 160, 227, .22)');
+          haze.addColorStop(1, 'rgba(151, 160, 227, 0)');
+          ink.fillStyle = haze;
+          ink.fillRect(-width, -height, 2 * width, 2 * height);
+          ink.restore();
+
+          const inks = ['#f8fbff', '#d6e6fb', '#b1b7ee'];
+          let seed = 23891;
+          const scatter = () => {
+            seed = seed * 48271 % 2147483647;
+            return seed / 2147483647;
+          };
+          for (let i = 0; i < 184; i++) {
+            const x = 12 + scatter() * (width - 24);
+            const drift = height * (.74 - .46 * x / width);
+            const y = i < 92 ? 12 + scatter() * (height - 24) : drift + (scatter() - .5) * 250;
+            ink.globalAlpha = .28 + scatter() * .64;
+            ink.fillStyle = inks[i % inks.length];
+            ink.beginPath();
+            ink.arc(x, y, 1.1 + scatter() ** 2 * 3.1, 0, Math.PI * 2);
+            ink.fill();
+          }
+          ink.globalAlpha = .88;
+          ink.fillStyle = '#f3f7ff';
+          for (const [x, y, r] of [[128, 182, 8], [243, 392, 6], [392, 274, 9], [558, 128, 7], [647, 362, 8]]) {
+            ink.beginPath();
+            ink.moveTo(x, y - r);
+            ink.quadraticCurveTo(x + 1, y - 1, x + r * .72, y);
+            ink.quadraticCurveTo(x + 1, y + 1, x, y + r);
+            ink.quadraticCurveTo(x - 1, y + 1, x - r * .72, y);
+            ink.quadraticCurveTo(x - 1, y - 1, x, y - r);
+            ink.fill();
+          }
+        });
         glass.color.setStyle('#e3e6e9').convertSRGBToLinear();
         glass.opacity = .16;
         card.material[1].color.setHex(0x212123);

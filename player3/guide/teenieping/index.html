@@ -21,16 +21,14 @@
     }
     .cube-photo {
       width: min(100%, 100cqh);
-      aspect-ratio: 1;
-      overflow: hidden;
       mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent),
         linear-gradient(transparent, black 4%, black 96%, transparent);
       mask-composite: intersect;
     }
-    .cube-photo img { width: 200%; height: auto; max-width: none; }
-    .cube-photo[data-view="back"] img { transform: translateX(-50%); }
+    .cube-photo img { width: 100%; height: auto; }
+    .cube-photo img[hidden] { display: none; }
   </style>
-  <script defer src="views.js?v=1"></script>
+  <script defer src="views.js?v=two-photos"></script>
 </head>
 <body>
   <main>
@@ -40,8 +38,9 @@
       <button type="button" class="demo-expand" id="cube-expand" hidden>전체 화면</button>
     </div>
     <div class="demo-viewer">
-      <figure class="cube-photo" data-view="front">
-        <img src="../images/artist-teenieping-views.webp" width="1774" height="887" alt="티니핑 큐브 전면 사선 이미지">
+      <figure class="cube-photo">
+        <img data-photo="front" src="../images/artist-teenieping-front.webp" width="887" height="887" alt="티니핑 큐브 전면 사선 이미지">
+        <img data-photo="back" src="../images/artist-teenieping-back.webp" width="887" height="887" alt="티니핑 큐브 뒷면 사선 이미지" hidden>
       </figure>
     </div>
   </main>

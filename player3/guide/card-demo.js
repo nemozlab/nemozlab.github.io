@@ -1358,11 +1358,7 @@
           material.needsUpdate = true;
         }
         const editionMarks = {kids: kidsFrontMark, pop: popFrontMark, najeon: najeonFront};
-<<<<<<< Updated upstream
-=======
         const popButtonIconInk = new THREE.Color(0xfff3d7).convertSRGBToLinear();
-        setCardAttached(true);
->>>>>>> Stashed changes
         function applyPalette(selected) {
           selected.dataset.palette.split(',').forEach((hex, index) => {
             materials[index].color.setStyle(`#${hex}`).convertSRGBToLinear();

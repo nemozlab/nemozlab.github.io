@@ -1303,7 +1303,7 @@
         skin.add(kidsOrnaments);
         const [kidsPattern, kidsWrap, kidsEarth, kidsInterior, popRear, popListening] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
-          loadPrint('images/kids-connected-print-bloom.webp?v=raised-sprout'),
+          loadPrint('images/kids-connected-print-bloom.webp?v=garden-buttons'),
           loadPrint('images/kids-grille-earth-ink.webp'),
           loadPrint('images/kids-interior-garden.webp'),
           loadPrint('images/pop-retro-rear.webp'),
@@ -1454,7 +1454,8 @@
                     float fromRear = max(0.0, 24.27 - printPosition.y);
                     vec2 netPoint = foldPoint + sign(foldPoint) * edge * fromRear;
                     if (rearBody || raisedGrille) {
-                      netPoint *= mix(.66, 1.0, smoothstep(13.4, 22.35, radius));
+                      // Bring the characters into the space around the globe and keep the returns registered.
+                      netPoint *= mix(.80, 1.0, smoothstep(12.0, 19.8, radius));
                     }
                     vec2 netUv = vec2(0.5) + netPoint / vec2(116.0, 104.0);
                     vec3 inkColor = sRGBToLinear(texture2D(kidsWrap, netUv)).rgb;

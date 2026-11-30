@@ -1245,24 +1245,33 @@
         ).convertSRGBToLinear();
         powerMaterial.color.copy(buttons.color);
         wheelMaterial.color.copy(buttons.color);
-        // Fit the complete artwork inside the card footprint with a quiet border.
-        const liner = canvasTexture(960, 724, ink => {
-          const {width, height} = ink.canvas;
-          const artworkWidth = width * .875;
-          const artworkHeight = artworkWidth * constellation.image.height / constellation.image.width;
+        // Match the liner over the screw holes to the print on the fixed surround.
+        const liner = canvasTexture(960, 636, ink => {
+          ink.drawImage(constellation.image, 0, 0);
+          // End the five lower strokes with round star points above the seated piece's edge.
+          const trimY = 537;
           ink.fillStyle = linerColor;
-          ink.fillRect(0, 0, width, height);
-          ink.drawImage(constellation.image, (width - artworkWidth) / 2,
-            (height - artworkHeight) / 2, artworkWidth, artworkHeight);
+          ink.fillRect(0, trimY, ink.canvas.width, ink.canvas.height - trimY);
+          ink.fillStyle = '#f5f5f5';
+          for (const x of [210.5, 255.5, 372.5, 653, 749]) {
+            ink.beginPath();
+            ink.arc(x, trimY, 5.5, 0, 2 * Math.PI);
+            ink.fill();
+          }
         });
-        createDesignSticker(new THREE.MeshBasicMaterial({map: liner}));
+        const sticker = createDesignSticker(new THREE.MeshBasicMaterial({map: liner}));
+        const printArea = new THREE.Vector4(-32.5, -25.8, 65, 43);
+        const {width, height} = sticker.geometry.parameters;
+        liner.repeat.set(width / printArea.z, height / printArea.w);
+        liner.offset.set(
+          (sticker.position.x - width / 2 - printArea.x) / printArea.z,
+          (sticker.position.z - height / 2 - printArea.y) / printArea.w,
+        );
 
-        const surroundArea = new THREE.Vector4(-32.5, -25.8, 65, 43);
-        const surroundColor = new THREE.Color(linerColor).convertSRGBToLinear();
         frontShell.material = shell.clone();
         frontShell.material.onBeforeCompile = shader => {
-          shader.uniforms.surroundArea = {value: surroundArea};
-          shader.uniforms.surroundColor = {value: surroundColor};
+          shader.uniforms.constellation = {value: liner};
+          shader.uniforms.printArea = {value: printArea};
           const cabinetVaryings = 'varying vec3 cabinetPoint; varying vec3 cabinetNormal;';
           shader.vertexShader = shader.vertexShader
             .replace('#include <common>', `#include <common>\n${cabinetVaryings}`)
@@ -1270,17 +1279,18 @@
           shader.fragmentShader = shader.fragmentShader
             .replace('#include <common>', `#include <common>
               ${cabinetVaryings}
-              uniform vec4 surroundArea;
-              uniform vec3 surroundColor;
+              uniform sampler2D constellation;
+              uniform vec4 printArea;
             `)
             .replace('#include <tonemapping_fragment>', `
-              vec2 surroundUv = (cabinetPoint.xz - surroundArea.xy) / surroundArea.zw;
+              vec2 stickerUv = (cabinetPoint.xz - printArea.xy) / printArea.zw;
               bool frontSurround = cabinetPoint.y < 9.35 &&
                 (abs(cabinetPoint.x) < 31.8 || cabinetPoint.x * cabinetNormal.x < 17.0);
-              if (frontSurround && all(greaterThanEqual(surroundUv, vec2(0.0))) &&
-                  all(lessThanEqual(surroundUv, vec2(1.0)))) {
+              if (frontSurround && all(greaterThanEqual(stickerUv, vec2(0.0))) &&
+                  all(lessThanEqual(stickerUv, vec2(1.0)))) {
+                vec3 ink = sRGBToLinear(texture2D(constellation, stickerUv)).rgb;
                 float face = max(0.0, -normalize(cabinetNormal).y);
-                gl_FragColor.rgb = surroundColor * mix(.79, 1.0, face);
+                gl_FragColor.rgb = ink * mix(.79, 1.0, face);
               }
               #include <tonemapping_fragment>
             `);

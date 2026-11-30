@@ -73,7 +73,7 @@
       if (event.data === 'nemoz-artist-close') setFullscreen(false);
     });
     view.hidden = false;
-    frame.src = artist === 'teenieping' ? './teenieping/?v=artist-frame' : './g-dragon/?v=smoke-cover';
+    frame.src = artist === 'teenieping' ? './teenieping/?v=shadow-free' : './g-dragon/?v=shadow-free';
   }
 
   const stage = document.querySelector('#demo-stage');
@@ -579,12 +579,13 @@
     const shell = new THREE.MeshStandardMaterial({color: 0xc5cad0, roughness: .94, side: THREE.DoubleSide});
     const clearCoverColor = 0x829ba8;
     const glass = new THREE.MeshPhysicalMaterial({
-      color: clearCoverColor, roughness: .60, metalness: 0,
-      transparent: true, opacity: designMode ? .32 : .25, depthWrite: false,
+      color: a2oMode ? 0x42464d : clearCoverColor, roughness: .60, metalness: 0,
+      transparent: true, opacity: a2oMode ? .15 : designMode ? .32 : .25, depthWrite: false,
       clearcoat: designMode ? .65 : 0, clearcoatRoughness: .24,
     });
     if (designMode) {
-      // The molded bevel is denser than the clear face, even when the lid is open.
+      // Keep the A2O cover bevel smoked to match its graphite side panel.
+      const bevelOpacity = a2oMode ? '0.28' : '0.70';
       glass.onBeforeCompile = shader => {
         const lidNormal = 'varying vec3 lidNormal;';
         shader.vertexShader = shader.vertexShader
@@ -595,7 +596,7 @@
           .replace('#include <normal_fragment_maps>', `
             #include <normal_fragment_maps>
             float lidBevel = 1.0 - smoothstep(0.20, 0.94, abs(normalize(lidNormal).y));
-            diffuseColor.a = mix(diffuseColor.a, 0.70, lidBevel);
+            diffuseColor.a = mix(diffuseColor.a, ${bevelOpacity}, lidBevel);
           `);
       };
     }

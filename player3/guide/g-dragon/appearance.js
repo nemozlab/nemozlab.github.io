@@ -5,6 +5,23 @@ function printCanvas(width, height) {
   return [canvas, canvas.getContext('2d')];
 }
 
+function applyPlatterFinish(THREE, deck, platterHeight) {
+  // Color the raised CAD surface directly to avoid a second, overlapping platter.
+  const positions = deck.geometry.getAttribute('position');
+  const deckColor = deck.material.color.clone();
+  const platterColor = new THREE.Color(0x39434a);
+  const colors = new THREE.Float32BufferAttribute(new Float32Array(positions.count * 3), 3);
+  for (let index = 0; index < positions.count; index++) {
+    const onPlatter = Math.abs(positions.getZ(index) - platterHeight) < 0.01 &&
+      Math.hypot(positions.getX(index), positions.getY(index)) < 20.01;
+    const color = onPlatter ? platterColor : deckColor;
+    colors.setXYZ(index, color.r, color.g, color.b);
+  }
+  deck.geometry.setAttribute('color', colors);
+  deck.material.color.setHex(0xffffff);
+  deck.material.vertexColors = true;
+}
+
 function colorTourWordmark(image) {
   const [canvas, ink] = printCanvas(image.width, image.height);
   // Letter boundaries in the existing 4096px wordmark. Colors follow the tour duct tape.
@@ -45,7 +62,7 @@ function albumTourMark(ticket) {
   return canvas;
 }
 
-async function makeArtistPrints(THREE, renderer) {
+async function makeArtistSidePrints(THREE, renderer) {
   const loader = new THREE.TextureLoader();
   const [wordmarkAsset, ticketAsset] = await Promise.all([
     loader.loadAsync('../../gd-wordmark-color.png'),
@@ -65,7 +82,7 @@ async function makeArtistPrints(THREE, renderer) {
   }
 
   // The print planes are ordered front, side, back, side.
-  const sides = [[wordmark, 568], [albumMark, 260], [humanMark, 155], [albumMark, 260]].map(([mark, width]) => {
+  return [[wordmark, 568], [albumMark, 260], [humanMark, 155], [albumMark, 260]].map(([mark, width]) => {
     const [canvas, ink] = printCanvas(960, 576);
     ink.fillStyle = '#1c2023';
     ink.fillRect(0, 0, canvas.width, canvas.height);
@@ -73,28 +90,4 @@ async function makeArtistPrints(THREE, renderer) {
     draw(ink, mark, canvas.width / 2, canvas.height / 2, width);
     return makeMap(canvas);
   });
-
-  const [deck, ink] = printCanvas(1024, 1024);
-  ink.beginPath();
-  ink.arc(512, 512, 390, 0, Math.PI * 2);
-  ink.lineWidth = 2.5;
-  ink.strokeStyle = '#617276';
-  ink.stroke();
-  return {sides, deck: makeMap(deck)};
-}
-
-function applyArtistDeckPrint(material, map) {
-  material.onBeforeCompile = shader => {
-    shader.uniforms.artistDeckPrint = {value: map};
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 deckPoint; varying vec3 deckNormal;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\ndeckPoint = position; deckNormal = normal;');
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform sampler2D artistDeckPrint; varying vec3 deckPoint; varying vec3 deckNormal;')
-      .replace('#include <color_fragment>', `#include <color_fragment>
-        if (deckPoint.z >= 39.5 && deckNormal.z > 0.75) {
-          vec4 printColor = texture2D(artistDeckPrint, deckPoint.xy / 70.0 + 0.5);
-          diffuseColor.rgb = mix(diffuseColor.rgb, printColor.rgb, printColor.a);
-        }`);
-  };
 }

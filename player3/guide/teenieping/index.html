@@ -24,9 +24,6 @@
       /* Match the product scale and optical center of the neighboring LP viewer. */
       width: min(71cqw, calc((100cqh - var(--lp-controls-height)) * .95));
       transform: translateY(calc((100cqh - var(--lp-controls-height)) * .034 - var(--lp-controls-height) / 2));
-      mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent),
-        linear-gradient(transparent, black 4%, black 96%, transparent);
-      mask-composite: intersect;
     }
     .cube-photo img { width: 100%; height: auto; }
     .cube-photo img[data-photo="back"] { transform: scale(.97); }
@@ -46,8 +43,8 @@
     </div>
     <div class="demo-viewer">
       <figure class="cube-photo">
-        <img data-photo="front" src="../images/artist-teenieping-front.webp" width="887" height="887" alt="티니핑 큐브 전면 사선 이미지">
-        <img data-photo="back" src="../images/artist-teenieping-back.webp" width="887" height="887" alt="티니핑 큐브 뒷면 사선 이미지" hidden>
+        <img data-photo="front" src="../images/artist-teenieping-front.webp?v=shadow-free" width="887" height="887" alt="티니핑 큐브 전면 사선 이미지">
+        <img data-photo="back" src="../images/artist-teenieping-back.webp?v=shadow-free" width="887" height="887" alt="티니핑 큐브 뒷면 사선 이미지" hidden>
       </figure>
     </div>
   </main>

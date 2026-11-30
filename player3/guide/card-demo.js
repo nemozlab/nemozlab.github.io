@@ -1435,7 +1435,7 @@
         skin.add(kidsOrnaments);
         const [kidsPattern, kidsWrap, kidsEarth, kidsInterior, popRear, popListening] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
-          loadPrint('images/kids-surface-print.webp'),
+          loadPrint('images/kids-surface-print.webp?v=orbit-art'),
           loadPrint('images/kids-grille-earth-ink.webp'),
           loadPrint('images/kids-interior-garden.webp'),
           loadPrint('images/pop-retro-rear.webp'),
@@ -1571,6 +1571,20 @@
           ink.fill(star);
           ink.stroke(star);
           ink.restore();
+
+          ink.strokeStyle = '#609ec2';
+          ink.lineWidth = 4.2;
+          ink.lineCap = 'round';
+          ink.stroke(new Path2D('M 359 54 Q 375 45 393 48 M 369 64 Q 382 58 394 60 ' +
+            'M 605 43 Q 618 33 633 34 M 611 53 Q 625 44 637 45'));
+
+          ink.fillStyle = '#f4c958';
+          ink.strokeStyle = '#343237';
+          ink.lineWidth = 3.4;
+          const dot = new Path2D();
+          dot.ellipse(672, 62, 7.7, 7.2, 0, 0, 2 * Math.PI);
+          ink.fill(dot);
+          ink.stroke(dot);
         });
         for (const material of [shell, skinMaterial]) {
           material.onBeforeCompile = shader => {

@@ -1140,38 +1140,27 @@
         const popPrintActive = {value: false};
         const kidsOrnaments = new THREE.Group();
         const ornamentRow = drawingLed.position.y;
-        const flower = new THREE.Group();
-        flower.position.set(24.4, ornamentRow + 5.25, 25.65);
-        flower.scale.set(1.43, 1.24, 1.44);
-        const materialForFlower = color => new THREE.MeshStandardMaterial({
-          color: new THREE.Color(color).convertSRGBToLinear(), roughness: .74,
+        const nameBadge = new THREE.Group();
+        nameBadge.position.set(24.1, ornamentRow + 5.25, 25.63);
+        nameBadge.rotation.x = Math.PI * .32;
+        const nameOutline = new THREE.Shape();
+        nameOutline.moveTo(-1.15, .22);
+        nameOutline.quadraticCurveTo(-1.36, 1.20, -2.45, 1.32);
+        nameOutline.bezierCurveTo(-4.55, 1.42, -6.6, 1.93, -6.7, 3.93);
+        nameOutline.bezierCurveTo(-6.82, 5.58, -5.55, 6.69, -3.78, 6.80);
+        nameOutline.bezierCurveTo(-1.22, 7.08, 2.31, 7.02, 4.22, 6.72);
+        nameOutline.bezierCurveTo(6.06, 6.48, 6.82, 5.45, 6.67, 3.84);
+        nameOutline.bezierCurveTo(6.4, 1.91, 4.61, 1.39, 2.43, 1.30);
+        nameOutline.quadraticCurveTo(1.39, 1.25, 1.12, .22);
+        nameOutline.closePath();
+        const nameGeometry = new THREE.ExtrudeGeometry(nameOutline, {
+          depth: .78, bevelThickness: .46, bevelSize: .44, bevelSegments: 8, curveSegments: 18,
         });
-        const stemMaterial = materialForFlower('#83b847');
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(.64, .79, 4.1, 18), stemMaterial);
-        stem.rotation.x = Math.PI / 2;
-        stem.position.z = 1.75;
-        flower.add(stem);
-        const bloomGeometry = new THREE.SphereGeometry(1, 24, 16);
-        const petalMaterial = materialForFlower('#ef88ac');
-        for (let i = 0; i < 5; i++) {
-          const angle = Math.PI / 2 + i * 2 * Math.PI / 5;
-          const petal = new THREE.Mesh(bloomGeometry, petalMaterial);
-          petal.scale.set(1.23, .87, 1.38);
-          petal.position.set(1.54 * Math.cos(angle), 0, 4.65 + 1.54 * Math.sin(angle));
-          flower.add(petal);
-        }
-        const flowerCenter = new THREE.Mesh(bloomGeometry, materialForFlower('#ffd358'));
-        flowerCenter.scale.set(1.18, 1.05, 1.18);
-        flowerCenter.position.z = 4.65;
-        flower.add(flowerCenter);
-        for (const side of [-1, 1]) {
-          const leaf = new THREE.Mesh(bloomGeometry, stemMaterial);
-          leaf.scale.set(1.2, .61, .5);
-          leaf.rotation.y = -side * .39;
-          leaf.position.set(side * .98, 0, 1.32);
-          flower.add(leaf);
-        }
-        kidsOrnaments.add(flower);
+        const nameMaterial = new THREE.MeshStandardMaterial({
+          color: new THREE.Color('#eac7ef').convertSRGBToLinear(), roughness: .74,
+        });
+        nameBadge.add(new THREE.Mesh(nameGeometry, nameMaterial));
+        kidsOrnaments.add(nameBadge);
 
         const cloudOutline = new THREE.Shape();
         cloudOutline.moveTo(-5.6, .45);
@@ -1210,14 +1199,22 @@
         });
         kidsOrnaments.add(cloud);
         skin.add(kidsOrnaments);
-        const [kidsPattern, kidsWrap, kidsEarth, kidsInterior, popRear, popListening] = await Promise.all([
+        const [kidsPattern, kidsWrap, kidsEarth, kidsInterior, popRear, popListening, kidsName] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
           loadPrint('images/kids-connected-print-bloom.webp?v=raised-sprout'),
           loadPrint('images/kids-grille-earth-ink.webp'),
           loadPrint('images/kids-interior-garden.webp'),
           loadPrint('images/pop-retro-rear.webp'),
           loadPrint('images/pop-interior-listening.webp'),
+          loadPrint('images/kids-name-jujiyu.png'),
         ]);
+        const namePrint = new THREE.Mesh(
+          new THREE.PlaneGeometry(11.4, 4.25),
+          new THREE.MeshBasicMaterial({map: kidsName, transparent: true, alphaTest: .25}),
+        );
+        namePrint.position.set(0, 4.19, 1.26);
+        namePrint.userData.printMark = true;
+        nameBadge.add(namePrint);
         const popWrap = canvasTexture(1160, 1040, ink => {
           ink.scale(10, 10);
           ink.fillStyle = '#f8d831';

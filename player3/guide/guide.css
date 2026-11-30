@@ -316,6 +316,8 @@ html:has(.demo-fullscreen[open]) { overflow: hidden; }
 .player-design .artist-options a[aria-current="page"] { border-color: var(--green); background: var(--mist); color: var(--green); }
 .artist-player-view { margin-top: 10px; overflow: hidden; border: 1px solid #e4eaed; border-radius: 14px; background: #f4f7f8; }
 .artist-player-view iframe { display: block; width: 100%; height: clamp(440px, 73dvh, 680px); border: 0; }
+[data-artist="g-dragon"] .artist-player-view { overflow: visible; border: 0; background: var(--paper); }
+html[data-artist="g-dragon"][data-artist-fullscreen] .artist-player-view iframe { padding: 8px 12px 0; }
 .artist-player-head:not([hidden]) { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--paper); }
 .artist-player-head strong { font-size: 20px; font-weight: 600; }
 #artist-player-close { min-height: 44px; padding: 8px 14px; }

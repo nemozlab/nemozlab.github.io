@@ -64,23 +64,13 @@ async function makeArtistPrints(THREE, renderer) {
     return map;
   }
 
-  const sides = [0, 1, 2, 3].map(face => {
+  // The print planes are ordered front, side, back, side.
+  const sides = [[wordmark, 568], [albumMark, 260], [humanMark, 155], [albumMark, 260]].map(([mark, width]) => {
     const [canvas, ink] = printCanvas(960, 576);
     ink.fillStyle = '#1c2023';
     ink.fillRect(0, 0, canvas.width, canvas.height);
 
-    if (face === 0) {
-      // One paired front lockup. The surrounding shell is deliberately unprinted.
-      draw(ink, wordmark, 407, 289, 568);
-      ink.fillStyle = '#4b565b';
-      ink.fillRect(717, 247, 2, 84);
-      draw(ink, humanMark, 788, 289, 86);
-    } else if (face === 2) {
-      draw(ink, albumMark, 480, 287, 260);
-    } else if (face === 3) {
-      ink.globalAlpha = .56;
-      draw(ink, humanMark, 480, 288, 155);
-    }
+    draw(ink, mark, canvas.width / 2, canvas.height / 2, width);
     return makeMap(canvas);
   });
 
@@ -90,8 +80,6 @@ async function makeArtistPrints(THREE, renderer) {
   ink.lineWidth = 2.5;
   ink.strokeStyle = '#617276';
   ink.stroke();
-  ink.globalAlpha = .76;
-  draw(ink, humanMark, 128, 167, 58);
   return {sides, deck: makeMap(deck)};
 }
 

@@ -115,7 +115,7 @@
   const skinToggle = document.querySelector('#demo-skin-toggle');
   const skinSwatches = [...skinPanel.querySelectorAll('[data-color]')];
   const photoViews = {
-    front: 'cad-face.webp', top: 'top-drawing.webp', left: 'cad-left.webp?v=contrast',
+    front: 'cad-face.webp', top: 'cad-top.webp?v=button-icons', left: 'cad-left.webp?v=contrast',
     right: 'cad-right.webp?v=contrast', back: 'cad-back.webp',
     'back-right': 'cad-back-right.webp', 'back-left': 'cad-back-left.webp', 'front-left': 'cad-front-left.webp',
   };
@@ -640,13 +640,14 @@
     const powerMaterial = designMode ? buttons.clone() : buttons;
     scene.add(trackButtons, controlMesh('power', powerMaterial));
     scene.add(controlMesh('wheel', wheelMaterial), controlMesh('usb', portMaterial));
-    // Keep the CAD opening cover in the same print coordinates as the surrounding skin.
-    const openingGeometry = new THREE.CircleGeometry(.91, 48).translate(21.7, 9.6, 25.904);
+    // The production LED sits to the right of the playback buttons.
+    const ledPosition = new THREE.Vector3(21.7, 9.6, 25.925);
+    const openingGeometry = new THREE.CircleGeometry(.91, 48)
+      .translate(ledPosition.x, ledPosition.y, 25.904);
     const originalOpening = new THREE.Mesh(openingGeometry, skinMaterial);
     skin.add(originalOpening);
-    // Display the LED at the drawing location.
     const drawingLed = new THREE.Mesh(new THREE.CircleGeometry(.8, 48), ledMaterial);
-    drawingLed.position.set(-21.7, 9.6, 25.925);
+    drawingLed.position.copy(ledPosition);
     skin.add(drawingLed);
 
     // Paths from the supplied top-view drawing, in model units about each button center.
@@ -1432,7 +1433,7 @@
         const kidsOrnaments = new THREE.Group();
         const ornamentRow = drawingLed.position.y;
         const flower = new THREE.Group();
-        flower.position.set(24.4, ornamentRow + 5.25, 25.65);
+        flower.position.set(24.4, ornamentRow + 9.3, 25.65);
         flower.scale.set(1.43, 1.24, 1.44);
         const materialForFlower = color => new THREE.MeshStandardMaterial({
           color: new THREE.Color(color).convertSRGBToLinear(), roughness: .74,
@@ -1505,7 +1506,7 @@
         skin.add(kidsOrnaments);
         const [kidsPattern, kidsWrap, kidsInterior, popRear, popListening, najeonInterior] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
-          loadPrint('images/kids-surface-print.webp?v=clean-yellow-deck'),
+          loadPrint('images/kids-surface-print.webp?v=right-led'),
           loadPrint('images/kids-interior-garden.webp?v=picnic-liner'),
           loadPrint('images/pop-retro-rear.webp'),
           loadPrint('images/pop-interior-listening.webp'),

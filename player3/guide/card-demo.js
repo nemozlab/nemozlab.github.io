@@ -70,7 +70,7 @@
       if (event.data === 'nemoz-artist-close') setFullscreen(false);
     });
     view.hidden = false;
-    frame.src = artist === 'teenieping' ? './teenieping/?v=two-photos' : './g-dragon/';
+    frame.src = artist === 'teenieping' ? './teenieping/?v=artist-sizing' : './g-dragon/';
   }
 
   const stage = document.querySelector('#demo-stage');

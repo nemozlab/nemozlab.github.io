@@ -578,43 +578,25 @@
 
     const shell = new THREE.MeshStandardMaterial({color: 0xc5cad0, roughness: .94, side: THREE.DoubleSide});
     const clearCoverColor = 0x829ba8;
+    const coverTints = {najeon: 0x676d73, pop: 0xbbab7b};
     const glass = new THREE.MeshPhysicalMaterial({
-      color: a2oMode ? 0x657782 : clearCoverColor, roughness: .60, metalness: 0,
-      transparent: true, opacity: a2oMode ? .15 : designMode ? .32 : .25, depthWrite: false,
+      color: a2oMode ? coverTints.najeon : clearCoverColor, roughness: .60, metalness: 0,
+      transparent: true, opacity: designMode ? .32 : .25, depthWrite: false,
       clearcoat: designMode ? .65 : 0, clearcoatRoughness: .24,
     });
     if (designMode) {
-      const bevelOpacity = a2oMode ? '0.21' : '0.70';
       glass.onBeforeCompile = shader => {
-        const lidVaryings = 'varying vec3 lidNormal;' + (a2oMode ? ' varying vec3 lidPoint;' : '');
+        const lidNormal = 'varying vec3 lidNormal;';
         shader.vertexShader = shader.vertexShader
-          .replace('#include <common>', `#include <common>\n${lidVaryings}`)
+          .replace('#include <common>', `#include <common>\n${lidNormal}`)
           .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nlidNormal = objectNormal;');
         shader.fragmentShader = shader.fragmentShader
-          .replace('#include <common>', `#include <common>\n${lidVaryings}`)
+          .replace('#include <common>', `#include <common>\n${lidNormal}`)
           .replace('#include <normal_fragment_maps>', `
             #include <normal_fragment_maps>
             float lidBevel = 1.0 - smoothstep(0.20, 0.94, abs(normalize(lidNormal).y));
-            diffuseColor.a = mix(diffuseColor.a, ${bevelOpacity}, lidBevel);
+            diffuseColor.a = mix(diffuseColor.a, 0.70, lidBevel);
           `);
-        if (a2oMode) {
-          shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>',
-            '#include <begin_vertex>\nlidPoint = position;');
-          shader.fragmentShader = shader.fragmentShader.replace('#include <tonemapping_fragment>', `
-            // Catch light on the front lip only, away from the recessed side wall.
-            float frontLip = 1.0 - smoothstep(3.3, 4.7, lidPoint.y);
-            float sideEdge = smoothstep(30.7, 31.45, abs(lidPoint.x));
-            float lowerEdge = 1.0 - smoothstep(-23.8, -22.65, lidPoint.z);
-            float edgeLight = max(sideEdge, .74 * lowerEdge) * frontLip;
-            float stripDistance = abs(lidPoint.x + .38 * lidPoint.z + 12.0 + 10.0 * normal.x);
-            float reflection = (1.0 - smoothstep(1.8, 13.0, stripDistance)) * frontLip * (1.0 - lidBevel);
-            vec3 coolReflection = vec3(.45, .57, .65);
-            float lidReflectionStrength = .78 * edgeLight + .32 * reflection * (1.0 - edgeLight);
-            gl_FragColor.rgb = mix(gl_FragColor.rgb, coolReflection, lidReflectionStrength);
-            gl_FragColor.a = mix(gl_FragColor.a + .05 * reflection, .58, edgeLight);
-            #include <tonemapping_fragment>
-          `);
-        }
       };
     }
     const rotation = new THREE.Matrix4().makeBasis(
@@ -789,17 +771,6 @@
     hinge.position.set(0, 2.2, -24);
     scene.add(hinge);
     const door = controlMesh('door', glass);
-    if (a2oMode) {
-      // Tuck the exposed face and lower edge in while retaining the molded hinge.
-      const panel = door.geometry.getAttribute('position');
-      for (let i = 0; i < panel.count; i++) {
-        const y = panel.getY(i), z = panel.getZ(i);
-        const inset = 2.2 * (1 - THREE.MathUtils.smoothstep(y, .4, 6.25));
-        const trim = 1.9 * (1 - THREE.MathUtils.smoothstep(z, -25.84, -22));
-        panel.setXYZ(i, panel.getX(i) * .984, y + inset, z + trim);
-      }
-      door.geometry.computeVertexNormals();
-    }
     door.position.copy(hinge.position).negate();
     door.renderOrder = 1;
     hinge.add(door);
@@ -942,7 +913,7 @@
       }
       cameraFrame = requestAnimationFrame(tick);
     }
-    const slot = new THREE.Vector3(0, a2oMode ? 4.6 : 2.6, -.85).sub(hinge.position);
+    const slot = new THREE.Vector3(0, 2.6, -.85).sub(hinge.position);
     const pieceRest = new THREE.Vector3(0, -19, 6);
     const stowedPosition = new THREE.Vector3();
     const cameraRight = new THREE.Vector3();
@@ -1849,7 +1820,6 @@
           material.needsUpdate = true;
         }
         const editionMarks = {kids: kidsFrontMark, najeon: najeonFront};
-        const coverTints = {najeon: 0x676d73, pop: 0xbbab7b};
         const interiorArtwork = {kids: kidsInterior, pop: popFrame, najeon: najeonInterior};
         const popButtonIconInk = new THREE.Color(0xfff3d7).convertSRGBToLinear();
         function applyPalette(selected) {

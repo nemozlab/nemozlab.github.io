@@ -1207,12 +1207,12 @@
                 vec3 grainSamples = vec3(texture2D(silverGrain, p.yz).r,
                   texture2D(silverGrain, p.xz).r, texture2D(silverGrain, p.xy).r);
                 float flake = dot(weights, grainSamples) / (weights.x + weights.y + weights.z) - .5;
-                vec3 silverPaint = titanium * (1.0 + .28 * flake) * (1.0 - .65 * star);
+                vec3 silverPaint = titanium * (1.0 + .16 * flake) * (1.0 - .65 * star);
                 diffuseColor.rgb = mix(diffuseColor.rgb, silverPaint, silverCoverage);
               `)
               .replace('#include <roughnessmap_fragment>', `
                 #include <roughnessmap_fragment>
-                roughnessFactor = mix(roughnessFactor, .39 - .26 * flake + .16 * star, silverCoverage);
+                roughnessFactor = mix(roughnessFactor, .39 - .14 * flake + .16 * star, silverCoverage);
               `)
               .replace('#include <metalnessmap_fragment>', `
                 #include <metalnessmap_fragment>
@@ -1225,8 +1225,8 @@
                   .75 * silverAxis.y * silverPoint.z + .32 * silverPoint.x +
                   11.0 * silverReflection.x - 4.5);
                 float sweep = 1.0 - smoothstep(1.5, 25.0, strip);
-                float sparkle = max(0.0, flake) * (.16 + .24 * sweep);
-                vec3 glaze = vec3(-.052, -.048, -.038) + vec3(.29, .30, .30) * sweep + sparkle;
+                float sparkle = max(0.0, flake) * (.08 + .13 * sweep);
+                vec3 glaze = vec3(-.074, -.069, -.055) + vec3(.23, .24, .24) * sweep + sparkle;
                 outgoingLight = max(vec3(0.0), outgoingLight +
                   glaze * (1.0 - .94 * star) * silverCoverage);
                 gl_FragColor = vec4(outgoingLight, diffuseColor.a);

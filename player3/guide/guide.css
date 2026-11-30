@@ -318,8 +318,42 @@ html:has(.demo-fullscreen[open]) { overflow: hidden; }
 .player-design[data-artist] :is(.artist-options button, .demo-views, .demo-viewer, .design-note) { display: none; }
 .player-design[data-artist] .artist-options .artist-a2o-link { display: inline-flex; }
 .player-design :is(.general-options, .artist-options) a[aria-current="page"] { border-color: var(--green); background: var(--mist); color: var(--green); }
+:root {
+  --artist-frame-height: clamp(440px, 73dvh, 680px);
+  --artist-angle-height: 44px;
+}
+:is(.artist-angle-controls, .player-design[data-design="artist"]:not([data-artist]) .hero > .demo-views) {
+  flex: none;
+  flex-wrap: nowrap;
+  block-size: var(--artist-angle-height);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:is(.artist-angle-controls, .player-design[data-design="artist"]:not([data-artist]) .hero > .demo-views) button { flex: none; }
+:is(.artist-angle-controls, .player-design[data-design="artist"]:not([data-artist]) .hero > .demo-views) button:focus-visible {
+  outline-offset: -3px;
+}
+.player-design[data-design="artist"]:not([data-artist]) .hero > .demo-views { margin-top: 10px; }
+.player-design[data-design="artist"]:not([data-artist]) .hero > .demo-viewer {
+  display: flex;
+  flex-direction: column;
+  block-size: calc(var(--artist-frame-height) - var(--artist-angle-height) - 10px);
+  margin-inline: 0;
+}
+.player-design[data-design="artist"]:not([data-artist]) .hero > .demo-viewer .demo-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.player-design[data-design="artist"]:not([data-artist]) .hero > .demo-viewer :is(.demo-viewer-toolbar, .demo-track) { flex: none; }
 .artist-player-view { margin-top: 10px; overflow: hidden; border: 1px solid #e4eaed; border-radius: 14px; background: #f4f7f8; }
-.artist-player-view iframe { display: block; width: 100%; height: clamp(440px, 73dvh, 680px); border: 0; }
+.artist-player-view iframe { display: block; width: 100%; height: var(--artist-frame-height); border: 0; }
 .player-design[data-artist] .artist-player-view { overflow: visible; border: 0; background: var(--paper); }
 html[data-artist-fullscreen] .artist-player-view iframe { padding: 8px 12px 0; }
 .artist-player-head:not([hidden]) { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--paper); }

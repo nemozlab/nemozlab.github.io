@@ -83,21 +83,6 @@ async function makeArtistPrints(THREE, renderer) {
   return {sides, deck: makeMap(deck)};
 }
 
-function applyArtistDiscFinish(material) {
-  material.onBeforeCompile = shader => {
-    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-      // The original foil image contains warm/cool sectors and near-white Gothic lettering.
-      vec3 originalPrint = diffuseColor.rgb;
-      float artistLuma = dot(originalPrint, vec3(0.2126, 0.7152, 0.0722));
-      vec3 smokedFoil = mix(vec3(0.064, 0.079, 0.098), vec3(0.23, 0.27, 0.31), artistLuma);
-      smokedFoil = mix(smokedFoil, originalPrint * 0.53, 0.64);
-      float printWhite = min(originalPrint.r, min(originalPrint.g, originalPrint.b));
-      float lettering = smoothstep(0.87, 0.97, printWhite);
-      diffuseColor.rgb = mix(smokedFoil, vec3(0.68, 0.72, 0.73), lettering * 0.92);
-    `);
-  };
-}
-
 function applyArtistDeckPrint(material, map) {
   material.onBeforeCompile = shader => {
     shader.uniforms.artistDeckPrint = {value: map};

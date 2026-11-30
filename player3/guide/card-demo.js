@@ -1,6 +1,7 @@
 (() => {
   const designMode = document.documentElement.classList.contains('player-design');
   const variant = document.documentElement.dataset.design;
+  const a2oMode = designMode && variant === 'artist' && !document.documentElement.dataset.artist;
   const designCard = document.querySelector('#design-card');
   const designCover = document.querySelector("#design-cover");
   let showDesignCard;
@@ -75,7 +76,7 @@
 
   const stage = document.querySelector('#demo-stage');
   const canvas = stage.querySelector('canvas');
-  const preview = stage.querySelector('.demo-preview');
+  const preview = stage.querySelector('.demo-preview:not(.a2o-preview)');
   const photo = preview.querySelector('.demo-product');
   const looseCard = stage.querySelector('.demo-loose-card');
   const next = document.querySelector('#demo-next');
@@ -85,15 +86,16 @@
   const playback = document.querySelector('#demo-playback');
   const instruction = document.querySelector('#demo-instruction');
   const audio = document.querySelector('#demo-audio');
-  const trackLabel = document.querySelector('.demo-track');
+  const trackLabel = document.querySelector('.guide-track-label');
   const trackControls = document.querySelectorAll('[data-track-direction]');
-  const tracks = [
-    {src: audio.getAttribute('src'), label: trackLabel.textContent},
+  const tracks = a2oMode ? [] : [
+    {src: audio.dataset.src, label: trackLabel.textContent},
     {src: 'audio/yongyong-panorama-demo.mp3', label: '용용 · 소녀의 파노라마 (feat. 기욱 (ONEWE)) · 30초'},
     {src: 'audio/yongyong-monday-demo.mp3', label: '용용 · 월요병 · 30초'},
     {src: 'audio/yongyong-orange-sunny-angel-demo.mp3', label: '용용 · 오렌지 태양을 삼킨 천사 · 30초'},
     {src: 'audio/yongyong-rainy-night-demo.mp3', label: '용용 · 밤비 : Rainy night · 30초'},
   ];
+  if (!designMode) audio.src = tracks[0].src;
   let trackIndex = 0;
   const viewMenu = document.querySelector('.demo-views');
   const viewButtons = [...viewMenu.querySelectorAll('[data-view]')];
@@ -102,7 +104,7 @@
   const expand = document.querySelector('#demo-expand');
   const closeFullscreen = document.querySelector('#demo-fullscreen-close');
   const mobileFullscreen = matchMedia('(max-width: 730px), (max-height: 560px) and (pointer: coarse)');
-  const supportsFullscreen = !designMode && typeof fullscreen.showModal === 'function';
+  const supportsFullscreen = (!designMode || a2oMode) && typeof fullscreen.showModal === 'function';
   let fullscreenTrigger;
   let fullscreenScrollTop;
   const skinPanel = document.querySelector('.demo-skin');
@@ -136,7 +138,7 @@
     ['투명 전면 커버를 열어보세요.', '커버 열기'],
     ['열린 커버에서 앨범 피스를 위로 빼보세요.', '피스 빼기'],
     ['앨범 피스를 커버 안쪽 거치부에 넣어보세요.', '피스 넣기'],
-    ['커버를 닫으면 앨범이 재생돼요.', '커버 닫기'],
+    [a2oMode ? '투명 전면 커버를 닫아보세요.' : '커버를 닫으면 앨범이 재생돼요.', '커버 닫기'],
   ];
   let step = 0;
   let drawModel;
@@ -174,15 +176,19 @@
   }
 
   function canPlay() {
-    return !transitioning && (step === 0 || step === steps.length);
+    return tracks.length > 0 && !transitioning && (step === 0 || step === steps.length);
   }
 
   function syncControls() {
+    if (a2oMode) {
+      next.disabled = reset.disabled = auto.disabled = !drawModel;
+      for (const button of viewButtons) button.disabled = !drawModel;
+    }
     next.setAttribute('aria-disabled', String(transitioning || automatic));
     skinToggle.setAttribute('aria-disabled', String(transitioning || automatic));
     auto.setAttribute('aria-pressed', String(automatic));
     playback.disabled = !canPlay();
-    for (const button of trackControls) button.disabled = playback.disabled;
+    for (const button of trackControls) button.disabled = playback.disabled || tracks.length < 2;
   }
 
   function stopAutomatic() {
@@ -226,7 +232,7 @@
     }
     stage.setAttribute('aria-label', designMode ? '네모 플레이어 디자인 3D 모델' : action);
     stage.dataset.step = step;
-    if (!drawModel) {
+    if (!drawModel && !a2oMode) {
       const image = step === 2 ? 'cad-demo-open-empty.webp?v=rounded-card' :
         step === 1 || step === 3 ? 'cad-cover-open.webp?v=rounded-card' : 'cad-home-45.webp';
       photo.src = 'images/' + (photoViews[activeView] || image);
@@ -252,7 +258,7 @@
   }
 
   function advance() {
-    if (transitioning) return;
+    if (transitioning || (a2oMode && !drawModel)) return;
     if (activeView !== 'home' && !drawModel) selectView('home');
     if (step === steps.length) {
       pausePlayback();
@@ -328,7 +334,7 @@
   skinToggle.addEventListener('click', toggleSkin);
   stage.addEventListener('dragstart', event => event.preventDefault());
   stage.addEventListener('click', event => {
-    if (designMode) return;
+    if (designMode && !a2oMode) return;
     const keyboard = event.detail === 0;
     const wasDragged = dragged;
     dragged = false;
@@ -474,7 +480,7 @@
     playbackError = false;
     const cardIsOut = cardNeedsStowing?.();
     selectView('home', true);
-    resetSkin?.();
+    if (!a2oMode) resetSkin?.();
     if (!drawModel) updateZoom(1);
     step = 0;
     if (cardIsOut && drawModel) {
@@ -508,7 +514,7 @@
   }
 
   for (const event of ['playing', 'pause', 'ended']) audio.addEventListener(event, show);
-  stage.disabled = false;
+  stage.disabled = a2oMode;
   next.hidden = reset.hidden = auto.hidden = playback.hidden = false;
   show();
 
@@ -520,12 +526,17 @@
     }
     const beatBlueCard = designMode && variant === 'basic';
     const textures = new THREE.TextureLoader();
-    const [parts, controls, artwork, legacyFrontPrint, reverseArtwork] = await Promise.all([
+    const [parts, controls, artwork, legacyFrontPrint, reverseArtwork, artistMarks] = await Promise.all([
       readParts('../parts.json'),
       readParts('control-parts.json'),
-      textures.loadAsync(beatBlueCard ? 'images/beat-blue-front.webp' : 'images/card.webp?v=mymy'),
+      textures.loadAsync(a2oMode ? 'images/a2o-superstar.webp' :
+        beatBlueCard ? 'images/beat-blue-front.webp' : 'images/card.webp?v=mymy'),
       textures.loadAsync('images/basic-front-print.png?v=basic-design-markings'),
       beatBlueCard ? textures.loadAsync('images/beat-blue-back.webp') : null,
+      a2oMode ? Promise.all([
+        textures.loadAsync('images/a2o-wordmark.png'),
+        textures.loadAsync('images/a2o-rear-mark.png'),
+      ]) : null,
     ]);
     const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -943,27 +954,6 @@
     };
     cardNeedsStowing = () => cardOffset > .001;
     skinPanel.hidden = false;
-    stage.classList.add('has-model');
-    const observer = new ResizeObserver(resize);
-    observer.observe(stage);
-    canvas.addEventListener('webglcontextlost', () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      cancelAnimationFrame(cameraFrame);
-      zoomModel = panModel = null;
-      transitioning = false;
-      stopAutomatic();
-      selectModelView = toggleModelSkin = resetSkin = rotateModel = pickModelPart = cardNeedsStowing = null;
-      stage.classList.remove('has-model');
-      skinPanel.hidden = true;
-      drawModel = null;
-      canvas.hidden = true;
-      showPhotoPreview();
-      selectView('home');
-    });
-    drawModel = update;
-    canvas.hidden = false;
-    preview.hidden = true;
     panModel = (dx, dy) => {
       cancelAnimationFrame(cameraFrame);
       const unitsPerPixel = (camera.top - camera.bottom) / (camera.zoom * stage.clientHeight);
@@ -1020,14 +1010,10 @@
         map.encoding = THREE.sRGBEncoding;
         return map;
       };
-      if (variant === 'artist') {
+      if (a2oMode) {
         const sticker = createDesignSticker();
         // The original A2O SOUL prototype from the player introduction.
-        const [wordmark, rearMark, superstarCard] = await Promise.all([
-          loadPrint('images/a2o-wordmark.png'),
-          loadPrint('images/a2o-rear-mark.png'),
-          loadPrint('images/a2o-superstar.webp'),
-        ]);
+        const [wordmark, rearMark] = artistMarks;
         frontMark.material.map = canvasTexture(1280, 138, ink => {
           ink.drawImage(wordmark.image, 366, 25, 548, 92);
         });
@@ -1066,7 +1052,6 @@
         sticker.material.color.setStyle('#c5c7ca').convertSRGBToLinear();
         glass.color.setStyle('#e3e6e9').convertSRGBToLinear();
         glass.opacity = .16;
-        card.material[0].map = superstarCard;
         card.material[1].color.setHex(0x212123);
       } else if (variant === 'color') {
         const sticker = createDesignSticker();
@@ -1363,12 +1348,36 @@
       designCover.disabled = false;
       render();
     }
+    const observer = new ResizeObserver(resize);
+    observer.observe(stage);
+    canvas.addEventListener('webglcontextlost', () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(cameraFrame);
+      zoomModel = panModel = null;
+      transitioning = false;
+      drawModel = null;
+      stopAutomatic();
+      selectModelView = toggleModelSkin = resetSkin = rotateModel = pickModelPart = cardNeedsStowing = null;
+      stage.classList.remove('has-model');
+      skinPanel.hidden = true;
+      canvas.hidden = true;
+      showPhotoPreview();
+      selectView('home');
+    });
+    drawModel = update;
+    stage.classList.add('has-model');
+    stage.disabled = false;
+    canvas.hidden = false;
+    preview.hidden = true;
+    syncControls();
   }
 
   function showPhotoPreview() {
     if (designMode) {
       designCard.disabled = true;
-    designCover.disabled = true;
+      designCover.disabled = true;
+      if (a2oMode) stage.disabled = true;
       document.querySelector('#design-unavailable').hidden = false;
       return;
     }

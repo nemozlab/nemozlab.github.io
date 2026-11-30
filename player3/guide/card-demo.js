@@ -593,7 +593,8 @@
     const ledMaterial = new THREE.MeshStandardMaterial({color: 0x9cc6ca, roughness: .75, side: THREE.DoubleSide});
     const skinMaterial = shell.clone();
     const skin = mesh('16', skinMaterial);
-    for (const id of ['0', '1']) scene.add(mesh(id, shell));
+    const rearShell = mesh('1', shell);
+    scene.add(mesh('0', shell), rearShell);
     scene.add(skin);
     scene.add(mesh('13', portMaterial));
     const buttons = new THREE.MeshStandardMaterial({color: 0xaab2ba, roughness: .94, side: THREE.DoubleSide});
@@ -1054,6 +1055,56 @@
         glass.opacity = .16;
         card.material[1].color.setHex(0x212123);
       } else if (variant === 'color') {
+        const raisedRear = rearShell.geometry;
+        let flatRear;
+        function createFlatRear() {
+          const geometry = raisedRear.clone();
+          const positions = geometry.getAttribute('position');
+          const normals = geometry.getAttribute('normal');
+          // The CAD's face height across the grille and both shoulder fillets.
+          // Shift every layer at a radius by the same amount to retain the speaker holes.
+          const profile = [
+            [16.507, 24.269531], [16.738, 24.265625], [16.968, 24.248047],
+            [17.197, 24.222656], [17.425, 24.185547], [17.650, 24.136719],
+            [17.874, 24.080078], [18.094, 24.011719], [18.311, 23.933594],
+            [18.523, 23.845703], [18.732, 23.748047], [21.899, 22.173828],
+            [21.940, 22.154297], [21.983, 22.136719], [22.026, 22.121094],
+            [22.070, 22.107422], [22.115, 22.095703], [22.160, 22.087891],
+            [22.205, 22.080078], [22.251, 22.074219], [22.297, 22.0703125],
+          ];
+          const [outerRadius, rearPlane] = profile[profile.length - 1];
+          for (let i = 0; i < positions.count; i++) {
+            const x = positions.getX(i);
+            const y = positions.getY(i);
+            const z = positions.getZ(i);
+            const radius = Math.hypot(x, z);
+            if (radius >= outerRadius) continue;
+
+            const next = profile.findIndex(([r]) => r >= radius);
+            const [r1, h1] = profile[next];
+            const [r0, h0] = profile[Math.max(next - 1, 0)];
+            const slope = next > 0 ? (h1 - h0) / (r1 - r0) : 0;
+            const faceHeight = h1 + slope * (radius - r1);
+            if (Math.abs(y - faceHeight) < .003 && normals.getY(i) > .85) {
+              positions.setY(i, rearPlane);
+              normals.setXYZ(i, 0, 1, 0);
+              continue;
+            }
+
+            positions.setY(i, y - (faceHeight - rearPlane));
+            if (slope === 0) continue;
+            // Transform the remaining normals by the inverse transpose of the radial shift.
+            const radialNormal = slope * normals.getY(i) / radius;
+            const nx = normals.getX(i) + radialNormal * x;
+            const ny = normals.getY(i);
+            const nz = normals.getZ(i) + radialNormal * z;
+            const length = Math.hypot(nx, ny, nz);
+            normals.setXYZ(i, nx / length, ny / length, nz / length);
+          }
+          geometry.computeBoundingSphere();
+          geometry.computeBoundingBox();
+          return geometry;
+        }
         const sticker = createDesignSticker();
         const materials = [shell, skinMaterial, glass, buttons, powerMaterial];
         const choices = [...document.querySelectorAll('.color-options [data-palette]')];
@@ -1313,9 +1364,6 @@
                     float coverage = smoothstep(0.0, 0.045, min(border.x, border.y));
                     vec3 printColor = texture2D(najeonArtwork, clamp(uv, 0.0, 1.0)).rgb;
                     vec3 inlayColor = pow(printColor, vec3(2.2)) * coverage;
-                    if (lacquerPrint && axis.y > max(axis.x, axis.z) && printNormal.y > 0.0) {
-                      inlayColor *= mix(0.28, 1.0, smoothstep(10.4, 14.5, length(printPosition.xz)));
-                    }
                     if (upperFace && lacquerPrint) {
                       // Continue the rear artwork at the rear edge, then let the
                       // original cloud detail emerge toward the front band.
@@ -1344,6 +1392,8 @@
           const edition = selected.dataset.windowArt;
           const najeon = edition === 'najeon';
           const pop = edition === 'pop';
+          const flushSpeaker = najeon || edition === 'art';
+          rearShell.geometry = flushSpeaker ? (flatRear ??= createFlatRear()) : raisedRear;
           const surface = {najeon: najeonArtwork, kids: kidsPattern, pop: popWrap}[edition];
           customRearActive.value = Boolean(editionRear[edition]);
           rearArtwork.value = editionRear[edition] || kidsRearArt;

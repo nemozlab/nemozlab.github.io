@@ -988,7 +988,7 @@
       function setCardAttached(attached) {
         card.visible = attached;
         designCard.setAttribute('aria-pressed', String(attached));
-        designCard.textContent = attached ? '카드 빼기' : '카드 장착';
+        designCard.textContent = attached ? '피스 빼기' : '피스 장착';
       }
       setCardAttached(variant === 'artist');
 

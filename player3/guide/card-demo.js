@@ -579,25 +579,42 @@
     const shell = new THREE.MeshStandardMaterial({color: 0xc5cad0, roughness: .94, side: THREE.DoubleSide});
     const clearCoverColor = 0x829ba8;
     const glass = new THREE.MeshPhysicalMaterial({
-      color: a2oMode ? 0x525c66 : clearCoverColor, roughness: .60, metalness: 0,
+      color: a2oMode ? 0x657782 : clearCoverColor, roughness: .60, metalness: 0,
       transparent: true, opacity: a2oMode ? .15 : designMode ? .32 : .25, depthWrite: false,
       clearcoat: designMode ? .65 : 0, clearcoatRoughness: .24,
     });
     if (designMode) {
-      // Keep the narrow A2O edge translucent against the dark side panel.
       const bevelOpacity = a2oMode ? '0.21' : '0.70';
       glass.onBeforeCompile = shader => {
-        const lidNormal = 'varying vec3 lidNormal;';
+        const lidVaryings = 'varying vec3 lidNormal;' + (a2oMode ? ' varying vec3 lidPoint;' : '');
         shader.vertexShader = shader.vertexShader
-          .replace('#include <common>', `#include <common>\n${lidNormal}`)
+          .replace('#include <common>', `#include <common>\n${lidVaryings}`)
           .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nlidNormal = objectNormal;');
         shader.fragmentShader = shader.fragmentShader
-          .replace('#include <common>', `#include <common>\n${lidNormal}`)
+          .replace('#include <common>', `#include <common>\n${lidVaryings}`)
           .replace('#include <normal_fragment_maps>', `
             #include <normal_fragment_maps>
             float lidBevel = 1.0 - smoothstep(0.20, 0.94, abs(normalize(lidNormal).y));
             diffuseColor.a = mix(diffuseColor.a, ${bevelOpacity}, lidBevel);
           `);
+        if (a2oMode) {
+          shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>',
+            '#include <begin_vertex>\nlidPoint = position;');
+          shader.fragmentShader = shader.fragmentShader.replace('#include <tonemapping_fragment>', `
+            // Catch light on the front lip only, away from the recessed side wall.
+            float frontLip = 1.0 - smoothstep(3.3, 4.7, lidPoint.y);
+            float sideEdge = smoothstep(30.7, 31.45, abs(lidPoint.x));
+            float lowerEdge = 1.0 - smoothstep(-23.8, -22.65, lidPoint.z);
+            float edgeLight = max(sideEdge, .74 * lowerEdge) * frontLip;
+            float stripDistance = abs(lidPoint.x + .38 * lidPoint.z + 12.0 + 10.0 * normal.x);
+            float reflection = (1.0 - smoothstep(1.8, 13.0, stripDistance)) * frontLip * (1.0 - lidBevel);
+            vec3 coolReflection = vec3(.45, .57, .65);
+            float reflectedLight = .78 * edgeLight + .32 * reflection * (1.0 - edgeLight);
+            gl_FragColor.rgb = mix(gl_FragColor.rgb, coolReflection, reflectedLight);
+            gl_FragColor.a = mix(gl_FragColor.a + .05 * reflection, .58, edgeLight);
+            #include <tonemapping_fragment>
+          `);
+        }
       };
     }
     const rotation = new THREE.Matrix4().makeBasis(

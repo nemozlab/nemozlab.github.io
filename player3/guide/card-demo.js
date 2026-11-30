@@ -1435,7 +1435,7 @@
         skin.add(kidsOrnaments);
         const [kidsPattern, kidsWrap, kidsEarth, kidsInterior, popRear, popListening] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
-          loadPrint('images/kids-surface-print.webp?v=orbit-art'),
+          loadPrint('images/kids-surface-print.webp?v=world-art'),
           loadPrint('images/kids-grille-earth-ink.webp'),
           loadPrint('images/kids-interior-garden.webp'),
           loadPrint('images/pop-retro-rear.webp'),
@@ -1513,6 +1513,18 @@
           ink.fillRect(0, 0, ink.canvas.width, ink.canvas.height);
         });
         const kidsFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
+          // A soft patch of sky and leaves connects the small marks on the front.
+          const ribbon = ink.createLinearGradient(269, 12, 712, 90);
+          ribbon.addColorStop(0, '#bce6ef00');
+          ribbon.addColorStop(.21, '#bce6ef');
+          ribbon.addColorStop(.50, '#d4c6ec');
+          ribbon.addColorStop(.76, '#f6c2d6');
+          ribbon.addColorStop(1, '#f6c2d600');
+          ink.fillStyle = ribbon;
+          ink.fill(new Path2D('M 259 46 C 303 19 343 29 391 24 C 432 17 462 12 507 26 ' +
+            'C 547 36 575 20 615 23 C 664 22 702 33 721 51 C 705 73 670 81 632 78 ' +
+            'C 593 73 566 89 523 84 C 480 81 448 70 416 76 C 365 86 316 80 279 71 Z'));
+
           // Set the wordmark and its cloud in from the molded corner.
           ink.save();
           ink.translate(26, 0);

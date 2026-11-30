@@ -1,7 +1,8 @@
 (() => {
   const designMode = document.documentElement.classList.contains('player-design');
   const variant = document.documentElement.dataset.design;
-  const a2oMode = designMode && variant === 'artist' && !document.documentElement.dataset.artist;
+  const artist = document.documentElement.dataset.artist;
+  const a2oMode = designMode && variant === 'artist' && !artist;
   const generalOptions = [...document.querySelectorAll('.general-options a')];
   const editionOptions = generalOptions.filter(option => option.hasAttribute('data-palette'));
   if (designMode) {
@@ -11,8 +12,10 @@
     const group = variant === 'artist' ? 'artist' : 'general';
     document.querySelector(`[data-design-link="${group}"]`).setAttribute('aria-current', 'page');
     if (group === 'general') markGeneralOption(variant === 'basic' ? generalOptions[0] : editionFromUrl());
-    if (document.documentElement.dataset.artist) {
-      showArtistPlayer(document.documentElement.dataset.artist);
+    if (artist) {
+      const artistLink = document.querySelector(`[data-artist-player="${artist}"]`);
+      artistLink.setAttribute('aria-current', 'page');
+      if (artist === 'g-dragon') showArtistPlayer(artistLink.textContent);
       return;
     }
   }
@@ -29,14 +32,12 @@
     }
   }
 
-  function showArtistPlayer(artist) {
+  function showArtistPlayer(label) {
     const root = document.documentElement;
     const view = document.querySelector('#artist-player-view');
     const frame = view.querySelector('iframe');
     const heading = view.querySelector('.artist-player-head');
     const close = heading.querySelector('button');
-    const artistLink = document.querySelector(`[data-artist-player="${artist}"]`);
-    const label = artistLink.textContent;
     const pageControls = document.querySelectorAll('.skip, .site-head, #title, .design-menu, .artist-options');
     const mobile = matchMedia('(max-width: 730px), (max-height: 560px) and (pointer: coarse)');
     const active = () => root.hasAttribute('data-artist-fullscreen');
@@ -53,7 +54,6 @@
       else frame.focus({preventScroll: true});
     }
 
-    artistLink.setAttribute('aria-current', 'page');
     heading.querySelector('strong').textContent = label;
     view.setAttribute('aria-label', label);
     frame.title = label + ' 3D 플레이어';
@@ -70,7 +70,7 @@
       if (event.data === 'nemoz-artist-close') setFullscreen(false);
     });
     view.hidden = false;
-    frame.src = artist === 'demon-slayer' ? './demon-slayer/player.html' : './g-dragon/';
+    frame.src = './g-dragon/';
   }
 
   const stage = document.querySelector('#demo-stage');

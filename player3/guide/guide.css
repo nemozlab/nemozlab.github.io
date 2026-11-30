@@ -312,7 +312,7 @@ html:has(.demo-fullscreen[open]) { overflow: hidden; }
 .player-design .design-options { display: flex; margin-top: 12px; }
 .player-design[data-design="artist"]:not([data-artist]) .guide-track-label { display: none; }
 .player-design[data-design="artist"]:not([data-artist]) .a2o-track-label { display: inline; }
-.player-design[data-design="artist"]:not([data-artist]) .demo-stage:not(.has-model) .a2o-preview { display: grid; }
+.player-design[data-design="artist"]:not([data-artist]) .demo-stage:not(.has-model) .a2o-preview:not([hidden]) { display: grid; }
 .player-design .design-options :is(button, a) { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); padding: 8px 14px; font: inherit; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; }
 .player-design .artist-options .artist-a2o-link,
 .player-design[data-artist] :is(.artist-options button, .demo-views, .demo-viewer, .design-note) { display: none; }

@@ -1085,6 +1085,22 @@
         frontMark.material.map = canvasTexture(1280, 138, ink => {
           ink.drawImage(wordmark.image, 366, 25, 548, 92);
         });
+        printMark(skin, 60, 6, [0, .23, 21.1], [Math.PI / 2, 0, 0], ink => {
+          ink.strokeStyle = '#65758d';
+          ink.fillStyle = '#526179';
+          ink.lineWidth = .22;
+          ink.beginPath();
+          ink.moveTo(-27, 1.55);
+          ink.quadraticCurveTo(-24.2, -1.42, -18, -1.18);
+          ink.moveTo(18, 1.14);
+          ink.quadraticCurveTo(23, 1.02, 27, -1.45);
+          ink.stroke();
+          for (const [x, y] of [[-27, 1.55], [-18, -1.18], [18, 1.14], [27, -1.45]]) {
+            ink.beginPath();
+            ink.arc(x, y, .38, 0, Math.PI * 2);
+            ink.fill();
+          }
+        });
         printMark(scene, 6.1, 6.35, [-27.15, 22.24, -20.85], [Math.PI / 2, 0, Math.PI], ink => {
           ink.drawImage(rearMark.image, -3.05, -3.175, 6.1, 6.35);
           ink.globalCompositeOperation = 'source-in';

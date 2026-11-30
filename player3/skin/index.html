@@ -20,14 +20,14 @@
 /* Layout: 3D viewer left, mold list + controls right; stacks on phone.
    Color: mint and rose distinguish the main mold sets from the clear parts. */
 :root{
-  --bg:#f3f5f9; --panel:#ffffff; --fg:#1b2233; --muted:#5d667a; --line:#d9deea; --stage:#e9edf5;
+  --bg:#f3f5f9; --panel:#ffffff; --fg:#1b2233; --muted:#5d667a; --line:#d9deea; --stage:#f4f7f8; --viewer-line:#e4eaed; --action:#444; --selection:#08777a; --selection-bg:#e8f9f9;
   --m1:#a5c9be; --m2:#dda9b4; --m3:#7d8798; --m4:#f1f4f9; --m1b:#14a8c4;
   --m5-bg:#e3f6f9; --m1-bg:#e7f0ee; --m2-bg:#f3ebf1; --m3-bg:#eceff3; --m4-bg:#f3eaf8;
   font-size:15px;
   --font:Pretendard,'Noto Sans KR','Noto Sans SC','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
 }
 :root[data-theme="dark"]{
-  --bg:#12161f; --panel:#1b2130; --fg:#e8ecf5; --muted:#99a3b8; --line:#2c3447; --stage:#0e121a;
+  --bg:#12161f; --panel:#1b2130; --fg:#e8ecf5; --muted:#99a3b8; --line:#2c3447; --stage:#0e121a; --viewer-line:var(--line); --action:#e8ecf5; --selection:#79d9d9; --selection-bg:#103538;
   --m5-bg:#10303a; --m1-bg:#19312f; --m2-bg:#362735; --m3-bg:#272c37; --m4-bg:#2a1b36; color-scheme:dark}
 *{box-sizing:border-box}
 :root[lang="zh"]{--font:'Noto Sans SC','Noto Sans KR','PingFang SC','Microsoft YaHei',system-ui,sans-serif}
@@ -35,13 +35,13 @@
 #lko{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
 body{background:var(--panel);color:var(--fg);font-family:var(--font);margin:0;
   padding:0}
-.wrap{padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px))}
+.wrap{width:min(960px,calc(100% - 64px));margin-inline:auto}
 h1{font-size:1.15rem;margin:0;text-wrap:balance}
 .sub{color:var(--muted);font-size:.95rem;margin:0 0 16px}
 .foot{color:var(--muted);font-size:.78rem;margin:10px 2px 0;line-height:1.5}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
-@media (min-width:821px){.wrap{width:min(960px,calc(100% - 64px));margin-inline:auto;padding-inline:0}}
-@media (max-width:820px){.ib.mo-only{display:inline-flex!important}.ib.txt span{display:inline}.stage{border:0}.legend{display:block}.grid{grid-template-columns:minmax(0,1fr)}.panel{width:auto!important}.stage{border-radius:0}.wrap{padding-inline:0}.legend .foot{font-size:.7rem}.ib span{display:none}.ib{padding:0 9px}.fold{display:inline-flex!important;width:auto!important;height:28px!important;padding:0 10px!important;gap:5px;align-items:center;place-items:unset;font:inherit;font-size:.74rem;font-weight:600;margin-left:auto}.fold .fl{display:inline}.fold svg{transform:rotate(90deg)!important}.fold[aria-expanded="true"],.fold[aria-expanded="true"]:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}.panel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-height:50vh;max-height:50dvh;overflow:auto;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.28);border-radius:14px}.ex input{width:56px}.dock{padding:6px 8px;gap:6px}.dock .seg button{padding:0 9px}body{padding-block:0}.panel{max-height:72vh;max-height:72dvh;transform:translateY(0);transition:transform .28s ease,visibility 0s}.panel.shut{transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .28s ease,visibility 0s .28s}.mold{padding:6px 10px}.mh h3{font-size:.84rem}.pc{padding:2px 9px 2px 7px;font-size:.74rem}.mold .sub{margin-top:5px}.mold:first-child .mh{margin-bottom:4px!important}.n{width:22px;height:22px}}
+@media (max-width:730px){.wrap{width:calc(100% - 20px)}}
+@media (max-width:820px){.ib.mo-only{display:inline-flex!important}.ib.txt span{display:inline}.legend{display:block}.grid{grid-template-columns:minmax(0,1fr)}.panel{width:auto!important}.legend .foot{font-size:.7rem}.ib span{display:none}.ib{padding:0 9px}.fold{display:inline-flex;width:auto;gap:5px}.fold .fl{display:inline}.fold svg{transform:rotate(90deg)!important}.panel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-height:50vh;max-height:50dvh;overflow:auto;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.28);border-radius:14px}.ex input{width:56px}.dock{padding:6px 8px;gap:6px}.dock .seg button{padding:0 9px}body{padding-block:0}.panel{max-height:72vh;max-height:72dvh;transform:translateY(0);transition:transform .28s ease,visibility 0s}.panel.shut{transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .28s ease,visibility 0s .28s}.mold{padding:6px 10px}.mh h3{font-size:.84rem}.pc{padding:2px 9px 2px 7px;font-size:.74rem}.mold .sub{margin-top:5px}.mold:first-child .mh{margin-bottom:4px!important}.n{width:22px;height:22px}}
 .panel{width:280px;transition:width .15s}
 .panel.collapsed{width:46px}
 .panel.collapsed .mh h3,.panel.collapsed .sw,.panel.collapsed .sub{display:none}
@@ -49,22 +49,29 @@ h1{font-size:1.15rem;margin:0;text-wrap:balance}
 .panel.collapsed .mh{width:auto;gap:0}
 .fold.on svg{transform:rotate(180deg)}
 .fl{display:none}
-.ib.mo-only{display:none}
+.dock .ib.mo-only{display:none}
 .ib[hidden]{display:none!important}
 .pc[hidden]{display:none!important}
-.fold{margin-left:auto;flex:none;display:grid;place-items:center;width:30px;height:26px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--muted);cursor:pointer}
-.fold:hover{color:var(--fg)}
-.fold:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.fold{min-width:40px;flex:none}
 .panel{display:flex;flex-direction:column;gap:8px}
-.stage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:14px;overflow:hidden;height:clamp(360px,58vh,520px);height:clamp(360px,58dvh,520px);display:flex;flex-direction:column}
+.stage{position:relative;background:var(--stage);border:1px solid var(--viewer-line);border-radius:14px;overflow:hidden;height:clamp(360px,58vh,520px);height:clamp(360px,58dvh,520px);display:flex;flex-direction:column}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #cv:active{cursor:grabbing}
 .hint{position:absolute;right:12px;bottom:12px;max-width:46%;text-align:right;line-height:1.35;font-size:.78rem;color:var(--muted);pointer-events:none}
 .tools .btn{padding:6px 12px;font-size:.8rem}
 .view{min-width:0}
-.dock{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
 .cvwrap{position:relative;flex:1;min-height:0}
-.dock{display:grid;gap:8px}
+.dock{position:relative;z-index:2;display:grid;gap:8px;padding:0 12px 10px}
+.dock-side{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-inline-start:auto}
+.dock .ib,.dock .fold,.dock #sk{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:8px 11px;
+  border:1px solid #848484;border-radius:8px;background:var(--panel);color:var(--action);
+  font:600 14px/1 var(--font);box-shadow:none;cursor:pointer;white-space:nowrap
+}
+.dock :is(.ib,.fold,#sk):focus-visible,#dsg button:focus-visible{outline:2px solid var(--selection);outline-offset:2px}
+.dock .ib[aria-pressed="true"],.dock .fold[aria-expanded="true"]{background:var(--selection-bg);border-color:var(--selection);color:var(--selection)}
+.dock #sk{background:var(--action);border-color:var(--action);color:var(--panel)}
+.grid[data-view="m"] #sk{display:none}
 .dock-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .dock-mode .ex{margin-left:4px}
 .grid[data-view="p"] .dock-mode{display:none}
@@ -74,7 +81,7 @@ h1{font-size:1.15rem;margin:0;text-wrap:balance}
 .dock .seg button{height:26px;padding:0 12px;font-size:.78rem}
 .ex{flex:none;display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--muted)}
 .ex input{width:72px;min-width:0}
-.ib{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:8px;box-shadow:none;flex:none;font-size:.74rem}
+.ib{flex:none}
 svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tip{position:absolute;left:12px;top:12px;max-width:50%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:.88rem;min-width:0;flex:1 1 auto;max-width:max-content;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tip:empty{display:none}
@@ -93,7 +100,9 @@ svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .swb.plain{background:linear-gradient(135deg,#e5e7ee 50%,#b7bdca 50%)}
 .swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--fg)}
 #artw[hidden]{display:none!important}
-#artw #dsg{margin:0 0 9px}
+#artw #dsg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;border:0;border-radius:0}
+#dsg button{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--action);font:600 14px/1 var(--font)}
+#dsg button[aria-pressed="true"]{background:var(--selection-bg);border-color:var(--selection);color:var(--selection)}
 .dim :is(th,td):nth-child(2){color:var(--fg);font-weight:700}
 .legend{display:none;position:absolute;left:12px;bottom:10px;right:12px;pointer-events:none}
 .legend .foot{margin:2px 0 0}
@@ -155,13 +164,14 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
 .skin-mold-request{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .skin-mold-request h3{margin:0 0 4px;font-size:.85rem}
 .skin-mold-request p{margin:0;font-size:.78rem;line-height:1.55;color:var(--muted);word-break:keep-all}
-.skin-guide{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;text-align:center;font-size:.8rem;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.skin-guide p{margin:0;padding:9px 12px 0;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
-.skin-guide p + p{padding-top:3px;color:var(--muted)}
-.skin-guide button{font:inherit;font-weight:700;color:inherit;background:transparent;border:0;border-radius:16px;min-height:36px;padding:6px 14px;cursor:pointer}
-.skin-guide button:hover{text-decoration:underline}
-.skin-guide button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
-.grid[data-view="m"] .skin-guide{display:none}
+.skin-guide{
+  position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
+  width:max-content;max-width:calc(100% - 24px);padding:8px 12px;
+  border:1px solid var(--viewer-line);border-radius:8px;background:var(--panel);
+  font-size:.8rem;line-height:1.45;text-align:center;color:var(--muted);pointer-events:none
+}
+.skin-guide p{margin:0;word-break:keep-all}
+.skin-guide[hidden],.grid[data-view="m"] .skin-guide{display:none}
 .panel-dismiss,.sheet-close{display:none}
 .mold-guide{
   display:grid;
@@ -188,6 +198,9 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
 .mold-guide #all-molds[aria-checked="false"] .sw::after{left:2px}
 @media (max-width:820px){
   .stage{height:clamp(320px,calc(100vh - 156px),480px);height:clamp(320px,calc(100dvh - 156px),480px)}
+  .dock :is(.ib,.fold,#sk){min-height:44px}
+  .dock .fold{min-width:44px}
+  .dock .ib{min-width:44px}
   .grid:has(.panel:not(.shut)) .skin-guide{visibility:hidden}
   .grid[data-view="p"]:has(.panel:not(.shut)) .panel-dismiss{
     display:block;
@@ -237,10 +250,6 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
   .sheet-close svg{width:22px;height:22px}
   .sheet-close:focus-visible{outline:2px solid var(--fg);outline-offset:-3px}
   body:has(.grid[data-view="m"] .panel:not(.shut)){overflow:hidden}
-  .grid[data-view="m"] .panel{
-    max-height:calc(100vh - var(--dock-bottom,88px) - 64px - env(safe-area-inset-bottom,0px));
-    max-height:min(72dvh,calc(100dvh - var(--dock-bottom,88px) - 64px - env(safe-area-inset-bottom,0px)));
-  }
   .grid[data-view="m"] .mold-panel{gap:0}
   .mold-card{display:contents}
   .grid[data-view="m"] :is(.mold-guide,.list){border:0;border-radius:0}
@@ -321,6 +330,16 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
   <div class="grid" id="viewer" data-view="p">
     <div class="view">
     <div class="stage">
+      <div class="cvwrap">
+        <canvas id="cv"></canvas>
+        <button class="panel-dismiss" type="button" data-kt="closeSkin" aria-label="스킨 옵션 닫기"></button>
+        <div class="skin-guide" id="snap-note" hidden>
+          <p data-k="snapFit">스킨 양끝을 표시된 본체 홈에 맞추면 딸깍 고정돼요.</p>
+          <p data-k="snapSlide">스킨을 잡고 드래그하면 옮길 수 있어요.</p>
+        </div>
+        <div class="tip" id="tip"></div>
+        <div class="legend"></div>
+      </div>
       <div class="dock">
         <div class="dock-row dock-mode">
           <div class="seg old" role="group"><button type="button" id="asm" aria-pressed="false" data-kt="asm"><span data-k="asm">합쳐진 모양</span></button><button type="button" id="sep" aria-pressed="true" data-kt="sep"><span data-k="sep">분리된 모양</span></button></div>
@@ -331,10 +350,13 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
           <button class="btn ib" id="resetall" type="button" data-kt="resetall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/><circle cx="12" cy="12" r="2"/></svg><span data-k="resetall">초기화</span></button>
           <button class="btn ib" id="reset" data-mold-controls type="button" data-kt="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-k="reset">각도 초기화</span></button>
           <button class="btn ib" id="spin" type="button" aria-pressed="false" data-kt="spin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span data-k="spin">자동 회전</span></button>
-          <button class="btn ib mo-only" id="fs" type="button" data-kt="fs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="fold" id="fold" type="button" data-kt="fold" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="fl" data-k="skinPanel">스킨</span></button>
+          <button class="btn ib mo-only" id="fs" type="button" data-kt="fs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <div class="dock-side">
+            <button id="sk" type="button"><span data-k="sk1">스킨 분리 · 결합부 보기</span></button>
+            <button class="fold" id="fold" type="button" data-kt="fold" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="fl" data-k="skinPanel">스킨</span></button>
+          </div>
         </div>
       </div>
-      <div class="cvwrap"><canvas id="cv"></canvas><button class="panel-dismiss" type="button" data-kt="closeSkin" aria-label="스킨 옵션 닫기"></button><div class="skin-guide"><div id="snap-note" hidden><p data-k="snapFit">스킨 양끝을 표시된 본체 홈에 맞추면 딸깍 고정돼요.</p><p data-k="snapSlide">스킨을 잡고 드래그하면 옮길 수 있어요.</p></div><button id="sk" type="button"><span data-k="sk1">스킨 분리 · 결합부 보기</span></button></div><div class="tip" id="tip"></div><div class="legend"></div></div>
     </div>
     </div>
     <div class="panel" id="panel">
@@ -1023,17 +1045,12 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
   document.getElementById('mo').addEventListener('click',function(){setMode('orig')});
   document.getElementById('ms').addEventListener('click',function(){setMode('split')});
   var fold=document.getElementById('fold'),panel=document.getElementById('panel');
-  var dock=document.querySelector('.dock');
-  function fitMoldPanel(){
-    panel.style.setProperty('--dock-bottom',dock.getBoundingClientRect().bottom+'px');
-  }
   function setMobilePanelOpen(open){
     panel.classList.toggle('shut',!open);
     fold.setAttribute('aria-expanded',String(open));
   }
-  new ResizeObserver(fitMoldPanel).observe(dock);
   fold.addEventListener('click',function(){
-    if(isM()){fitMoldPanel();setMobilePanelOpen(panel.classList.contains('shut'));return}
+    if(isM()){setMobilePanelOpen(panel.classList.contains('shut'));return}
     var c=panel.classList.toggle('collapsed');fold.classList.toggle('on',c);fold.setAttribute('aria-expanded',String(!c));
   });
   function closeMobilePanel(){

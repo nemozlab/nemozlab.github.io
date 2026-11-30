@@ -1129,7 +1129,7 @@
         const exteriorPrint = {value: najeonArtwork};
         const lacquerPrint = {value: true};
         const kidsPrintActive = {value: false};
-        const wrapPrintActive = {value: false};
+        const popPrintActive = {value: false};
         const coverPrint = {value: false};
         const coverPrintButton = document.querySelector('#edition-cover-print');
         coverPrintButton.addEventListener('click', () => {
@@ -1138,13 +1138,37 @@
           render();
         });
         const kidsOrnaments = new THREE.Group();
-        const hornShape = new THREE.SphereGeometry(1, 32, 20);
-        const hornMaterial = new THREE.MeshStandardMaterial({color: 0xff6617, roughness: .78});
-        const horn = new THREE.Mesh(hornShape, hornMaterial);
-        horn.scale.set(3.35, 3.05, 4.45);
-        horn.position.set(25.5, 15.2, 25.55);
-        horn.rotation.y = .12;
-        kidsOrnaments.add(horn);
+        const flower = new THREE.Group();
+        flower.position.set(25.5, 15.2, 25.55);
+        const materialForFlower = color => new THREE.MeshStandardMaterial({
+          color: new THREE.Color(color).convertSRGBToLinear(), roughness: .74,
+        });
+        const stemMaterial = materialForFlower('#83b847');
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(.64, .79, 4.1, 18), stemMaterial);
+        stem.rotation.x = Math.PI / 2;
+        stem.position.z = 1.75;
+        flower.add(stem);
+        const bloomGeometry = new THREE.SphereGeometry(1, 24, 16);
+        const petalMaterial = materialForFlower('#ef88ac');
+        for (let i = 0; i < 5; i++) {
+          const angle = Math.PI / 2 + i * 2 * Math.PI / 5;
+          const petal = new THREE.Mesh(bloomGeometry, petalMaterial);
+          petal.scale.set(1.23, .87, 1.38);
+          petal.position.set(1.54 * Math.cos(angle), 0, 4.65 + 1.54 * Math.sin(angle));
+          flower.add(petal);
+        }
+        const flowerCenter = new THREE.Mesh(bloomGeometry, materialForFlower('#ffd358'));
+        flowerCenter.scale.set(1.18, 1.05, 1.18);
+        flowerCenter.position.z = 4.65;
+        flower.add(flowerCenter);
+        for (const side of [-1, 1]) {
+          const leaf = new THREE.Mesh(bloomGeometry, stemMaterial);
+          leaf.scale.set(1.2, .61, .5);
+          leaf.rotation.y = -side * .39;
+          leaf.position.set(side * .98, 0, 1.32);
+          flower.add(leaf);
+        }
+        kidsOrnaments.add(flower);
 
         const cloudOutline = new THREE.Shape();
         cloudOutline.moveTo(-5.6, .45);
@@ -1184,7 +1208,7 @@
         const [kidsPattern, kidsRearArt, kidsEarth, popRear, flowerRear, sunflowersRear] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
           loadPrint('images/kids-rear-characters.webp'),
-          loadPrint('images/kids-grille-earth.webp'),
+          loadPrint('images/kids-grille-earth-ink.webp'),
           loadPrint('images/pop-retro-rear.webp'),
           loadPrint('images/murakami-rainbow-rear.webp'),
           loadPrint('images/art-sunflowers-rear.webp'),
@@ -1248,9 +1272,9 @@
             shader.uniforms.najeonArtwork = exteriorPrint;
             shader.uniforms.lacquerPrint = lacquerPrint;
             shader.uniforms.kidsPrintActive = kidsPrintActive;
+            shader.uniforms.popPrintActive = popPrintActive;
             shader.uniforms.isCover = isCover;
             shader.uniforms.coverPrint = coverPrint;
-            shader.uniforms.wrapPrintActive = wrapPrintActive;
             shader.uniforms.customRearActive = customRearActive;
             shader.uniforms.rearArtwork = rearArtwork;
             shader.uniforms.kidsEarth = {value: kidsEarth};
@@ -1267,9 +1291,9 @@
                 uniform sampler2D najeonArtwork;
                 uniform bool lacquerPrint;
                 uniform bool kidsPrintActive;
+                uniform bool popPrintActive;
                 uniform bool isCover;
                 uniform bool coverPrint;
-                uniform bool wrapPrintActive;
                 uniform bool customRearActive;
                 uniform sampler2D rearArtwork;
                 uniform sampler2D kidsEarth;
@@ -1297,40 +1321,38 @@
                       diffuseColor = sRGBToLinear(texture2D(najeonArtwork, wrapUv(unfolded)));
                     }
                   }
-                } else if (wrapPrintActive || customRearActive) {
-                  bool face = axis.y > max(axis.x, axis.z);
-                  bool rear = face && printNormal.y > 0.0 && printPosition.y > 12.0;
-                  bool front = printNormal.y < -0.12 && printPosition.y < 3.0;
-                  bool side = abs(printPosition.x) > 31.1 && printPosition.x * printNormal.x > 3.5;
-                  bool top = printPosition.z > 24.1 && printNormal.z > 0.12;
-                  bool bottom = printPosition.z < -24.6 && printNormal.z < -0.12;
-                  float radius = length(printPosition.xz);
-                  bool raisedGrille = printPosition.y > 21.5 && radius <= 22.35;
-                  if (rear || raisedGrille) {
-                    // Expand the artwork's opening to clear the CAD speaker holes.
-                    // Restore the original spacing at the outer edge of the raised grille.
-                    vec2 rearUv = vec2(-printPosition.x / 64.95, printPosition.z / 51.5);
-                    if (customRearActive) {
-                      diffuseColor.rgb = sRGBToLinear(texture2D(rearArtwork, vec2(0.5) + rearUv)).rgb;
-                    } else if (kidsPrintActive) {
-                      float artSpread = mix(0.72, 1.0, smoothstep(11.75, 22.35, radius));
-                      vec3 rearColor = sRGBToLinear(texture2D(rearArtwork, vec2(0.5) + rearUv * artSpread)).rgb;
-                      // Map the globe in millimeters so it stays round across the raised grille.
-                      vec2 earthUv = vec2(0.5) + vec2(-printPosition.x, printPosition.z) / 24.6;
+                } else if (kidsPrintActive || popPrintActive) {
+                  bool rearBody = printPosition.y > 12.0 && printNormal.y > 0.0;
+                  bool raisedGrille = printPosition.y > 21.5 && length(printPosition.xz) <= 22.35;
+                  bool frontRim = printNormal.y < -0.12 && printPosition.y < 3.0;
+                  bool outsideEdge = abs(printPosition.x) > 31.1 || abs(printPosition.z) > 24.1;
+                  if (rearBody || raisedGrille || frontRim || outsideEdge) {
+                    vec2 point = printPosition.xz;
+                    float radius = length(point);
+                    // Shift the print continuously over the curved edges, including their corners.
+                    vec2 edge = smoothstep(vec2(30.0, 23.2), vec2(32.35, 25.45), abs(point));
+                    float fromFront = max(0.0, printPosition.y - 0.4);
+                    vec2 unfolded = point + sign(point) * edge * fromFront;
+                    vec3 wrapColor = sRGBToLinear(texture2D(najeonArtwork, wrapUv(unfolded))).rgb;
+                    float rearWeight = raisedGrille ? 1.0 :
+                      smoothstep(0.10, 0.83, printNormal.y) * smoothstep(12.0, 21.8, printPosition.y);
+                    vec2 rearUv = vec2(-point.x / 64.95, point.y / 51.5);
+                    float artSpread = kidsPrintActive ? mix(0.72, 1.0, smoothstep(11.75, 22.35, radius)) : 1.0;
+                    vec3 rearColor = sRGBToLinear(texture2D(rearArtwork, vec2(0.5) + rearUv * artSpread)).rgb;
+                    if (kidsPrintActive) {
+                      // The globe has an opaque print interior and antialiasing at the silhouette only.
+                      vec2 earthUv = vec2(0.5) + vec2(-point.x, point.y) / 24.6;
                       vec4 earthColor = sRGBToLinear(texture2D(kidsEarth, clamp(earthUv, 0.0, 1.0)));
-                      diffuseColor.rgb = mix(rearColor, earthColor.rgb, earthColor.a);
-                    } else {
-                      float artSpread = smoothstep(10.9, 15.8, radius);
-                      diffuseColor.rgb = sRGBToLinear(texture2D(najeonArtwork, vec2(0.5) + rearUv * artSpread)).rgb;
+                      rearColor = mix(rearColor, earthColor.rgb, earthColor.a);
                     }
-                  } else if (wrapPrintActive && (front || side || top || bottom)) {
-                    // Unfold the opaque rim from the front onto the four edges.
-                    vec2 unfolded = printPosition.xz;
-                    float depthFromFront = max(0.0, printPosition.y - 0.4);
-                    if (side) unfolded.x += sign(printPosition.x) * depthFromFront;
-                    if (top || bottom) unfolded.y += sign(printPosition.z) * depthFromFront;
-                    vec2 uv = wrapUv(unfolded);
-                    diffuseColor.rgb = sRGBToLinear(texture2D(najeonArtwork, uv)).rgb;
+                    diffuseColor.rgb = mix(wrapColor, rearColor, rearWeight);
+                  }
+                } else if (customRearActive) {
+                  bool rear = axis.y > max(axis.x, axis.z) && printNormal.y > 0.0 && printPosition.y > 12.0;
+                  bool raisedGrille = printPosition.y > 21.5 && length(printPosition.xz) <= 22.35;
+                  if (rear || raisedGrille) {
+                    vec2 rearUv = vec2(-printPosition.x / 64.95, printPosition.z / 51.5);
+                    diffuseColor.rgb = sRGBToLinear(texture2D(rearArtwork, vec2(0.5) + rearUv)).rgb;
                   }
                 } else if (najeonInkActive > 0.5) {
                   vec2 unfolded = vec2(-printPosition.x, printPosition.z);
@@ -1401,7 +1423,7 @@
           lacquerPrint.value = najeon;
           kidsPrintActive.value = edition === 'kids';
           kidsOrnaments.visible = kidsPrintActive.value;
-          wrapPrintActive.value = Boolean(surface) && !najeon;
+          popPrintActive.value = pop;
           coverPrintButton.hidden = !surface || pop;
           najeonInkActive.value = Number(Boolean(surface) && !pop);
           sticker.material.color.setStyle(`#${selected.dataset.stickerColor}`).convertSRGBToLinear();
@@ -1409,12 +1431,26 @@
           frontMark.material.map = editionMarks[edition] || frontPrint;
           glass.opacity = .16;
           for (const choice of choices) {
-            choice.setAttribute('aria-pressed', String(choice === selected));
+            if (choice === selected) choice.setAttribute('aria-current', 'page');
+            else choice.removeAttribute('aria-current');
           }
           render();
         }
-        for (const choice of choices) choice.addEventListener('click', () => applyPalette(choice));
-        applyPalette(choices[0]);
+        function selectEditionFromUrl() {
+          const edition = new URLSearchParams(location.search).get('edition');
+          applyPalette(choices.find(choice => choice.dataset.windowArt === edition) || choices[0]);
+        }
+        for (const choice of choices) {
+          choice.addEventListener('click', event => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            if (choice.href === location.href) return;
+            history.pushState(null, '', choice.href);
+            applyPalette(choice);
+          });
+        }
+        window.addEventListener('popstate', selectEditionFromUrl);
+        selectEditionFromUrl();
       }
       showDesignCard = attached => {
         setCardAttached(attached);

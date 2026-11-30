@@ -320,7 +320,8 @@ html:has(.demo-fullscreen[open]) { overflow: hidden; }
 .player-design .artist-options .artist-a2o-link,
 .player-design[data-artist] :is(.artist-options button, .demo-views, .demo-viewer, .design-note) { display: none; }
 .player-design[data-artist] .artist-options .artist-a2o-link { display: inline-flex; }
-.player-design .artist-options a[aria-current="page"] { border-color: var(--green); background: var(--mist); color: var(--green); }
+.player-design .color-options a { text-decoration: none; }
+.player-design :is(.color-options, .artist-options) a[aria-current="page"] { border-color: var(--green); background: var(--mist); color: var(--green); }
 .artist-player-view { margin-top: 10px; overflow: hidden; border: 1px solid #e4eaed; border-radius: 14px; background: #f4f7f8; }
 .artist-player-view iframe { display: block; width: 100%; height: clamp(440px, 73dvh, 680px); border: 0; }
 [data-artist="g-dragon"] .artist-player-view { overflow: visible; border: 0; background: var(--paper); }

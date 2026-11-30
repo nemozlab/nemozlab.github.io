@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
   <link rel="stylesheet" href="../player-header.css?v=title-unify">
-  <link rel="stylesheet" href="guide.css?v=a2o-artist-controls">
+  <link rel="stylesheet" href="guide.css?v=edition-links">
   <script>
     try {
       const preferredLanguage = localStorage.getItem('nemo-lang');
@@ -65,15 +65,15 @@
       </nav>
       <nav class="design-menu section-tabs view-menu" aria-label="디자인 유형">
         <a href="./?view=design" data-design-link="basic">기본</a>
-        <a href="./?view=design&amp;type=color" data-design-link="color">에디션</a>
+        <a href="./?view=design&amp;type=color&amp;edition=pop" data-design-link="color">에디션</a>
         <a href="./?view=design&amp;type=artist" data-design-link="artist">아티스트</a>
       </nav>
       <div class="design-options color-options" role="group" aria-label="에디션 선택">
-        <button type="button" data-palette="df3026,df3026,f8f2e9,221c1b,221c1b" data-window-art="pop" data-sticker-color="201b19" aria-pressed="true">팝아트</button>
-        <button type="button" data-palette="eae8ee,bcbedc,f2eee7,d3cde8,cbc0da" data-window-art="murakami" data-sticker-color="e8e4ed" aria-pressed="false">무라카미 다카시</button>
-        <button type="button" data-palette="d1b46c,d7b675,ecddc9,6f5a37,8c7249" data-window-art="art" data-sticker-color="daca9b" aria-pressed="false">아트</button>
-        <button type="button" data-palette="161719,141517,202124,c9d0d7,c9d0d7" data-window-art="najeon" data-sticker-color="202328" aria-pressed="false">나전칠기</button>
-        <button type="button" data-palette="fef6df,fef6df,ddeeff,ffbd32,ef544c" data-window-art="kids" data-sticker-color="fef6df" aria-pressed="false">키즈</button>
+        <a href="./?view=design&amp;type=color&amp;edition=pop" data-palette="df3026,df3026,f8f2e9,221c1b,221c1b" data-window-art="pop" data-sticker-color="201b19" aria-current="page">팝아트</a>
+        <a href="./?view=design&amp;type=color&amp;edition=murakami" data-palette="eae8ee,bcbedc,f2eee7,d3cde8,cbc0da" data-window-art="murakami" data-sticker-color="e8e4ed">무라카미 다카시</a>
+        <a href="./?view=design&amp;type=color&amp;edition=art" data-palette="d1b46c,d7b675,ecddc9,6f5a37,8c7249" data-window-art="art" data-sticker-color="daca9b">아트</a>
+        <a href="./?view=design&amp;type=color&amp;edition=najeon" data-palette="161719,141517,202124,c9d0d7,c9d0d7" data-window-art="najeon" data-sticker-color="202328">나전칠기</a>
+        <a href="./?view=design&amp;type=color&amp;edition=kids" data-palette="fef6df,fef6df,ddeeff,ffbd32,ef544c" data-window-art="kids" data-sticker-color="fef6df">키즈</a>
       </div>
       <div class="design-options artist-options" role="group" aria-label="아티스트 시안 선택">
         <button type="button" data-window-art="a2o-soul" aria-pressed="true">A2O SOUL</button>

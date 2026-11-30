@@ -551,21 +551,26 @@
       return response.json();
     }
     const textures = new THREE.TextureLoader();
-    const [parts, controls, artwork, legacyFrontPrint, artistMarks] = await Promise.all([
+    const [parts, controls, artwork, legacyFrontPrint, artistMarks, backArtwork] = await Promise.all([
       readParts('../parts.json'),
       readParts('control-parts.json'),
-      textures.loadAsync(a2oMode ? 'images/a2o-superstar.webp' : 'images/card.webp?v=mymy'),
+      textures.loadAsync(a2oMode ? 'images/a2o-superstar-cassette-front.webp' : 'images/card.webp?v=mymy'),
       textures.loadAsync('images/basic-front-print.png?v=basic-design-markings'),
       a2oMode ? Promise.all([
         textures.loadAsync('images/a2o-wordmark.png'),
         textures.loadAsync('images/a2o-superstar-official-cover.webp'),
       ]) : null,
+      a2oMode ? textures.loadAsync('images/a2o-superstar-cassette-back.webp') : null,
     ]);
     const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
     artwork.encoding = THREE.sRGBEncoding;
     artwork.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    if (backArtwork) {
+      backArtwork.encoding = artwork.encoding;
+      backArtwork.anisotropy = artwork.anisotropy;
+    }
 
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-58, 58, 43, -43, 1, 400);
@@ -805,6 +810,20 @@
       new THREE.MeshBasicMaterial({map: artwork}),
       new THREE.MeshStandardMaterial({color: 0x3b2720, roughness: .92}),
     ];
+    if (backArtwork) {
+      // ExtrudeGeometry writes the bottom cap first, followed by the top cap.
+      const caps = cardGeometry.groups[0];
+      const backStart = caps.start;
+      const backCount = caps.count / 2;
+      caps.start += backCount;
+      caps.count -= backCount;
+      cardGeometry.addGroup(backStart, backCount, cardMaterials.length);
+      cardMaterials.push(new THREE.MeshBasicMaterial({map: backArtwork}));
+      // A rear view reverses the horizontal axis of the card.
+      for (let i = backStart; i < backStart + backCount; i++) {
+        uv.setX(i, 1 - uv.getX(i));
+      }
+    }
     const card = new THREE.Mesh(cardGeometry, cardMaterials);
     card.visible = pieceVisible;
     scene.add(card);

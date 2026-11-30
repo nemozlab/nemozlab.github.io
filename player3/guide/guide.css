@@ -70,6 +70,14 @@ p, h1, h2, h3, figure, ol, dl, dd { margin: 0; }
 .demo-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .demo-preview { position: absolute; inset: 0; display: grid; place-items: center; }
 .a2o-preview, .a2o-track-label { display: none; }
+.a2o-piece-preview { display: none; }
+.player-design[data-design="artist"]:not([data-artist]) .a2o-piece-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.a2o-piece-preview img { display: block; width: 100%; height: auto; }
 .demo-product { width: auto; height: calc((100% - var(--viewer-extra-height, 0px)) * .86); max-width: 86%; object-fit: contain; }
 .demo-stage[data-step="2"] .demo-product { transform: translateX(-19%); }
 .demo-loose-card { position: absolute; left: 66%; top: 36%; width: 23%; max-width: 130px; border-radius: 3.33% / 5%; }

@@ -874,15 +874,23 @@
     const cameraRight = new THREE.Vector3();
     const pieceRestMatrix = new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(pieceRest);
     const pieceClearance = 8;
+    const worldView = new THREE.Matrix4();
     const axis = new THREE.Vector3(1, 0, 0);
     const cardPosition = new THREE.Vector3();
-    const slide = new THREE.Vector3();
+    const liftedPosition = new THREE.Vector3();
+    const raisedDestination = new THREE.Vector3();
+    const liftEnd = .40;
+    const carryEnd = .76;
+    function phaseProgress(start, end) {
+      return THREE.MathUtils.smoothstep(cardOffset, start, end);
+    }
     function render() {
       hinge.rotation.x = coverAngle;
       skin.position.z = skinLift;
       placeCamera();
       camera.updateMatrixWorld(true);
       cardPosition.copy(slot).applyAxisAngle(axis, coverAngle).add(hinge.position);
+      let cardTilt = coverAngle;
       if (cardOffset > 0 && card.visible) {
         scene.updateMatrixWorld(true);
         findFrameBounds(camera.matrixWorldInverse, false);
@@ -891,11 +899,36 @@
         // Leave a gap to the right of the cabinet and open cover in the current view.
         cameraRight.setFromMatrixColumn(camera.matrixWorld, 0);
         stowedPosition.copy(pieceRest).addScaledVector(cameraRight, frameBounds.max.x + pieceClearance - meshBounds.min.x);
-        slide.set(0, 0, 23 * Math.sin(Math.PI * cardOffset)).applyAxisAngle(axis, coverAngle);
-        cardPosition.lerp(stowedPosition, cardOffset).add(slide);
+        findFrameBounds(worldView, false);
+        // If a rolled camera parks the piece over the cabinet in plan view, move it clear
+        // horizontally as well so the final descent still stays outside the cabinet.
+        if (cameraRight.z < -1e-6 &&
+            stowedPosition.x > frameBounds.min.x - halfWidth && stowedPosition.x < frameBounds.max.x + halfWidth &&
+            stowedPosition.y > frameBounds.min.y - cardThickness && stowedPosition.y < frameBounds.max.y + cardThickness) {
+          stowedPosition.x = cameraRight.x >= 0
+            ? frameBounds.max.x + halfWidth + pieceClearance
+            : frameBounds.min.x - halfWidth - pieceClearance;
+        }
+
+        const travelHeight = Math.max(stowedPosition.z, frameBounds.max.z + halfHeight + 4);
+        // First slide along the tilted holder, then carry the piece above the cabinet
+        // and lower it into its resting position. Reversing progress retraces the path.
+        const liftDistance = (travelHeight - cardPosition.z) / Math.cos(coverAngle);
+        liftedPosition.set(0, 0, liftDistance).applyAxisAngle(axis, coverAngle).add(cardPosition);
+        raisedDestination.copy(stowedPosition).setZ(travelHeight);
+        if (cardOffset <= liftEnd) {
+          cardPosition.lerp(liftedPosition, phaseProgress(0, liftEnd));
+        } else if (cardOffset <= carryEnd) {
+          const carry = phaseProgress(liftEnd, carryEnd);
+          cardPosition.lerpVectors(liftedPosition, raisedDestination, carry);
+          cardTilt *= 1 - carry;
+        } else {
+          cardPosition.lerpVectors(raisedDestination, stowedPosition, phaseProgress(carryEnd, 1));
+          cardTilt = 0;
+        }
       }
       card.position.copy(cardPosition);
-      card.rotation.x = Math.PI / 2 + coverAngle * (1 - cardOffset);
+      card.rotation.x = Math.PI / 2 + cardTilt;
       frameModel();
       renderer.render(scene, camera);
     }
@@ -909,9 +942,10 @@
         onComplete?.();
         return;
       }
+      const duration = cardOffset === targets[1] ? 460 : 760;
       const start = performance.now();
       function tick(now) {
-        const t = Math.min((now - start) / 460, 1);
+        const t = Math.min((now - start) / duration, 1);
         const ease = t * t * (3 - 2 * t);
         [coverAngle, cardOffset, skinLift] = from.map((value, i) => value + (targets[i] - value) * ease);
         render();
@@ -1020,7 +1054,9 @@
         map.encoding = THREE.sRGBEncoding;
         return map;
       };
-      if (a2oMode) {
+      if (variant === 'basic') {
+        createDesignSticker().material.color.setHex(0xffffff);
+      } else if (a2oMode) {
         const sticker = createDesignSticker();
         // The original A2O SOUL prototype from the player introduction.
         const [wordmark, rearMark] = artistMarks;

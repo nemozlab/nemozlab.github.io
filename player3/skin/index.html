@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="player-header.css?v=nav-dividers">
+<link rel="stylesheet" href="player-header.css?v=title-unify">
 <style>
 /* Layout: 3D viewer left, mold list + controls right; stacks on phone.
    Color: mint and rose distinguish the main mold sets from the clear parts. */
@@ -24,11 +24,8 @@
   --m1:#a5c9be; --m2:#dda9b4; --m3:#7d8798; --m4:#f1f4f9; --m1b:#14a8c4;
   --m5-bg:#e3f6f9; --m1-bg:#e7f0ee; --m2-bg:#f3ebf1; --m3-bg:#eceff3; --m4-bg:#f3eaf8;
   font-size:15px;
-  --font:'Noto Sans KR','Noto Sans SC','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --font:Pretendard,'Noto Sans KR','Noto Sans SC','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#12161f; --panel:#1b2130; --fg:#e8ecf5; --muted:#99a3b8; --line:#2c3447; --stage:#0e121a;
-  --m5-bg:#10303a; --m1-bg:#19312f; --m2-bg:#362735; --m3-bg:#272c37; --m4-bg:#2a1b36; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#12161f; --panel:#1b2130; --fg:#e8ecf5; --muted:#99a3b8; --line:#2c3447; --stage:#0e121a;
   --m5-bg:#10303a; --m1-bg:#19312f; --m2-bg:#362735; --m3-bg:#272c37; --m4-bg:#2a1b36; color-scheme:dark}

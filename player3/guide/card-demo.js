@@ -554,13 +554,13 @@
     const [parts, controls, artwork, legacyFrontPrint, artistMarks, backArtwork] = await Promise.all([
       readParts('../parts.json'),
       readParts('control-parts.json'),
-      textures.loadAsync(a2oMode ? 'images/a2o-superstar-cassette-front.webp?v=rounding' : 'images/card.webp?v=mymy'),
+      textures.loadAsync(a2oMode ? 'images/a2o-superstar-cassette-front.webp?v=clean-edges' : 'images/card.webp?v=mymy'),
       textures.loadAsync('images/basic-front-print.png?v=basic-design-markings'),
       a2oMode ? Promise.all([
         textures.loadAsync('images/a2o-wordmark.png'),
         textures.loadAsync('images/a2o-superstar-official-cover.webp'),
       ]) : null,
-      a2oMode ? textures.loadAsync('images/a2o-superstar-cassette-back.webp?v=rounding') : null,
+      a2oMode ? textures.loadAsync('images/a2o-superstar-cassette-back.webp?v=clean-edges') : null,
     ]);
     const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));

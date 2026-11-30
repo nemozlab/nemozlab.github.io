@@ -1381,7 +1381,9 @@
           ink.fillRect(0, 0, ink.canvas.width, ink.canvas.height);
         });
         const kidsFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
-          // A single illustrated cloud frames the original wordmark.
+          // Set the wordmark and its cloud in from the molded corner.
+          ink.save();
+          ink.translate(26, 0);
           const cloud = new Path2D(
             'M 36 29 C 43 17 58 13 74 17 C 87 7 105 7 121 16 ' +
             'C 135 9 155 11 167 21 C 184 18 198 24 204 36 ' +
@@ -1399,7 +1401,23 @@
           ink.lineWidth = 3.8;
           ink.lineJoin = 'round';
           ink.stroke(cloud);
-          ink.drawImage(frontPrint.image, 0, 0);
+          ink.restore();
+
+          const {width, height} = frontPrint.image;
+          const logoWidth = 213;
+          ink.drawImage(frontPrint.image, 0, 0, logoWidth, height, 33, 5, logoWidth, height);
+          ink.drawImage(frontPrint.image, logoWidth, 0, width - logoWidth, height,
+            logoWidth, 0, width - logoWidth, height);
+
+          const star = new Path2D('M 305 39 Q 307 37 310 42 L 316 52 L 330 55 Q 333 56 330 59 ' +
+            'L 320 66 L 322 78 Q 322 82 318 80 L 306 74 L 294 80 Q 290 81 291 77 L 293 65 ' +
+            'L 283 57 Q 280 54 285 53 L 298 51 Z');
+          ink.fillStyle = '#f7d354';
+          ink.fill(star);
+          ink.strokeStyle = '#343237';
+          ink.lineWidth = 4;
+          ink.lineJoin = 'round';
+          ink.stroke(star);
         });
         for (const material of [shell, skinMaterial]) {
           material.onBeforeCompile = shader => {
@@ -1464,14 +1482,19 @@
                       vec4 earthColor = sRGBToLinear(texture2D(kidsEarth, clamp(earthUv, 0.0, 1.0)));
                       inkColor = mix(inkColor, earthColor.rgb, earthColor.a);
                     }
-                    if (frontRim && printNormal.y < -0.92 && point.y > 16.15 && point.y < 24.42) {
-                      // Clear the printed reader and its cloud from the wordmark area only.
-                      // Leave the shared wrap on the top, bevels and rear.
-                      float left = smoothstep(-29.6, -28.5, point.x);
-                      float right = 1.0 - smoothstep(-12.3, -11.2, point.x);
+                    if (point.y > 16.0 && printPosition.y < 8.0) {
+                      // Carry the clean cream around the left corner and across the upper lip.
+                      float logoField = (1.0 - smoothstep(-7.6, -6.0, point.x)) *
+                        smoothstep(16.0, 17.4, point.y);
+                      float frontWeight = (1.0 - smoothstep(2.9, 4.0, printPosition.y)) *
+                        smoothstep(0.10, 0.85, -printNormal.y);
+                      float leftReturn = (1.0 - smoothstep(3.4, 8.0, printPosition.y)) *
+                        (1.0 - smoothstep(-31.2, -30.2, point.x)) *
+                        smoothstep(18.5, 21.3, point.y) *
+                        smoothstep(0.10, 0.85, -printNormal.x);
+                      float upperLip = frontWeight * smoothstep(23.7, 24.35, point.y);
                       vec3 paper = sRGBToLinear(vec4(0.988, 0.965, 0.906, 1.0)).rgb;
-                      float rail = 1.0 - smoothstep(24.10, 24.42, point.y);
-                      inkColor = mix(inkColor, paper, left * right * rail);
+                      inkColor = mix(inkColor, paper, max(max(logoField * frontWeight, upperLip), leftReturn));
                     }
                     diffuseColor.rgb = inkColor;
                   }

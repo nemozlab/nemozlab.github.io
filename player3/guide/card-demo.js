@@ -1187,12 +1187,13 @@
         });
         kidsOrnaments.add(cloud);
         skin.add(kidsOrnaments);
-        const [kidsPattern, kidsWrap, kidsEarth, kidsInterior, popRear] = await Promise.all([
+        const [kidsPattern, kidsWrap, kidsEarth, kidsInterior, popRear, popListening] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
           loadPrint('images/kids-connected-print-bloom.webp'),
           loadPrint('images/kids-grille-earth-ink.webp'),
           loadPrint('images/kids-interior-garden.webp'),
           loadPrint('images/pop-retro-rear.webp'),
+          loadPrint('images/pop-interior-listening.webp'),
         ]);
         const popWrap = canvasTexture(1160, 1040, ink => {
           ink.scale(10, 10);
@@ -1236,8 +1237,7 @@
           ink.scale(10, 10);
           ink.fillStyle = '#df3026';
           ink.fillRect(0, 0, 106, 80);
-          ink.fillStyle = '#f9e2b6';
-          ink.fillRect(5, 5, 96, 70);
+          ink.drawImage(popListening.image, 5, 5, 96, 70);
 
           const corners = new Path2D('M 5 5 H 29 L 5 25 Z M 101 75 H 77 L 101 55 Z');
           ink.save();

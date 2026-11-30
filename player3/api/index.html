@@ -84,22 +84,10 @@
         <li>URL에서 <code>album_no</code>를 추출한다.</li>
         <li>이미 받아 둔 앨범이면 저장된 음원의 첫 곡을 바로 재생한다.</li>
         <li>받지 않은 앨범이면 Wi-Fi 연결을 확인한다. 연결되어 있으면 다운로드 시작 안내 → 음원 정보 API 호출 → 다운로드 → 완료 안내 후 재생한다.</li>
-        <li>Wi-Fi가 연결되어 있지 않으면 재생할 수 없다.</li>
+        <li>아직 다운로드하지 않은 앨범은 Wi-Fi에 연결해 다운로드한 뒤에 재생할 수 있다. 이미 받아 둔 음원은 Wi-Fi 없이 재생된다.</li>
       </ol>
     </section>
 
-    <section id="issues">
-      <h2>4. 수정 필요 사항</h2>
-      <table>
-        <thead><tr><th>항목</th><th>현재</th><th>기준</th></tr></thead>
-        <tbody>
-          <tr><td>카드 URL 형식</td><td>파트너 어드민에서 발급한 URL에 <code>?album_no=</code>가 붙지 않는다. (발급 창, URL 복사, 엑셀 출력 모두 동일)</td><td><code>https://n1.nemoz.io/a/{16자}?album_no=N</code></td></tr>
-          <tr><td>카드당 URL 개수</td><td>카드 한 장에 URL이 여러 개 들어 있다.</td><td>카드 1장에 URL 1개</td></tr>
-          <tr><td>album_no 의미</td><td>DB 앨범 번호인지 시리즈 안 순번인지 정해지지 않았다.</td><td>개발팀과 확정</td></tr>
-          <tr><td>card_no</td><td>API 명세서상 앨범마다 카드별 <code>card_no</code>가 있다.</td><td>카드 URL·재생 규칙과의 관계 확정</td></tr>
-        </tbody>
-      </table>
-    </section>
   </main>
 </body>
 </html>

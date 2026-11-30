@@ -1,17 +1,11 @@
 (() => {
-  const photo = document.querySelector('.cube-photo');
-  const image = photo.querySelector('img');
+  const photos = document.querySelectorAll('[data-photo]');
   const buttons = [...document.querySelectorAll('[data-cube-view]')];
-  const descriptions = {
-    front: '티니핑 큐브 전면 사선 이미지',
-    back: '티니핑 큐브 뒷면 사선 이미지'
-  };
 
   for (const button of buttons) {
     button.addEventListener('click', () => {
       const view = button.dataset.cubeView;
-      photo.dataset.view = view;
-      image.alt = descriptions[view];
+      for (const photo of photos) photo.hidden = photo.dataset.photo !== view;
       for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
     });
   }

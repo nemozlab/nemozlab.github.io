@@ -609,8 +609,8 @@
             float stripDistance = abs(lidPoint.x + .38 * lidPoint.z + 12.0 + 10.0 * normal.x);
             float reflection = (1.0 - smoothstep(1.8, 13.0, stripDistance)) * frontLip * (1.0 - lidBevel);
             vec3 coolReflection = vec3(.45, .57, .65);
-            float reflectedLight = .78 * edgeLight + .32 * reflection * (1.0 - edgeLight);
-            gl_FragColor.rgb = mix(gl_FragColor.rgb, coolReflection, reflectedLight);
+            float lidReflectionStrength = .78 * edgeLight + .32 * reflection * (1.0 - edgeLight);
+            gl_FragColor.rgb = mix(gl_FragColor.rgb, coolReflection, lidReflectionStrength);
             gl_FragColor.a = mix(gl_FragColor.a + .05 * reflection, .58, edgeLight);
             #include <tonemapping_fragment>
           `);

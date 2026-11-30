@@ -1329,7 +1329,7 @@
         skin.add(kidsOrnaments);
         const [kidsPattern, kidsWrap, kidsEarth, kidsInterior, popRear, popListening] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
-          loadPrint('images/kids-connected-print-bloom.webp?v=garden-buttons'),
+          loadPrint('images/kids-surface-print.webp'),
           loadPrint('images/kids-grille-earth-ink.webp'),
           loadPrint('images/kids-interior-garden.webp'),
           loadPrint('images/pop-retro-rear.webp'),
@@ -1444,6 +1444,27 @@
           ink.lineWidth = 4;
           ink.lineJoin = 'round';
           ink.stroke(star);
+
+          const leaves = new Path2D('M 469 72 C 448 65 436 53 442 43 C 447 35 460 39 468 54 ' +
+            'C 478 36 492 36 496 45 C 501 56 485 67 469 72 Z');
+          ink.fillStyle = '#b6d769';
+          ink.fill(leaves);
+          ink.stroke(leaves);
+          ink.strokeStyle = '#75a850';
+          ink.lineWidth = 3;
+          ink.lineCap = 'round';
+          ink.stroke(new Path2D('M 469 68 Q 464 57 452 47 M 469 68 Q 476 56 487 47'));
+
+          ink.save();
+          ink.translate(568, 53);
+          ink.scale(.68, .68);
+          ink.translate(-306, -59);
+          ink.fillStyle = '#eeb0c7';
+          ink.strokeStyle = '#343237';
+          ink.lineWidth = 4.5;
+          ink.fill(star);
+          ink.stroke(star);
+          ink.restore();
         });
         for (const material of [shell, skinMaterial]) {
           material.onBeforeCompile = shader => {
@@ -1482,45 +1503,32 @@
                 vec3 axis = abs(printNormal);
                 if (kidsPrintActive) {
                   vec2 point = printPosition.xz;
-                  float radius = length(point);
-                  bool rearBody = printPosition.y > 12.0 && printNormal.y > 0.0;
-                  bool raisedGrille = printPosition.y > 21.5 && radius <= 22.35;
+                  bool rearBody = printPosition.y > 12.0 && printNormal.y > 0.0 &&
+                    axis.y >= max(axis.x, axis.z);
+                  bool raisedGrille = printPosition.y > 21.5 && length(point) <= 22.35;
                   bool frontRim = printNormal.y < -0.12 && printPosition.y < 3.0;
                   bool outsideEdge = abs(point.x) > 31.1 || abs(point.y) > 24.1;
                   if (rearBody || raisedGrille || frontRim || outsideEdge) {
-                    // Unfold from the rear across every return. The whole model uses
-                    // the same print sheet and the bend never switches textures.
-                    vec2 foldPoint = vec2(-point.x, point.y);
-                    // The top skin sits above the rear cap. Register both levels
-                    // to the same folded edge so the artwork lines up at their joint.
-                    foldPoint.y = mix(foldPoint.y, 25.88, smoothstep(24.42, 24.85, foldPoint.y));
-                    vec2 edge = smoothstep(vec2(30.0, 23.2), vec2(32.35, 24.85), abs(foldPoint));
-                    float fromRear = max(0.0, 24.27 - printPosition.y);
-                    vec2 netPoint = foldPoint + sign(foldPoint) * edge * fromRear;
+                    // Each printed panel has its own unwarped coordinates on the sheet.
+                    // Cream margins meet across the molded curves and hardware returns.
+                    vec2 rearPoint = vec2(-point.x, point.y);
+                    float depth = clamp(printPosition.y, 0.0, 24.27);
+                    vec3 paper = sRGBToLinear(vec4(0.988, 0.965, 0.898, 1.0)).rgb;
+                    vec3 inkColor = paper;
                     if (rearBody || raisedGrille) {
-                      // Bring the characters into the space around the globe and keep the returns registered.
-                      netPoint *= mix(.80, 1.0, smoothstep(12.0, 19.8, radius));
-                    }
-                    vec2 netUv = vec2(0.5) + netPoint / vec2(116.0, 104.0);
-                    vec3 inkColor = sRGBToLinear(texture2D(kidsWrap, netUv)).rgb;
-                    if (rearBody || raisedGrille) {
-                      vec2 earthUv = vec2(0.5) + foldPoint / 28.1;
+                      vec2 rearUv = vec2(0.5) + rearPoint / vec2(116.0, 104.0);
+                      inkColor = sRGBToLinear(texture2D(kidsWrap, rearUv)).rgb;
+                      vec2 earthUv = vec2(0.5) + rearPoint / 28.1;
                       vec4 earthColor = sRGBToLinear(texture2D(kidsEarth, clamp(earthUv, 0.0, 1.0)));
                       inkColor = mix(inkColor, earthColor.rgb, earthColor.a);
-                    }
-                    if (point.y > 16.0 && printPosition.y < 8.0) {
-                      // Carry the clean cream around the left corner and across the upper lip.
-                      float logoField = (1.0 - smoothstep(-7.6, -6.0, point.x)) *
-                        smoothstep(16.0, 17.4, point.y);
-                      float frontWeight = (1.0 - smoothstep(2.9, 4.0, printPosition.y)) *
-                        smoothstep(0.10, 0.85, -printNormal.y);
-                      float leftReturn = (1.0 - smoothstep(3.4, 8.0, printPosition.y)) *
-                        (1.0 - smoothstep(-31.2, -30.2, point.x)) *
-                        smoothstep(18.5, 21.3, point.y) *
-                        smoothstep(0.10, 0.85, -printNormal.x);
-                      float upperLip = frontWeight * smoothstep(23.7, 24.35, point.y);
-                      vec3 paper = sRGBToLinear(vec4(0.988, 0.965, 0.906, 1.0)).rgb;
-                      inkColor = mix(inkColor, paper, max(max(logoField * frontWeight, upperLip), leftReturn));
+                    } else if (axis.z >= max(axis.x, axis.y) && abs(point.y) > 24.1) {
+                      float row = point.y > 0.0 ? 50.15 - depth : -51.5 + depth;
+                      vec2 deckUv = vec2(0.5) + vec2(-point.x, row) / vec2(116.0, 104.0);
+                      inkColor = sRGBToLinear(texture2D(kidsWrap, deckUv)).rgb;
+                    } else if (axis.x >= max(axis.y, axis.z) && abs(point.x) > 31.1) {
+                      vec2 sidePoint = vec2(-sign(point.x) * (57.6 - depth), point.y);
+                      vec2 sideUv = vec2(0.5) + sidePoint / vec2(116.0, 104.0);
+                      inkColor = sRGBToLinear(texture2D(kidsWrap, sideUv)).rgb;
                     }
                     diffuseColor.rgb = inkColor;
                   }

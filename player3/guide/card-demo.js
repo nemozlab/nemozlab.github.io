@@ -554,13 +554,13 @@
     const [parts, controls, artwork, legacyFrontPrint, artistMarks, backArtwork] = await Promise.all([
       readParts('../parts.json'),
       readParts('control-parts.json'),
-      textures.loadAsync(a2oMode ? 'images/a2o-superstar-cassette-front.webp' : 'images/card.webp?v=mymy'),
+      textures.loadAsync(a2oMode ? 'images/a2o-superstar-cassette-front.webp?v=rounding' : 'images/card.webp?v=mymy'),
       textures.loadAsync('images/basic-front-print.png?v=basic-design-markings'),
       a2oMode ? Promise.all([
         textures.loadAsync('images/a2o-wordmark.png'),
         textures.loadAsync('images/a2o-superstar-official-cover.webp'),
       ]) : null,
-      a2oMode ? textures.loadAsync('images/a2o-superstar-cassette-back.webp') : null,
+      a2oMode ? textures.loadAsync('images/a2o-superstar-cassette-back.webp?v=rounding') : null,
     ]);
     const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -782,20 +782,26 @@
 
     const cardWidth = 60;
     const cardHeight = 40;
-    const cardRadius = 2;
+    // Match the inner edge of the A2O die line on the 60 × 40 mm trim box.
+    const cardRadius = a2oMode ? 8.504 * 25.4 / 72 : 2;
+    const cornerInset = a2oMode ? (8.504 - 4.697) * 25.4 / 72 : cardRadius / 3;
     const cardThickness = 1;
     const halfWidth = cardWidth / 2;
     const halfHeight = cardHeight / 2;
     const outline = new THREE.Shape();
     outline.moveTo(-halfWidth + cardRadius, -halfHeight);
     outline.lineTo(halfWidth - cardRadius, -halfHeight);
-    outline.quadraticCurveTo(halfWidth, -halfHeight, halfWidth, -halfHeight + cardRadius);
+    outline.bezierCurveTo(halfWidth - cornerInset, -halfHeight, halfWidth, -halfHeight + cornerInset,
+      halfWidth, -halfHeight + cardRadius);
     outline.lineTo(halfWidth, halfHeight - cardRadius);
-    outline.quadraticCurveTo(halfWidth, halfHeight, halfWidth - cardRadius, halfHeight);
+    outline.bezierCurveTo(halfWidth, halfHeight - cornerInset, halfWidth - cornerInset, halfHeight,
+      halfWidth - cardRadius, halfHeight);
     outline.lineTo(-halfWidth + cardRadius, halfHeight);
-    outline.quadraticCurveTo(-halfWidth, halfHeight, -halfWidth, halfHeight - cardRadius);
+    outline.bezierCurveTo(-halfWidth + cornerInset, halfHeight, -halfWidth, halfHeight - cornerInset,
+      -halfWidth, halfHeight - cardRadius);
     outline.lineTo(-halfWidth, -halfHeight + cardRadius);
-    outline.quadraticCurveTo(-halfWidth, -halfHeight, -halfWidth + cardRadius, -halfHeight);
+    outline.bezierCurveTo(-halfWidth, -halfHeight + cornerInset, -halfWidth + cornerInset, -halfHeight,
+      -halfWidth + cardRadius, -halfHeight);
 
     const cardGeometry = new THREE.ExtrudeGeometry(outline, {
       depth: cardThickness, bevelEnabled: false, curveSegments: 8,

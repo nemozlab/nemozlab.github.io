@@ -1145,9 +1145,10 @@
         });
         kidsOrnaments.add(cloud);
         skin.add(kidsOrnaments);
-        const [kidsPattern, kidsRearArt, popCard, popRear, flowerCard, flowerRear, sunflowersCard, sunflowersRear] = await Promise.all([
+        const [kidsPattern, kidsRearArt, kidsPlanet, popCard, popRear, flowerCard, flowerRear, sunflowersCard, sunflowersRear] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
           loadPrint('images/kids-rear-characters.webp'),
+          loadPrint('images/kids-grille-planet.webp'),
           loadPrint('images/pop-headphones-card.webp'),
           loadPrint('images/pop-headphones-rear.webp'),
           loadPrint('images/murakami-rainbow-card.webp'),
@@ -1182,6 +1183,7 @@
             shader.uniforms.wrapPrintActive = wrapPrintActive;
             shader.uniforms.customRearActive = customRearActive;
             shader.uniforms.rearArtwork = rearArtwork;
+            shader.uniforms.kidsPlanet = {value: kidsPlanet};
             shader.uniforms.najeonInkActive = najeonInkActive;
             shader.uniforms.najeonPrintHeight = {value: najeonPrintHeight};
             shader.uniforms.najeonAspect = {value: najeonArtwork.image.width / najeonArtwork.image.height};
@@ -1200,6 +1202,7 @@
                 uniform bool wrapPrintActive;
                 uniform bool customRearActive;
                 uniform sampler2D rearArtwork;
+                uniform sampler2D kidsPlanet;
                 uniform float najeonInkActive;
                 uniform float najeonAspect;
                 uniform float najeonPrintHeight;
@@ -1241,7 +1244,11 @@
                       diffuseColor.rgb = sRGBToLinear(texture2D(rearArtwork, vec2(0.5) + rearUv)).rgb;
                     } else if (kidsPrintActive) {
                       float artSpread = mix(0.72, 1.0, smoothstep(11.75, 22.35, radius));
-                      diffuseColor.rgb = sRGBToLinear(texture2D(rearArtwork, vec2(0.5) + rearUv * artSpread)).rgb;
+                      vec3 rearColor = sRGBToLinear(texture2D(rearArtwork, vec2(0.5) + rearUv * artSpread)).rgb;
+                      // Map the planet in millimeters so it stays round across the raised grille.
+                      vec2 planetUv = vec2(0.5) + vec2(-printPosition.x, printPosition.z) / 30.5;
+                      vec4 planetColor = sRGBToLinear(texture2D(kidsPlanet, clamp(planetUv, 0.0, 1.0)));
+                      diffuseColor.rgb = mix(rearColor, planetColor.rgb, planetColor.a);
                     } else {
                       float artSpread = smoothstep(10.9, 15.8, radius);
                       diffuseColor.rgb = sRGBToLinear(texture2D(najeonArtwork, vec2(0.5) + rearUv * artSpread)).rgb;

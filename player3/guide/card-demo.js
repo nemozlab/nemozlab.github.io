@@ -533,6 +533,7 @@
       a2oMode ? Promise.all([
         textures.loadAsync('images/a2o-wordmark.png'),
         textures.loadAsync('images/a2o-rear-mark.png'),
+        textures.loadAsync('images/a2o-superstar-official-cover.webp'),
       ]) : null,
     ]);
     const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
@@ -1062,7 +1063,7 @@
       } else if (a2oMode) {
         const sticker = createDesignSticker();
         // The original A2O SOUL prototype from the player introduction.
-        const [wordmark, rearMark] = artistMarks;
+        const [wordmark, rearMark, cover] = artistMarks;
         frontMark.material.map = canvasTexture(1280, 138, ink => {
           ink.drawImage(wordmark.image, 366, 25, 548, 92);
         });
@@ -1102,77 +1103,16 @@
         const printArea = new THREE.Vector4(-32.5, -25.8, 65, 43);
         const constellation = canvasTexture(960, 636, ink => {
           const {width, height} = ink.canvas;
-          const night = ink.createLinearGradient(0, 0, width, height);
-          night.addColorStop(0, '#171d2b');
-          night.addColorStop(.53, '#252d43');
-          night.addColorStop(1, '#111622');
-          ink.fillStyle = night;
+          const source = cover.image;
+          // Use the complete constellation between the cover title and footer at its original aspect ratio.
+          const artworkTop = Math.round(source.height * .19);
+          const artworkBottom = Math.round(source.height * .925);
+          const artworkHeight = artworkBottom - artworkTop;
+          const artworkWidth = height * source.width / artworkHeight;
+          ink.fillStyle = '#231f20';
           ink.fillRect(0, 0, width, height);
-
-          const cx = 475, cy = 336;
-          const halo = ink.createRadialGradient(cx, cy, 9, cx, cy, 385);
-          halo.addColorStop(0, 'rgba(160, 179, 230, .33)');
-          halo.addColorStop(.52, 'rgba(115, 133, 198, .13)');
-          halo.addColorStop(1, 'rgba(115, 133, 198, 0)');
-          ink.fillStyle = halo;
-          ink.fillRect(0, 0, width, height);
-
-          let seed = 23891;
-          const scatter = () => {
-            seed = seed * 48271 % 2147483647;
-            return seed / 2147483647;
-          };
-          for (let i = 0; i < 96; i++) {
-            ink.fillStyle = i % 3 === 0 ? '#bfcbf5' : '#f6faff';
-            ink.globalAlpha = .20 + scatter() * .52;
-            ink.beginPath();
-            ink.arc(scatter() * width, scatter() * height, 1.3 + scatter() ** 2 * 2.6, 0, Math.PI * 2);
-            ink.fill();
-          }
-
-          ink.globalAlpha = 1;
-          ink.save();
-          ink.translate(cx, cy);
-          ink.rotate(-.29);
-          ink.lineCap = 'round';
-          const orbits = [
-            [102, 55, -.50, 1.73], [102, 55, 2.31, 4.73],
-            [169, 91, -1.78, .29], [169, 91, .86, 3.02],
-            [246, 135, -1.09, .88], [246, 135, 1.52, 3.60],
-            [334, 185, -1.87, -.21], [334, 185, .37, 2.34], [334, 185, 2.90, 3.73],
-            [435, 246, -.91, .63], [435, 246, 1.12, 3.15], [435, 246, 3.63, 4.30],
-          ];
-          for (const [rx, ry, start, end] of orbits) {
-            ink.strokeStyle = rx > 300 ? 'rgba(202, 221, 255, .45)' : 'rgba(224, 235, 255, .65)';
-            ink.lineWidth = rx > 300 ? 2.4 : 3;
-            ink.beginPath();
-            ink.ellipse(0, 0, rx, ry, 0, start, end);
-            ink.stroke();
-
-            ink.fillStyle = '#f2f6ff';
-            for (const angle of [start, (start + end) / 2, end]) {
-              ink.beginPath();
-              ink.arc(rx * Math.cos(angle), ry * Math.sin(angle), angle === start ? 5.8 : 3.8, 0, Math.PI * 2);
-              ink.fill();
-            }
-          }
-          ink.restore();
-
-          for (const [x, y, radius] of [[cx, cy, 36], [148, 171, 16], [286, 495, 17], [703, 136, 19], [821, 421, 17]]) {
-            const glow = ink.createRadialGradient(x, y, 1, x, y, radius * 1.5);
-            glow.addColorStop(0, 'rgba(216, 230, 255, .62)');
-            glow.addColorStop(1, 'rgba(216, 230, 255, 0)');
-            ink.fillStyle = glow;
-            ink.fillRect(x - 2 * radius, y - 2 * radius, 4 * radius, 4 * radius);
-            ink.fillStyle = '#fafdff';
-            ink.beginPath();
-            ink.moveTo(x, y - radius);
-            ink.quadraticCurveTo(x + 2, y - 2, x + radius * .76, y);
-            ink.quadraticCurveTo(x + 2, y + 2, x, y + radius);
-            ink.quadraticCurveTo(x - 2, y + 2, x - radius * .76, y);
-            ink.quadraticCurveTo(x - 2, y - 2, x, y - radius);
-            ink.fill();
-          }
+          ink.drawImage(source, 0, artworkTop, source.width, artworkHeight,
+            (width - artworkWidth) / 2, 0, artworkWidth, height);
         });
         const {width, height} = sticker.geometry.parameters;
         constellation.repeat.set(width / printArea.z, height / printArea.w);

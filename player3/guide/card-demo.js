@@ -3,6 +3,7 @@
   const variant = document.documentElement.dataset.design;
   const artist = document.documentElement.dataset.artist;
   const a2oMode = designMode && variant === 'artist' && !artist;
+  const generalDesignMode = designMode && variant !== 'artist';
   const generalOptions = [...document.querySelectorAll('.general-options a')];
   const editionOptions = generalOptions.filter(option => option.hasAttribute('data-palette'));
   if (designMode) {
@@ -118,7 +119,8 @@
   };
   const horizontalViews = viewButtons.filter(button => button.hasAttribute('data-yaw'));
   const swipeViews = horizontalViews.map(button => button.dataset.view);
-  let activeView = 'home';
+  const requestedAngle = generalDesignMode ? new URLSearchParams(location.search).get('angle') : null;
+  let activeView = viewButtons.some(button => button.dataset.view === requestedAngle) ? requestedAngle : 'home';
   let selectModelView;
   let toggleModelSkin;
   let resetSkin;
@@ -313,6 +315,14 @@
   function markView(name) {
     activeView = name;
     for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.view === name));
+    if (generalDesignMode) {
+      for (const option of generalOptions) {
+        const target = new URL(option.href);
+        if (name && name !== 'home') target.searchParams.set('angle', name);
+        else target.searchParams.delete('angle');
+        option.href = target.href;
+      }
+    }
   }
 
   function selectView(name, resetZoom = false) {
@@ -327,6 +337,7 @@
   }
 
   viewMenu.hidden = false;
+  markView(activeView);
 
   for (const button of viewButtons) button.addEventListener('click', () => selectView(button.dataset.view));
   function toggleSkin() {

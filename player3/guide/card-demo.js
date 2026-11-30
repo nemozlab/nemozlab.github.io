@@ -1205,13 +1205,11 @@
         });
         kidsOrnaments.add(cloud);
         skin.add(kidsOrnaments);
-        const [kidsPattern, kidsRearArt, kidsEarth, popRear, flowerRear, sunflowersRear] = await Promise.all([
+        const [kidsPattern, kidsRearArt, kidsEarth, popRear] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
           loadPrint('images/kids-rear-characters.webp'),
           loadPrint('images/kids-grille-earth-ink.webp'),
           loadPrint('images/pop-retro-rear.webp'),
-          loadPrint('images/murakami-rainbow-rear.webp'),
-          loadPrint('images/art-sunflowers-rear.webp'),
         ]);
         const popWrap = canvasTexture(1160, 1040, ink => {
           ink.scale(10, 10);
@@ -1250,13 +1248,28 @@
           }
           ink.restore();
         });
-        const customRearActive = {value: false};
         const rearArtwork = {value: kidsRearArt};
         const popFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
-          ink.drawImage(frontPrint.image, 0, 0);
-          ink.globalCompositeOperation = 'source-in';
-          ink.fillStyle = '#f5e4c6';
-          ink.fillRect(0, 0, ink.canvas.width, ink.canvas.height);
+          const mark = document.createElement('canvas');
+          mark.width = ink.canvas.width;
+          mark.height = ink.canvas.height;
+          const markInk = mark.getContext('2d');
+          markInk.drawImage(frontPrint.image, 0, 0);
+          markInk.globalCompositeOperation = 'source-in';
+          markInk.fillStyle = '#211817';
+          markInk.fillRect(0, 0, mark.width, mark.height);
+
+          // A dark keyline keeps both printed marks readable across the halftone and stripes.
+          const radius = 4;
+          for (let y = -radius; y <= radius; y++) {
+            for (let x = -radius; x <= radius; x++) {
+              if (x * x + y * y <= radius * radius) ink.drawImage(mark, x, y);
+            }
+          }
+
+          markInk.fillStyle = '#fff8e9';
+          markInk.fillRect(0, 0, mark.width, mark.height);
+          ink.drawImage(mark, 0, 0);
         });
         const kidsBackground = '#fef6df';
         const outlineFrontMark = (mark, outline) => canvasTexture(mark.image.width, mark.image.height, ink => {
@@ -1275,7 +1288,6 @@
             shader.uniforms.popPrintActive = popPrintActive;
             shader.uniforms.isCover = isCover;
             shader.uniforms.coverPrint = coverPrint;
-            shader.uniforms.customRearActive = customRearActive;
             shader.uniforms.rearArtwork = rearArtwork;
             shader.uniforms.kidsEarth = {value: kidsEarth};
             shader.uniforms.najeonInkActive = najeonInkActive;
@@ -1294,7 +1306,6 @@
                 uniform bool popPrintActive;
                 uniform bool isCover;
                 uniform bool coverPrint;
-                uniform bool customRearActive;
                 uniform sampler2D rearArtwork;
                 uniform sampler2D kidsEarth;
                 uniform float najeonInkActive;
@@ -1347,13 +1358,6 @@
                     }
                     diffuseColor.rgb = mix(wrapColor, rearColor, rearWeight);
                   }
-                } else if (customRearActive) {
-                  bool rear = axis.y > max(axis.x, axis.z) && printNormal.y > 0.0 && printPosition.y > 12.0;
-                  bool raisedGrille = printPosition.y > 21.5 && length(printPosition.xz) <= 22.35;
-                  if (rear || raisedGrille) {
-                    vec2 rearUv = vec2(-printPosition.x / 64.95, printPosition.z / 51.5);
-                    diffuseColor.rgb = sRGBToLinear(texture2D(rearArtwork, vec2(0.5) + rearUv)).rgb;
-                  }
                 } else if (najeonInkActive > 0.5) {
                   vec2 unfolded = vec2(-printPosition.x, printPosition.z);
                   float fromBack = max(0.0, 24.27 - printPosition.y);
@@ -1404,8 +1408,6 @@
           material.needsUpdate = true;
         }
         const editionMarks = {kids: kidsFrontMark, pop: popFrontMark, najeon: najeonFront};
-        const editionRear = {pop: popRear, murakami: flowerRear, art: sunflowersRear};
-        const wheelColors = {pop: 0x221c1b, murakami: 0xa5a1b5, art: 0x806841};
         setCardAttached(true);
         function applyPalette(selected) {
           selected.dataset.palette.split(',').forEach((hex, index) => {
@@ -1414,11 +1416,9 @@
           const edition = selected.dataset.windowArt;
           const najeon = edition === 'najeon';
           const pop = edition === 'pop';
-          const flushSpeaker = najeon || edition === 'art';
-          rearShell.geometry = flushSpeaker ? (flatRear ??= createFlatRear()) : raisedRear;
+          rearShell.geometry = najeon ? (flatRear ??= createFlatRear()) : raisedRear;
           const surface = {najeon: najeonArtwork, kids: kidsPattern, pop: popWrap}[edition];
-          customRearActive.value = Boolean(editionRear[edition]);
-          rearArtwork.value = editionRear[edition] || kidsRearArt;
+          rearArtwork.value = pop ? popRear : kidsRearArt;
           exteriorPrint.value = surface || najeonArtwork;
           lacquerPrint.value = najeon;
           kidsPrintActive.value = edition === 'kids';
@@ -1427,7 +1427,7 @@
           coverPrintButton.hidden = !surface || pop;
           najeonInkActive.value = Number(Boolean(surface) && !pop);
           sticker.material.color.setStyle(`#${selected.dataset.stickerColor}`).convertSRGBToLinear();
-          wheelMaterial.color.setHex(wheelColors[edition] || 0xa5a9ae);
+          wheelMaterial.color.setHex(pop ? 0x221c1b : 0xa5a9ae);
           frontMark.material.map = editionMarks[edition] || frontPrint;
           glass.opacity = .16;
           for (const choice of choices) {

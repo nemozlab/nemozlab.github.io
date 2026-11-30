@@ -1130,17 +1130,51 @@
         });
         kidsOrnaments.add(cloud);
         skin.add(kidsOrnaments);
-        const [kidsPattern, kidsRearArt, kidsEarth, popCard, popRear, flowerCard, flowerRear, sunflowersCard, sunflowersRear] = await Promise.all([
+        const [kidsPattern, kidsRearArt, kidsEarth, popRear, flowerRear, sunflowersRear] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
           loadPrint('images/kids-rear-characters.webp'),
           loadPrint('images/kids-grille-earth.webp'),
-          loadPrint('images/pop-headphones-card.webp'),
-          loadPrint('images/pop-headphones-rear.webp'),
-          loadPrint('images/murakami-rainbow-card.webp'),
+          loadPrint('images/pop-retro-rear.webp'),
           loadPrint('images/murakami-rainbow-rear.webp'),
-          loadPrint('images/art-sunflowers-card.webp'),
           loadPrint('images/art-sunflowers-rear.webp'),
         ]);
+        const popWrap = canvasTexture(1160, 1040, ink => {
+          ink.scale(10, 10);
+          ink.fillStyle = '#f8d831';
+          ink.fillRect(0, 0, 116, 104);
+          ink.fillStyle = '#bd271f';
+          for (let y = 0; y < 104; y += 1.6) {
+            for (let x = (Math.round(y / 1.6) % 2) * .8; x < 116; x += 1.6) {
+              ink.beginPath();
+              ink.arc(x, y, .26, 0, Math.PI * 2);
+              ink.fill();
+            }
+          }
+
+          const bands = [
+            ['#171413', 'M -4 58 C 28 37 48 8 92 0 L 118 0 C 72 16 51 40 -4 68 Z'],
+            ['#f9e2b6', 'M -4 63 C 39 42 59 20 99 11 C 81 28 66 45 63 62 C 37 76 18 86 -4 89 Z'],
+            ['#181413', 'M 55 105 C 73 74 77 36 119 12 L 119 23 C 86 46 81 90 69 105 Z'],
+            ['#df3026', 'M 63 105 C 81 75 84 42 119 20 L 119 74 C 98 77 89 99 86 105 Z'],
+            ['#171413', 'M 77 105 C 93 84 94 64 119 52 L 119 57 C 98 72 98 89 88 105 Z'],
+          ];
+          for (const [color, path] of bands) {
+            ink.fillStyle = color;
+            ink.fill(new Path2D(path));
+          }
+
+          ink.save();
+          ink.clip(new Path2D(bands[1][1]));
+          ink.fillStyle = '#c5392b';
+          for (let y = 12; y < 90; y += 1.6) {
+            for (let x = (Math.round(y / 1.6) % 2) * .8; x < 100; x += 1.6) {
+              ink.beginPath();
+              ink.arc(x, y, .23, 0, Math.PI * 2);
+              ink.fill();
+            }
+          }
+          ink.restore();
+        });
         const customRearActive = {value: false};
         const rearArtwork = {value: kidsRearArt};
         const popFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
@@ -1300,21 +1334,17 @@
           material.needsUpdate = true;
         }
         const editionMarks = {kids: kidsFrontMark, pop: popFrontMark, najeon: najeonFront};
-        const editionCards = {pop: popCard, murakami: flowerCard, art: sunflowersCard};
         const editionRear = {pop: popRear, murakami: flowerRear, art: sunflowersRear};
-        const cardEdges = {pop: 0x452839, murakami: 0xf0edea, art: 0xb89d61};
-        const wheelColors = {pop: 0x52303e, murakami: 0xa5a1b5, art: 0x806841};
-        const mountedCards = new Map();
-        let activeEdition;
+        const wheelColors = {pop: 0x221c1b, murakami: 0xa5a1b5, art: 0x806841};
+        setCardAttached(true);
         function applyPalette(selected) {
           selected.dataset.palette.split(',').forEach((hex, index) => {
             materials[index].color.setStyle(`#${hex}`).convertSRGBToLinear();
           });
           const edition = selected.dataset.windowArt;
-          if (activeEdition) mountedCards.set(activeEdition, card.visible);
-          activeEdition = edition;
           const najeon = edition === 'najeon';
-          const surface = najeon ? najeonArtwork : edition === 'kids' ? kidsPattern : null;
+          const pop = edition === 'pop';
+          const surface = {najeon: najeonArtwork, kids: kidsPattern, pop: popWrap}[edition];
           customRearActive.value = Boolean(editionRear[edition]);
           rearArtwork.value = editionRear[edition] || kidsRearArt;
           exteriorPrint.value = surface || najeonArtwork;
@@ -1322,13 +1352,10 @@
           kidsPrintActive.value = edition === 'kids';
           kidsOrnaments.visible = kidsPrintActive.value;
           wrapPrintActive.value = Boolean(surface) && !najeon;
-          coverPrintButton.hidden = !surface;
-          najeonInkActive.value = Number(Boolean(surface));
+          coverPrintButton.hidden = !surface || pop;
+          najeonInkActive.value = Number(Boolean(surface) && !pop);
           sticker.material.color.setStyle(`#${selected.dataset.stickerColor}`).convertSRGBToLinear();
-          card.material[0].map = editionCards[edition] || artwork;
-          card.material[1].color.setHex(cardEdges[edition] || 0x3b2720);
           wheelMaterial.color.setHex(wheelColors[edition] || 0xa5a9ae);
-          setCardAttached(mountedCards.get(edition) ?? Boolean(editionCards[edition]));
           frontMark.material.map = editionMarks[edition] || frontPrint;
           glass.opacity = .16;
           for (const choice of choices) {

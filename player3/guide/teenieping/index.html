@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>티니핑 큐브 · 네모 플레이어 디자인</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../guide.css?v=teenieping-cube">
+  <style>
+    html, body, main { height: 100%; }
+    main { display: flex; flex-direction: column; }
+    .demo-views { flex: none; margin-top: 0; }
+    .demo-viewer { display: flex; flex: 1; flex-direction: column; min-height: 0; margin-inline: 0; }
+    .cube-stage { position: relative; flex: 1; min-height: 0; }
+    .cube-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    .cube-stage canvas:active { cursor: grabbing; }
+    .cube-stage canvas:focus-visible { outline: 2px solid var(--green); outline-offset: -4px; }
+    .cube-error { position: absolute; inset: 0; display: grid; place-content: center; padding: 16px; text-align: center; }
+    .cube-error[hidden] { display: none; }
+    .demo-viewer-toolbar { flex: none; }
+    .demo-expand[hidden] { display: none; }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script defer src="cube.js?v=1"></script>
+</head>
+<body>
+  <main>
+    <div class="demo-views" role="group" aria-label="큐브 보는 방향">
+      <button type="button" data-view="home" aria-pressed="true" disabled>기본</button>
+      <button type="button" data-view="right" aria-pressed="false" disabled>오른쪽 측면</button>
+      <button type="button" data-view="back-right" aria-pressed="false" disabled>오른쪽 뒤</button>
+      <button type="button" data-view="back" aria-pressed="false" disabled>뒷면</button>
+      <button type="button" data-view="back-left" aria-pressed="false" disabled>왼쪽 뒤</button>
+      <button type="button" data-view="left" aria-pressed="false" disabled>왼쪽 측면</button>
+      <button type="button" data-view="front-left" aria-pressed="false" disabled>왼쪽 앞</button>
+      <button type="button" data-view="front" aria-pressed="false" disabled>전면</button>
+      <button type="button" data-view="top" aria-pressed="false" disabled>윗면</button>
+      <button type="button" class="demo-expand" id="cube-expand" hidden>전체 화면</button>
+    </div>
+    <div class="demo-viewer">
+      <div class="cube-stage" id="cube-stage">
+        <canvas tabindex="0" aria-label="티니핑 큐브 3D. 드래그하거나 방향키를 눌러 돌려볼 수 있습니다."></canvas>
+        <p class="cube-error" role="status" hidden>이 환경에서는 3D 모델을 표시할 수 없어요.</p>
+      </div>
+      <div class="demo-viewer-toolbar">
+        <div class="demo-actions" role="group" aria-label="뷰어 조작">
+          <button type="button" class="demo-reset" id="demo-reset" aria-label="기본 각도로 돌아가기" disabled>
+            <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"/></svg>
+          </button>
+          <button type="button" class="demo-reset" id="demo-auto" aria-label="자동 회전" aria-pressed="false" disabled>AUTO</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

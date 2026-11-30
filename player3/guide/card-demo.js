@@ -75,6 +75,7 @@
 
   const stage = document.querySelector('#demo-stage');
   const canvas = stage.querySelector('canvas');
+  const a2oPreview = stage.querySelector('.a2o-preview');
   const preview = stage.querySelector('.demo-preview:not(.a2o-preview)');
   const photo = preview.querySelector('.demo-product');
   const looseCard = stage.querySelector('.demo-loose-card');
@@ -533,6 +534,7 @@
       a2oMode ? Promise.all([
         textures.loadAsync('images/a2o-wordmark.png'),
         textures.loadAsync('images/a2o-rear-mark.png'),
+        textures.loadAsync('images/a2o-superstar-official-cover.webp'),
       ]) : null,
     ]);
     const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
@@ -804,12 +806,11 @@
     });
     const frameBounds = new THREE.Box3();
     const meshBounds = new THREE.Box3();
-    const frameSize = new THREE.Vector3();
-    const frameCenter = new THREE.Vector3();
+    const cabinetCenter = new THREE.Vector3();
     const viewMatrix = new THREE.Matrix4();
-    const homeViewMatrix = new THREE.Matrix4();
+    const closedFrameSize = new THREE.Vector3();
     let aspect = 1;
-    let desktopHeightRatio = 1;
+    let frameHeight = 112;
 
     function findFrameBounds(cameraView, includeCard = true) {
       frameBounds.makeEmpty();
@@ -823,27 +824,23 @@
 
     function frameModel() {
       scene.updateMatrixWorld(true);
-      // Keep the usual scale unless the detached piece needs more room at the current angle.
-      findFrameBounds(homeViewMatrix, cardOffset === 0);
-      frameBounds.getSize(frameSize);
-      let {x: width, y: heightNeeded} = frameSize;
+      findFrameBounds(camera.matrixWorldInverse, false);
+      frameBounds.getCenter(cabinetCenter);
       findFrameBounds(camera.matrixWorldInverse);
-      if (cardOffset > 0 && card.visible) {
-        frameBounds.getSize(frameSize);
-        width = Math.max(width, frameSize.x);
-        heightNeeded = Math.max(heightNeeded, frameSize.y);
+      const halfHeight = frameHeight / 2;
+      const halfWidth = halfHeight * aspect;
+      function fitCenter(axis, halfSpan) {
+        const edge = halfSpan * .95;
+        const min = frameBounds.max[axis] - edge;
+        const max = frameBounds.min[axis] + edge;
+        return min <= max ? THREE.MathUtils.clamp(cabinetCenter[axis], min, max) : (min + max) / 2;
       }
-      const fitHeight = Math.max(62, heightNeeded / .88, width / (.9 * aspect * desktopHeightRatio));
-      const height = mobileViewer.matches && !fullscreen.open ? fitHeight / .68 : fitHeight * desktopHeightRatio;
-
-      frameBounds.getCenter(frameCenter);
-      const centerX = frameCenter.x + panOffset.x;
-      const centerY = frameCenter.y + panOffset.y;
-      const halfWidth = height * aspect / 2;
+      const centerX = fitCenter('x', halfWidth) + panOffset.x;
+      const centerY = fitCenter('y', halfHeight) + panOffset.y;
       camera.left = centerX - halfWidth;
       camera.right = centerX + halfWidth;
-      camera.top = centerY + height / 2;
-      camera.bottom = centerY - height / 2;
+      camera.top = centerY + halfHeight;
+      camera.bottom = centerY - halfHeight;
       camera.updateProjectionMatrix();
     }
     let cameraFrame;
@@ -979,7 +976,12 @@
       if (!width || !height) return;
       aspect = width / height;
       const extraHeight = Number.parseFloat(getComputedStyle(stage).getPropertyValue('--viewer-extra-height')) || 0;
-      desktopHeightRatio = height / Math.max(1, height - extraHeight);
+      const heightRatio = mobileViewer.matches && !fullscreen.open
+        ? 1 / .68 : height / Math.max(1, height - extraHeight);
+      const homeHeight = closedFrameSize.y / .88 * heightRatio;
+      // Reserve space for the full piece path. Animations may pan to keep the
+      // piece in frame, but the device scale changes only with the viewport or zoom.
+      frameHeight = Math.max(homeHeight, 112, 146 / aspect);
       renderer.setSize(width, height, false);
       render();
     }
@@ -1047,7 +1049,9 @@
     camera.quaternion.copy(viewOrientation('home'));
     placeCamera();
     camera.updateMatrixWorld(true);
-    homeViewMatrix.copy(camera.matrixWorldInverse);
+    scene.updateMatrixWorld(true);
+    findFrameBounds(camera.matrixWorldInverse, false);
+    frameBounds.getSize(closedFrameSize);
     setCameraView(views[activeView] ? activeView : 'home');
     resize();
     update(step);
@@ -1079,17 +1083,14 @@
         createDesignSticker(stickerMaterial);
       } else if (a2oMode) {
         // The original A2O SOUL prototype from the player introduction.
-        const [wordmark, rearMark] = artistMarks;
+        const [wordmark, rearMark, cover] = artistMarks;
         frontMark.material.map = canvasTexture(1280, 138, ink => {
           ink.drawImage(wordmark.image, 366, 25, 548, 92);
-          ink.globalCompositeOperation = 'source-in';
-          ink.fillStyle = '#eef0f4';
-          ink.fillRect(366, 25, 548, 92);
         });
         printMark(scene, 6.1, 6.35, [-27.15, 22.24, -20.85], [Math.PI / 2, 0, Math.PI], ink => {
           ink.drawImage(rearMark.image, -3.05, -3.175, 6.1, 6.35);
           ink.globalCompositeOperation = 'source-in';
-          ink.fillStyle = '#c2ccda';
+          ink.fillStyle = '#44494f';
           ink.fillRect(-3.05, -3.175, 6.1, 6.35);
         });
 
@@ -1114,7 +1115,8 @@
         const [left, right, front, back, bottom, top] = [
           '#4e545e', '#414955', '#575d67', '#4a515e', '#373d46', '#9ba3ae',
         ].map(tint => new THREE.Color(tint).convertSRGBToLinear());
-        for (const part of [frontShell, rearShell, skin, originalOpening]) {
+        const graphiteEdge = new THREE.Color('#8694a5').convertSRGBToLinear();
+        for (const part of [frontShell, rearShell]) {
           const normals = part.geometry.getAttribute('normal');
           const colors = new THREE.BufferAttribute(new Float32Array(normals.count * 3), 3);
           for (let i = 0; i < normals.count; i++) {
@@ -1125,38 +1127,137 @@
             const side = x < 0 ? left : right;
             const end = y < 0 ? front : back;
             const cap = z < 0 ? bottom : top;
+            const bevel = (1 - Math.max(wx, wy, wz) / weight) * .28;
             colors.setXYZ(i,
-              (side.r * wx + end.r * wy + cap.r * wz) / weight,
-              (side.g * wx + end.g * wy + cap.g * wz) / weight,
-              (side.b * wx + end.b * wy + cap.b * wz) / weight,
+              THREE.MathUtils.lerp((side.r * wx + end.r * wy + cap.r * wz) / weight, graphiteEdge.r, bevel),
+              THREE.MathUtils.lerp((side.g * wx + end.g * wy + cap.g * wz) / weight, graphiteEdge.g, bevel),
+              THREE.MathUtils.lerp((side.b * wx + end.b * wy + cap.b * wz) / weight, graphiteEdge.b, bevel),
             );
           }
           part.geometry.setAttribute('color', colors);
         }
-        for (const material of [shell, skinMaterial]) {
-          material.color.setHex(0xffffff);
-          material.vertexColors = true;
-          material.roughness = .76;
-          material.metalness = .13;
-          material.envMap = reflection;
-          material.envMapIntensity = .50;
-          material.needsUpdate = true;
+        shell.color.setHex(0xffffff);
+        Object.assign(shell, {
+          vertexColors: true, roughness: .76, metalness: .13,
+          envMap: reflection, envMapIntensity: .50,
+        });
+        shell.needsUpdate = true;
+
+        const titanium = new THREE.Color('#e1e2e2').convertSRGBToLinear();
+        skinMaterial.color.copy(titanium);
+        Object.assign(skinMaterial, {
+          roughness: .34, metalness: .88,
+          envMap: reflection, envMapIntensity: 1.23,
+        });
+        skinMaterial.needsUpdate = true;
+        const constellation = canvasTexture(960, 636, ink => {
+          const source = cover.image;
+          const artworkTop = Math.round(source.height * .19);
+          const artworkHeight = Math.round(source.height * .925) - artworkTop;
+          const height = ink.canvas.height;
+          const width = height * source.width / artworkHeight;
+          ink.fillStyle = '#231f20';
+          ink.fillRect(0, 0, ink.canvas.width, height);
+          ink.drawImage(source, 0, artworkTop, source.width, artworkHeight,
+            (ink.canvas.width - width) / 2, 0, width, height);
+        });
+        const silverGrain = canvasTexture(128, 128, ink => {
+          const grain = ink.createImageData(128, 128);
+          let seed = 15987;
+          for (let i = 0; i < grain.data.length; i += 4) {
+            seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+            const flake = seed >>> 24;
+            grain.data.set([flake, flake, flake, 255], i);
+          }
+          ink.putImageData(grain, 0, 0);
+        });
+        silverGrain.wrapS = silverGrain.wrapT = THREE.RepeatWrapping;
+        silverGrain.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+
+        function applySilverPaint(material, engraved = false) {
+          material.onBeforeCompile = shader => {
+            shader.uniforms.titanium = {value: titanium};
+            shader.uniforms.silverGrain = {value: silverGrain};
+            if (engraved) shader.uniforms.rearConstellation = {value: constellation};
+            const varyings = 'varying vec3 silverPoint; varying vec3 silverNormal;';
+            shader.vertexShader = shader.vertexShader
+              .replace('#include <common>', `#include <common>\n${varyings}`)
+              .replace('#include <begin_vertex>',
+                '#include <begin_vertex>\nsilverPoint = position; silverNormal = normal;');
+            const engravedMask = engraved ? `
+              float silverCoverage = smoothstep(.18, .78, silverNormal.y) * smoothstep(19.6, 21.7, silverPoint.y);
+              vec2 rearUv = vec2(-silverPoint.x, silverPoint.z) / vec2(74.0, 46.0) + vec2(.5);
+              float star = smoothstep(.25, .90, texture2D(rearConstellation, rearUv).r);
+              star *= smoothstep(13.2, 15.4, length(silverPoint.xz));
+              star *= 1.0 - step(1.0, max(abs(rearUv.x - .5), abs(rearUv.y - .5)) * 2.0);
+            ` : 'float silverCoverage = 1.0; float star = 0.0;';
+            shader.fragmentShader = shader.fragmentShader
+              .replace('#include <common>', `#include <common>
+                ${varyings}
+                uniform vec3 titanium;
+                uniform sampler2D silverGrain;
+                ${engraved ? 'uniform sampler2D rearConstellation;' : ''}
+              `)
+              .replace('#include <color_fragment>', `
+                #include <color_fragment>
+                ${engravedMask}
+                vec3 silverAxis = normalize(silverNormal);
+                vec3 weights = abs(silverAxis);
+                vec3 p = silverPoint / 34.0;
+                vec3 grainSamples = vec3(texture2D(silverGrain, p.yz).r,
+                  texture2D(silverGrain, p.xz).r, texture2D(silverGrain, p.xy).r);
+                float flake = dot(weights, grainSamples) / (weights.x + weights.y + weights.z) - .5;
+                vec3 silverPaint = titanium * (1.0 + .28 * flake) * (1.0 - .65 * star);
+                diffuseColor.rgb = mix(diffuseColor.rgb, silverPaint, silverCoverage);
+              `)
+              .replace('#include <roughnessmap_fragment>', `
+                #include <roughnessmap_fragment>
+                roughnessFactor = mix(roughnessFactor, .39 - .26 * flake + .16 * star, silverCoverage);
+              `)
+              .replace('#include <metalnessmap_fragment>', `
+                #include <metalnessmap_fragment>
+                metalnessFactor = mix(metalnessFactor, .88, silverCoverage);
+              `)
+              .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );', `
+                // Broad, soft reflection from a studio strip light on metallic paint.
+                vec3 silverReflection = reflect(-normalize(vViewPosition), normal);
+                float strip = abs(.58 * silverAxis.z * silverPoint.y -
+                  .75 * silverAxis.y * silverPoint.z + .32 * silverPoint.x +
+                  11.0 * silverReflection.x - 4.5);
+                float sweep = 1.0 - smoothstep(1.5, 25.0, strip);
+                float sparkle = max(0.0, flake) * (.16 + .24 * sweep);
+                vec3 glaze = vec3(-.052, -.048, -.038) + vec3(.29, .30, .30) * sweep + sparkle;
+                outgoingLight = max(vec3(0.0), outgoingLight +
+                  glaze * (1.0 - .94 * star) * silverCoverage);
+                gl_FragColor = vec4(outgoingLight, diffuseColor.a);
+              `);
+          };
+          material.customProgramCacheKey = () => engraved ? 'a2o-silver-engraving' : 'a2o-silver-cap';
         }
+        applySilverPaint(skinMaterial);
+        rearShell.material = shell.clone();
+        rearShell.material.envMapIntensity = 1.23;
+        applySilverPaint(rearShell.material, true);
         buttons.color.setStyle('#262e3b').convertSRGBToLinear();
         for (const icon of trackIcons) icon.material.color.setStyle(
           icon.userData.trackAction === 'play' ? '#f0f5ff' : '#b2c0d2',
         ).convertSRGBToLinear();
         powerMaterial.color.copy(buttons.color);
         wheelMaterial.color.copy(buttons.color);
-        // Match the plain liner over the screw holes to the surrounding fixed face.
-        const liner = shell.clone();
-        liner.vertexColors = false;
-        liner.color.setStyle('#272b33').convertSRGBToLinear();
-        createDesignSticker(liner);
+        // Match the liner over the screw holes to the print on the fixed surround.
+        const sticker = createDesignSticker(new THREE.MeshBasicMaterial({map: constellation}));
+        const printArea = new THREE.Vector4(-32.5, -25.8, 65, 43);
+        const {width, height} = sticker.geometry.parameters;
+        constellation.repeat.set(width / printArea.z, height / printArea.w);
+        constellation.offset.set(
+          (sticker.position.x - width / 2 - printArea.x) / printArea.z,
+          (sticker.position.z - height / 2 - printArea.y) / printArea.w,
+        );
 
         frontShell.material = shell.clone();
         frontShell.material.onBeforeCompile = shader => {
-          shader.uniforms.linerColor = {value: liner.color};
+          shader.uniforms.constellation = {value: constellation};
+          shader.uniforms.printArea = {value: printArea};
           const cabinetVaryings = 'varying vec3 cabinetPoint; varying vec3 cabinetNormal;';
           shader.vertexShader = shader.vertexShader
             .replace('#include <common>', `#include <common>\n${cabinetVaryings}`)
@@ -1164,15 +1265,20 @@
           shader.fragmentShader = shader.fragmentShader
             .replace('#include <common>', `#include <common>
               ${cabinetVaryings}
-              uniform vec3 linerColor;
+              uniform sampler2D constellation;
+              uniform vec4 printArea;
             `)
-            .replace('#include <color_fragment>', `
-              #include <color_fragment>
+            .replace('#include <tonemapping_fragment>', `
+              vec2 stickerUv = (cabinetPoint.xz - printArea.xy) / printArea.zw;
               bool frontSurround = cabinetPoint.y < 9.35 &&
                 (abs(cabinetPoint.x) < 31.8 || cabinetPoint.x * cabinetNormal.x < 17.0);
-              if (frontSurround && cabinetPoint.z >= -25.8 && cabinetPoint.z <= 17.2) {
-                diffuseColor.rgb = linerColor;
+              if (frontSurround && all(greaterThanEqual(stickerUv, vec2(0.0))) &&
+                  all(lessThanEqual(stickerUv, vec2(1.0)))) {
+                vec3 ink = sRGBToLinear(texture2D(constellation, stickerUv)).rgb;
+                float face = max(0.0, -normalize(cabinetNormal).y);
+                gl_FragColor.rgb = ink * mix(.79, 1.0, face);
               }
+              #include <tonemapping_fragment>
             `);
         };
         glass.color.setStyle('#e3e6e9').convertSRGBToLinear();
@@ -1683,6 +1789,7 @@
 
   function showPhotoPreview() {
     if (designMode) {
+      if (a2oMode) a2oPreview.hidden = false;
       document.querySelector('#design-unavailable').hidden = false;
       return;
     }

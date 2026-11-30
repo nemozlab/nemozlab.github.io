@@ -10,8 +10,16 @@
 html, body { height: 100%; }
 .wrap { display: flex; flex-direction: column; height: 100%; }
 .demo-views { flex: none; margin-block-start: 0; }
-.lp-viewer { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; margin-inline: 0; }
-.stage { position: relative; flex: 1 1 auto; min-height: 0; background: radial-gradient(ellipse at 45% 38%, #f8fafb, #d7dfe3); }
+.lp-viewer {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin-inline: 0;
+  background-image: radial-gradient(ellipse at 45% 38%, #f8fafb, transparent 70%),
+    linear-gradient(#d7dfe3, transparent 90%);
+}
+.stage { position: relative; flex: 1 1 auto; min-height: 0; }
 .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .stage canvas:active { cursor: grabbing; }
 .demo-viewer-toolbar, .demo-track { flex: none; }
@@ -1254,10 +1262,8 @@ const MODEL_B64="KOHVQVhNoEFmZjxC9RDbQSuWbUFmZjxCKOHVQVhNoEGamTNC9RDbQSuWbUGamTN
   const discGroup=new THREE.Group(); discHolder.add(discGroup);
   const dTex=new THREE.TextureLoader().load('disc.webp'); dTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
   const DZ=PT, DR=25, DH=5.8, DT=1.2;
-  const discFinish=new THREE.MeshStandardMaterial({
-    map:dTex,emissive:0xffffff,emissiveMap:dTex,emissiveIntensity:.14,
-    transparent:true,roughness:.25,metalness:.35
-  });
+  // The print already contains the foil reflections shown in the album artwork.
+  const discFinish=new THREE.MeshBasicMaterial({map:dTex,transparent:true});
   const dTop=new THREE.Mesh(new THREE.RingGeometry(DH,DR,128,1),discFinish);
   // ring UVs: map to the square texture
   { const pos=dTop.geometry.attributes.position, uv=dTop.geometry.attributes.uv; for(let i=0;i<pos.count;i++){uv.setXY(i,pos.getX(i)/(2*DR)+0.5,pos.getY(i)/(2*DR)+0.5);} uv.needsUpdate=true; }

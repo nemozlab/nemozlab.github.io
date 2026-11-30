@@ -71,7 +71,7 @@
       if (event.data === 'nemoz-artist-close') setFullscreen(false);
     });
     view.hidden = false;
-    frame.src = artist === 'teenieping' ? './teenieping/?v=artist-frame' : './g-dragon/?v=artist-frame';
+    frame.src = artist === 'teenieping' ? './teenieping/?v=artist-frame' : './g-dragon/?v=smoke-cover';
   }
 
   const stage = document.querySelector('#demo-stage');
@@ -576,13 +576,13 @@
     scene.add(key, rearLight);
 
     const shell = new THREE.MeshStandardMaterial({color: 0xc5cad0, roughness: .94, side: THREE.DoubleSide});
-    const sharedDesignLid = designMode && !a2oMode;
+    const clearCoverColor = 0x829ba8;
     const glass = new THREE.MeshPhysicalMaterial({
-      color: 0x829ba8, roughness: .60, metalness: 0,
-      transparent: true, opacity: sharedDesignLid ? .32 : .25, depthWrite: false,
-      clearcoat: sharedDesignLid ? .65 : 0, clearcoatRoughness: .24,
+      color: clearCoverColor, roughness: .60, metalness: 0,
+      transparent: true, opacity: designMode ? .32 : .25, depthWrite: false,
+      clearcoat: designMode ? .65 : 0, clearcoatRoughness: .24,
     });
-    if (sharedDesignLid) {
+    if (designMode) {
       // The molded bevel is denser than the clear face, even when the lid is open.
       glass.onBeforeCompile = shader => {
         const lidNormal = 'varying vec3 lidNormal;';
@@ -1319,8 +1319,6 @@
               #include <tonemapping_fragment>
             `);
         };
-        glass.color.setStyle('#e3e6e9').convertSRGBToLinear();
-        glass.opacity = .16;
         card.material[1].color.setHex(0x212123);
       } else if (variant === 'color') {
         const raisedRear = rearShell.geometry;
@@ -1822,6 +1820,7 @@
           material.needsUpdate = true;
         }
         const editionMarks = {kids: kidsFrontMark, najeon: najeonFront};
+        const coverTints = {najeon: 0x676d73, pop: 0xbbab7b};
         const interiorArtwork = {kids: kidsInterior, pop: popFrame, najeon: najeonInterior};
         const popButtonIconInk = new THREE.Color(0xfff3d7).convertSRGBToLinear();
         function applyPalette(selected) {
@@ -1829,6 +1828,7 @@
             materials[index].color.setStyle(`#${hex}`).convertSRGBToLinear();
           });
           const edition = selected.dataset.windowArt;
+          glass.color.setHex(coverTints[edition] ?? clearCoverColor);
           const najeon = edition === 'najeon';
           const pop = edition === 'pop';
           const kids = edition === 'kids';

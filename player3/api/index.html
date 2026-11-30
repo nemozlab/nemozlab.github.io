@@ -7,11 +7,11 @@
   <meta name="theme-color" content="#1b2233">
   <title>네모 플레이어 API 규칙</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../player-header.css?v=nav-dividers">
+  <link rel="stylesheet" href="../player-header.css?v=title-unify">
   <style>
-    :root{--fg:#111;--muted:#666;--line:#ddd;--paper:#fff;--nav-bg:#f3f5f9;--nav-fg:#1b2233;--nav-muted:#5d667a;--nav-line:#d9deea;color-scheme:light}
+    :root{--fg:#444;--muted:#666;--line:#ddd;--paper:#fff;--nav-bg:#f3f5f9;--nav-fg:#1b2233;--nav-muted:#5d667a;--nav-line:#d9deea;color-scheme:light}
     *{box-sizing:border-box}
-    body{margin:0;background:#fff;color:var(--fg);font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+    body{margin:0;background:#fff;color:var(--fg);font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
     main{width:min(960px,calc(100% - 64px));margin:var(--player-intro-space) auto 0;padding-bottom:64px}
     @media(max-width:730px){main{width:calc(100% - 20px)}}
     h1{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 8px}
@@ -31,6 +31,12 @@
     .figure{margin:8px 0 20px}
     .figure img{display:block;width:100%;height:auto}
   </style>
+  <script>
+    try {
+      const preferredLanguage = localStorage.getItem('nemo-lang');
+      document.documentElement.dataset.navLang = preferredLanguage || (/^zh/i.test(navigator.language) ? 'zh' : 'ko');
+    } catch {}
+  </script>
 </head>
 <body>
   <header class="site-head">
@@ -38,17 +44,27 @@
       <div class="page-heading">
         <a class="home-link" href="/player3/" aria-label="홈" title="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="네모 플레이어 메뉴">
-          <a class="guide-link" href="../guide/"><span lang="ko">사용법</span></a>
-          <a href="./" aria-current="page"><span lang="ko">API 규칙</span></a>
-          <a class="design-link" href="../guide/?view=design"><span lang="ko">디자인</span></a>
-          <a href="/player3/"><span lang="ko">스킨</span></a>
+          <a class="guide-link" href="../guide/"><span lang="ko">사용법</span> <span lang="zh-Hans" class="nav-zh">使用指南</span></a>
+          <a href="./" aria-current="page"><span lang="ko">API 규칙</span> <span lang="zh-Hans" class="nav-zh">API 规则</span></a>
+          <a class="design-link" href="../guide/?view=design"><span lang="ko">디자인</span> <span lang="zh-Hans" class="nav-zh">设计</span></a>
+          <a href="/player3/skin/"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a>
         </nav>
       </div>
+      <details class="language-picker">
+        <summary aria-label="Language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span class="language-code" aria-hidden="true">KO</span>
+        </summary>
+        <div class="language-options">
+          <button type="button" data-language="ko" lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-language="zh" lang="zh-Hans" aria-pressed="false">简体中文</button>
+        </div>
+      </details>
     </div>
   </header>
 
   <main>
-    <h1>API 규칙</h1>
+    <h1 class="page-title">네모 플레이어 API 규칙</h1>
     <p class="lead">앨범·시리즈 구조, 재생 방식, NFC 인식 흐름과 피스 URL 규칙</p>
 
     <section id="structure">
@@ -92,5 +108,16 @@
 
   </main>
   <script defer src="../top-button.js?v=1"></script>
+  <script defer src="../language-picker.js?v=1"></script>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      const nav = document.querySelector('.player-nav');
+      initPlayerLanguagePicker(document.documentElement.dataset.navLang === 'zh' ? 'zh' : 'ko', language => {
+        document.documentElement.dataset.navLang = language;
+        nav.setAttribute('aria-label', language === 'zh' ? '播放器菜单' : '네모 플레이어 메뉴');
+        try { localStorage.setItem('nemo-lang', language); } catch {}
+      });
+    });
+  </script>
 </body>
 </html>

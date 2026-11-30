@@ -1507,7 +1507,7 @@
         skin.add(kidsOrnaments);
         const [kidsPattern, kidsWrap, kidsInterior, popRear, popListening, najeonInterior] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
-          loadPrint('images/kids-surface-print.webp?v=picnic-scene'),
+          loadPrint('images/kids-surface-print.webp?v=clean-yellow-deck'),
           loadPrint('images/kids-interior-garden.webp?v=picnic-liner'),
           loadPrint('images/pop-retro-rear.webp'),
           loadPrint('images/pop-interior-listening.webp'),

@@ -1445,7 +1445,7 @@
           loadPrint('images/kids-interior-garden.webp'),
           loadPrint('images/pop-retro-rear.webp'),
           loadPrint('images/pop-interior-listening.webp'),
-          loadPrint('images/najeon-interior-cranes.webp'),
+          loadPrint('images/najeon-interior-cranes.webp?v=single-crane'),
         ]);
         const popWrap = canvasTexture(1160, 1040, ink => {
           ink.scale(10, 10);

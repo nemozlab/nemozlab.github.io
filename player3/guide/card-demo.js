@@ -639,7 +639,24 @@
       ink.translate(64, 64);
       ink.scale(128 / 4.8, 128 / 4.8);
       ink.fillStyle = '#fff';
-      ink.fill(new Path2D(buttonPrint[type]));
+      if (a2oMode && type === 'play') {
+        const stars = [[-1.35, -1.23], [1.58, 0], [-1.35, 1.23]];
+        ink.strokeStyle = '#fff';
+        ink.lineWidth = .22;
+        ink.lineJoin = 'round';
+        ink.beginPath();
+        ink.moveTo(...stars[0]);
+        for (const star of stars.slice(1)) ink.lineTo(...star);
+        ink.closePath();
+        ink.stroke();
+        for (const [x, y] of stars) {
+          ink.beginPath();
+          ink.arc(x, y, .35, 0, Math.PI * 2);
+          ink.fill();
+        }
+      } else {
+        ink.fill(new Path2D(buttonPrint[type]));
+      }
       const texture = new THREE.CanvasTexture(artwork);
       texture.encoding = THREE.sRGBEncoding;
       return new THREE.Mesh(
@@ -702,6 +719,7 @@
     // Side-view artwork is aligned to the wheel and the power key in the drawing.
     for (const [z, plus] of [[10.54, true], [.42, false]]) {
       printMark(scene, 2.7, 2.7, [-32.57, 10.2, z], [Math.PI / 2, 0, -Math.PI / 2], context => {
+        if (a2oMode) context.strokeStyle = '#c2ccda';
         context.lineWidth = .26;
         context.beginPath();
         context.moveTo(-.51, 0);
@@ -714,7 +732,7 @@
       });
     }
     printMark(scene, 3.4, 3.4, [32.72, 11.31, 1.76], [Math.PI / 2, 0, Math.PI / 2], context => {
-      context.fillStyle = '#3d4042';
+      context.fillStyle = a2oMode ? '#c2ccda' : '#3d4042';
       const powerPrint = [
         'M 0.000 -0.058 C 0.083 -0.058 0.151 -0.126 0.151 -0.209 L 0.151 -1.055 C 0.151 -1.138 0.083 -1.205 0.000 -1.205 C -0.083 -1.205 -0.150 -1.138 -0.150 -1.055 L -0.150 -0.209 C -0.150 -0.126 -0.083 -0.058 0.000 -0.058 Z',
         'M 0.712 -0.746 C 0.648 -0.800 0.553 -0.792 0.500 -0.728 C 0.447 -0.665 0.455 -0.570 0.518 -0.517 C 0.700 -0.363 0.804 -0.139 0.804 0.098 C 0.804 0.541 0.443 0.901 0.000 0.901 C -0.443 0.901 -0.803 0.541 -0.803 0.098 C -0.803 -0.139 -0.699 -0.363 -0.518 -0.517 C -0.454 -0.570 -0.446 -0.665 -0.500 -0.728 C -0.553 -0.792 -0.648 -0.800 -0.711 -0.746 C -0.961 -0.536 -1.104 -0.228 -1.104 0.098 C -1.104 0.706 -0.609 1.202 0.000 1.202 C 0.609 1.202 1.104 0.706 1.104 0.098 C 1.104 -0.228 0.961 -0.536 0.712 -0.746 Z',
@@ -1069,6 +1087,25 @@
         });
         printMark(scene, 6.1, 6.35, [-27.15, 22.24, -20.85], [Math.PI / 2, 0, Math.PI], ink => {
           ink.drawImage(rearMark.image, -3.05, -3.175, 6.1, 6.35);
+          ink.globalCompositeOperation = 'source-in';
+          ink.fillStyle = '#c2ccda';
+          ink.fillRect(-3.05, -3.175, 6.1, 6.35);
+        });
+        printMark(scene, 61, 47, [0, 22.34, 0], [Math.PI / 2, 0, Math.PI], ink => {
+          const orbits = [[25.8, 22.45, -.84, .69], [25.8, 22.45, 2.26, 3.96],
+            [29.05, 23.05, -.57, .43], [29.05, 23.05, 2.78, 3.44]];
+          ink.strokeStyle = '#a1b1c7';
+          ink.fillStyle = '#c9d4e4';
+          ink.lineWidth = .34;
+          ink.rotate(-.12);
+          for (const [rx, ry, start, end] of orbits) {
+            ink.beginPath();
+            ink.ellipse(0, 0, rx, ry, 0, start, end);
+            ink.stroke();
+            ink.beginPath();
+            ink.arc(rx * Math.cos(end), ry * Math.sin(end), .55, 0, Math.PI * 2);
+            ink.fill();
+          }
         });
 
         const studio = canvasTexture(512, 256, ink => {
@@ -1090,13 +1127,17 @@
         pmrem.dispose();
         studio.dispose();
         for (const material of [shell, skinMaterial]) {
-          material.color.setStyle('#c3c7ce').convertSRGBToLinear();
-          material.roughness = .24;
-          material.metalness = .65;
+          material.color.setStyle(material === shell ? '#545e6c' : '#bdc6d2').convertSRGBToLinear();
+          material.roughness = .74;
+          material.metalness = .16;
           material.envMap = reflection;
+          material.envMapIntensity = .55;
           material.needsUpdate = true;
         }
-        buttons.color.setStyle('#232428').convertSRGBToLinear();
+        buttons.color.setStyle('#262e3b').convertSRGBToLinear();
+        for (const icon of trackIcons) icon.material.color.setStyle(
+          icon.userData.trackAction === 'play' ? '#f0f5ff' : '#b2c0d2',
+        ).convertSRGBToLinear();
         powerMaterial.color.copy(buttons.color);
         wheelMaterial.color.copy(buttons.color);
         // One print in cabinet coordinates, shared by the screw-hole liner and the fixed surround.

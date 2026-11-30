@@ -15,7 +15,7 @@
     if (artist) {
       const artistLink = document.querySelector(`[data-artist-player="${artist}"]`);
       artistLink.setAttribute('aria-current', 'page');
-      if (artist === 'g-dragon') showArtistPlayer(artistLink.textContent);
+      showArtistPlayer(artist, artistLink.textContent);
       return;
     }
   }
@@ -32,7 +32,7 @@
     }
   }
 
-  function showArtistPlayer(label) {
+  function showArtistPlayer(artist, label) {
     const root = document.documentElement;
     const view = document.querySelector('#artist-player-view');
     const frame = view.querySelector('iframe');
@@ -70,7 +70,7 @@
       if (event.data === 'nemoz-artist-close') setFullscreen(false);
     });
     view.hidden = false;
-    frame.src = './g-dragon/';
+    frame.src = artist === 'teenieping' ? './teenieping/' : './g-dragon/';
   }
 
   const stage = document.querySelector('#demo-stage');

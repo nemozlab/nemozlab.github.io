@@ -613,10 +613,11 @@
     const powerMaterial = variant === 'color' || variant === 'artist' ? buttons.clone() : buttons;
     scene.add(trackButtons, controlMesh('power', powerMaterial));
     scene.add(controlMesh('wheel', wheelMaterial), controlMesh('usb', portMaterial));
-    // Cover the original CAD opening and display the LED at the drawing location.
-    const originalOpening = new THREE.Mesh(new THREE.CircleGeometry(.91, 48), skinMaterial);
-    originalOpening.position.set(21.7, 9.6, 25.904);
+    // Keep the CAD opening cover in the same print coordinates as the surrounding skin.
+    const openingGeometry = new THREE.CircleGeometry(.91, 48).translate(21.7, 9.6, 25.904);
+    const originalOpening = new THREE.Mesh(openingGeometry, skinMaterial);
     skin.add(originalOpening);
+    // Display the LED at the drawing location.
     const drawingLed = new THREE.Mesh(new THREE.CircleGeometry(.8, 48), ledMaterial);
     drawingLed.position.set(-21.7, 9.6, 25.925);
     skin.add(drawingLed);
@@ -1140,8 +1141,8 @@
         const kidsOrnaments = new THREE.Group();
         const ornamentRow = drawingLed.position.y;
         const flower = new THREE.Group();
-        flower.position.set(24.4, ornamentRow, 25.65);
-        flower.scale.set(1.43, 1.24, 1.28);
+        flower.position.set(24.4, ornamentRow + 5.25, 25.65);
+        flower.scale.set(1.43, 1.24, 1.44);
         const materialForFlower = color => new THREE.MeshStandardMaterial({
           color: new THREE.Color(color).convertSRGBToLinear(), roughness: .74,
         });
@@ -1211,7 +1212,7 @@
         skin.add(kidsOrnaments);
         const [kidsPattern, kidsWrap, kidsEarth, kidsInterior, popRear, popListening] = await Promise.all([
           loadPrint('images/kids-edition-pattern.webp?v=clean-character-wrap'),
-          loadPrint('images/kids-connected-print-bloom.webp'),
+          loadPrint('images/kids-connected-print-bloom.webp?v=raised-sprout'),
           loadPrint('images/kids-grille-earth-ink.webp'),
           loadPrint('images/kids-interior-garden.webp'),
           loadPrint('images/pop-retro-rear.webp'),
@@ -1289,21 +1290,22 @@
           ink.fillRect(0, 0, ink.canvas.width, ink.canvas.height);
         });
         const kidsFrontMark = canvasTexture(frontPrint.image.width, frontPrint.image.height, ink => {
-          // Give the wordmark a quiet patch of the same illustrated cloud material.
+          // A single illustrated cloud frames the original wordmark.
           const cloud = new Path2D(
-            'M 13 53 C 12 39 23 28 38 28 C 45 15 59 10 74 15 ' +
-            'C 87 5 107 5 122 15 C 136 7 155 9 168 19 C 184 15 196 24 201 34 ' +
-            'C 218 34 228 43 228 57 C 230 71 219 80 203 81 C 192 91 174 92 159 86 ' +
-            'C 143 94 118 94 102 87 C 85 94 65 91 54 85 C 38 87 20 81 16 70 Z'
+            'M 36 29 C 43 17 58 13 74 17 C 87 7 105 7 121 16 ' +
+            'C 135 9 155 11 167 21 C 184 18 198 24 204 36 ' +
+            'C 221 39 228 49 223 64 C 220 77 205 82 191 80 ' +
+            'C 179 89 160 90 146 84 C 132 92 110 93 95 85 ' +
+            'C 79 91 61 90 48 82 C 32 84 18 75 15 62 C 12 49 20 34 36 29 Z'
           );
-          const cloudInk = ink.createLinearGradient(0, 9, 0, 93);
-          cloudInk.addColorStop(0, '#fff8e8');
-          cloudInk.addColorStop(.65, '#fff8e8');
-          cloudInk.addColorStop(1, '#d8eaf0');
+          const cloudInk = ink.createLinearGradient(0, 10, 0, 91);
+          cloudInk.addColorStop(0, '#fffaf0');
+          cloudInk.addColorStop(.64, '#fffaf0');
+          cloudInk.addColorStop(1, '#d8e9f0');
           ink.fillStyle = cloudInk;
           ink.fill(cloud);
-          ink.strokeStyle = '#323031';
-          ink.lineWidth = 3.3;
+          ink.strokeStyle = '#343237';
+          ink.lineWidth = 3.8;
           ink.lineJoin = 'round';
           ink.stroke(cloud);
           ink.drawImage(frontPrint.image, 0, 0);
@@ -1369,6 +1371,15 @@
                       vec2 earthUv = vec2(0.5) + foldPoint / 28.1;
                       vec4 earthColor = sRGBToLinear(texture2D(kidsEarth, clamp(earthUv, 0.0, 1.0)));
                       inkColor = mix(inkColor, earthColor.rgb, earthColor.a);
+                    }
+                    if (frontRim && printNormal.y < -0.92 && point.y > 16.15 && point.y < 24.42) {
+                      // Clear the printed reader and its cloud from the wordmark area only.
+                      // Leave the shared wrap on the top, bevels and rear.
+                      float left = smoothstep(-29.6, -28.5, point.x);
+                      float right = 1.0 - smoothstep(-12.3, -11.2, point.x);
+                      vec3 paper = sRGBToLinear(vec4(0.988, 0.965, 0.906, 1.0)).rgb;
+                      float rail = 1.0 - smoothstep(24.10, 24.42, point.y);
+                      inkColor = mix(inkColor, paper, left * right * rail);
                     }
                     diffuseColor.rgb = inkColor;
                   }

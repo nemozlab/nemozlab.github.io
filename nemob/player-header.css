@@ -106,7 +106,7 @@
   width: min(960px, calc(100% - 64px));
   margin: var(--player-intro-space) auto 0;
 }
-.page-title { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.35; color: #444; font-family: Pretendard, "Noto Sans KR", system-ui, sans-serif; }
+.page-title { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.35; color: #222; font-family: Pretendard, "Noto Sans KR", system-ui, sans-serif; }
 .section-tabs {
   margin: 10px 0 14px;
   gap: 0;

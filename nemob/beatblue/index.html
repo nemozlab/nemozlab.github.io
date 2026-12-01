@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1b2233">
   <title>beat Blue</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../player-header.css?v=nav6">
+  <link rel="stylesheet" href="../player-header.css?v=site1">
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/beatblue/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/beatblue/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/beatblue/zh.html">
@@ -21,10 +21,10 @@
     @media(max-width:730px){main{width:calc(100% - 20px)}}
     .panel{position:relative;border-top:1px solid var(--line);padding:28px 0 8px;margin-top:16px}
     .js .panel[hidden]{display:none}
-    h2{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 12px;color:#222}
-    h3{font-size:17px;font-weight:600;margin:36px 0 12px;color:#222}
-    h4{font-size:15px;font-weight:600;margin:22px 0 10px;color:#222}
-    p{margin:0 0 6px;max-width:720px}
+    h2{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 12px;}
+    h3{font-size:17px;font-weight:600;margin:36px 0 12px;}
+    h4{font-size:15px;font-weight:600;margin:22px 0 10px;}
+    p{margin:0 0 6px}
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     .def{font-weight:600;margin:0 0 4px}
     a{color:#1b2233}
@@ -39,31 +39,26 @@
     .views{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:720px}
     .sides{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:0 0 12px}
     .cuts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-    .kv{border-collapse:collapse;width:100%;max-width:720px}
-    .kv th,.kv td{border-top:1px solid var(--line);padding:9px 0;vertical-align:top;text-align:left}
-    .kv tr:last-child th,.kv tr:last-child td{border-bottom:1px solid var(--line)}
-    .kv th{width:9em;padding-right:16px;font-weight:600;color:#222}
-    ul,ol{margin:0;padding-left:1.3em;max-width:720px}
+    .kv th{width:9em}
+    .tbl td{white-space:nowrap}
+    ul,ol{margin:0;padding-left:1.3em}
     li{margin:3px 0}
     .chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:16px 24px}
     .chips li{display:flex;align-items:center;gap:8px}
     .chips i{width:28px;height:28px;border-radius:50%;border:1px solid #0001}
     .chips code{font-size:13px;color:var(--muted)}
-    .scroll{overflow-x:auto;max-width:720px}
+    .scroll{overflow-x:auto}
     .tbl{border-collapse:collapse;width:100%;min-width:420px}
-    .tbl th,.tbl td{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 10px 7px 0;text-align:left;white-space:nowrap}
     .tbl td:last-child{white-space:normal}
-    .tbl th{font-weight:600;color:#222}
-    .lyrics{max-width:720px}
     .lyr{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
     .lyr:last-child{border-bottom:1px solid var(--line)}
     .lyr span{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--muted);padding-top:2px}
     .lyr p{margin:0}
     .refs{columns:2;column-gap:32px}
     @media(max-width:600px){.refs{columns:1}.lyr{grid-template-columns:1fr;gap:2px}.kv th{width:6.5em}.views{gap:6px}figcaption{font-size:12px}}
-    .prompt{max-width:720px;margin:0 0 18px}
+    .prompt{margin:0 0 18px}
     .prompt h4{margin:0 0 6px}
-    .prompt pre{margin:0 0 8px;padding:12px 14px;background:#f5f6f8;border-radius:8px;white-space:pre-wrap;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#222}
+    .prompt pre{margin:0 0 8px;padding:12px 14px;background:#f5f6f8;border-radius:8px;white-space:pre-wrap;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;}
     .copy{font:inherit;font-size:13px;padding:5px 14px;border:1px solid #c9ced8;border-radius:6px;background:#fff;color:#1b2233;cursor:pointer}
     .zoom{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#000e;overflow:hidden;touch-action:none}
     .zoom::backdrop{background:#000e}
@@ -79,6 +74,7 @@
     } catch {}
   </script>
   <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="../site.css?v=1">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>

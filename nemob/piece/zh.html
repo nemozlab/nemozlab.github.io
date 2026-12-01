@@ -30,7 +30,7 @@
     .pair{--m:min(220px,27vw);display:flex;align-items:flex-end;gap:16px;margin:0 0 16px}
     .pair figure{flex:none;width:var(--m)}
     .pair figure.mounted{width:var(--m)}
-    .pair figure:not(.mounted) img{margin-bottom:calc(var(--m) * .18)}
+    .pair figure:not(.mounted) img{margin-bottom:calc(var(--m) * .18);border-radius:3.68% / 5.53%;box-shadow:0 0 0 1px #d6d6d6}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px;margin:0 0 20px}
     .grid figcaption{font-size:12px;line-height:1.4}
     .scroll{overflow-x:auto;margin:12px 0}
@@ -53,7 +53,7 @@
     .zoom form{position:absolute;top:12px;right:12px;z-index:1;margin:0}
     .zoom button{width:44px;height:44px;padding:0;font:300 30px/44px sans-serif;color:#fff;text-shadow:0 0 6px #000;background:transparent;border:0;cursor:pointer}
   </style>
-  <link rel="stylesheet" href="../site.css?v=2">
+  <link rel="stylesheet" href="../site.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -61,7 +61,7 @@
     <div class="player-header">
       <div class="page-heading">
         <a class="home-link" href="../guide/zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
-        <nav class="player-nav" aria-label="播放器菜单"><a data-nav="player" href="../player/zh.html">播放器</a><a class="guide-link" href="../guide/zh.html">使用指南</a><a href="../api/zh.html">API 规则</a><a class="design-link" href="../guide/zh.html?view=design">设计</a><a href="./zh.html" aria-current="page">Piece</a><a href="../beatblue/zh.html">beat Blue</a><a href="../skin/?lang=zh">外壳</a></nav>
+        <nav class="player-nav" aria-label="播放器菜单"><a data-nav="player" href="../player/zh.html">播放器</a><a class="guide-link" href="../guide/zh.html">使用指南</a><a href="../api/zh.html">API 规则</a><a class="design-link" href="../design/zh.html">设计</a><a href="./zh.html" aria-current="page">Piece</a><a href="../beatblue/zh.html">原创 IP</a><a href="../skin/?lang=zh">外壳</a></nav>
       </div>
       <details class="language-picker">
         <summary aria-label="Language">
@@ -134,7 +134,7 @@
   </dialog>
   <script defer src="../top-button.js?v=pos1"></script>
   <script defer src="../language-picker.js?v=3"></script>
-  <script defer src="../zoom-viewer.js?v=1"></script>
+  <script defer src="../zoom-viewer.js?v=2"></script>
   <script>
     addEventListener('DOMContentLoaded', () => {
       initPlayerLanguagePicker('zh');

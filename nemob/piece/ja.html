@@ -30,7 +30,7 @@
     .pair{--m:min(220px,27vw);display:flex;align-items:flex-end;gap:16px;margin:0 0 16px}
     .pair figure{flex:none;width:var(--m)}
     .pair figure.mounted{width:var(--m)}
-    .pair figure:not(.mounted) img{margin-bottom:calc(var(--m) * .18)}
+    .pair figure:not(.mounted) img{margin-bottom:calc(var(--m) * .18);border-radius:3.68% / 5.53%;box-shadow:0 0 0 1px #d6d6d6}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px;margin:0 0 20px}
     .grid figcaption{font-size:12px;line-height:1.4}
     .scroll{overflow-x:auto;margin:12px 0}
@@ -53,7 +53,7 @@
     .zoom form{position:absolute;top:12px;right:12px;z-index:1;margin:0}
     .zoom button{width:44px;height:44px;padding:0;font:300 30px/44px sans-serif;color:#fff;text-shadow:0 0 6px #000;background:transparent;border:0;cursor:pointer}
   </style>
-  <link rel="stylesheet" href="../site.css?v=2">
+  <link rel="stylesheet" href="../site.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
@@ -61,7 +61,7 @@
     <div class="player-header">
       <div class="page-heading">
         <a class="home-link" href="../guide/ja.html" aria-label="ホーム" title="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
-        <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="../player/ja.html">プレーヤー</a><a class="guide-link" href="../guide/ja.html">使い方</a><a href="../api/ja.html">API仕様</a><a class="design-link" href="../guide/ja.html?view=design">デザイン</a><a href="./ja.html" aria-current="page">ピース</a><a href="../beatblue/ja.html">ビートブルー</a><a href="../skin/?lang=ja">スキン</a></nav>
+        <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="../player/ja.html">プレーヤー</a><a class="guide-link" href="../guide/ja.html">使い方</a><a href="../api/ja.html">API仕様</a><a class="design-link" href="../design/ja.html">デザイン</a><a href="./ja.html" aria-current="page">ピース</a><a href="../beatblue/ja.html">オリジナルIP</a><a href="../skin/?lang=ja">スキン</a></nav>
       </div>
       <details class="language-picker">
         <summary aria-label="Language">
@@ -134,7 +134,7 @@
   </dialog>
   <script defer src="../top-button.js?v=pos1"></script>
   <script defer src="../language-picker.js?v=3"></script>
-  <script defer src="../zoom-viewer.js?v=1"></script>
+  <script defer src="../zoom-viewer.js?v=2"></script>
   <script>
     addEventListener('DOMContentLoaded', () => {
       initPlayerLanguagePicker('ja');

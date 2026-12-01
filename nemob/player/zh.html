@@ -30,7 +30,7 @@
     .pair{--m:min(220px,27vw);display:flex;align-items:flex-end;gap:16px;margin:0 0 16px}
     .pair figure{flex:none;width:var(--m)}
     .pair figure.mounted{width:var(--m)}
-    .pair figure:not(.mounted) img{margin-bottom:calc(var(--m) * .18)}
+    .pair figure:not(.mounted) img{margin-bottom:calc(var(--m) * .18);border-radius:3.68% / 5.53%;box-shadow:0 0 0 1px #d6d6d6}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px;margin:0 0 20px}
     .grid figcaption{font-size:12px;line-height:1.4}
     .scroll{overflow-x:auto;margin:12px 0}
@@ -62,7 +62,7 @@
     .sizecmp .in{font-size:26px;fill:#8a949c}
     .sizecmp .nm{font-size:24px;font-weight:600}
     .sizecmp .dm{font-size:22px;fill:#686868}
-    .hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:16px 0 8px}
+    .hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 8px}
     .hero figure{background:#f4f5f6;border-radius:12px;padding:16px}
     .hero img{aspect-ratio:746/673;object-fit:contain}
     .dots{margin:0;padding-left:1.2em}.dots li{margin:4px 0}
@@ -78,7 +78,7 @@
     @media(max-width:600px){.size{flex-direction:column;align-items:flex-start;gap:14px}.sizecmp{margin:0;width:100%}}
     @media(max-width:520px){.gallery{grid-template-columns:repeat(2,1fr);gap:8px}.hero{gap:8px}.hero figure{padding:8px}table tbody th{white-space:normal}}
   </style>
-  <link rel="stylesheet" href="../site.css?v=2">
+  <link rel="stylesheet" href="../site.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -86,7 +86,7 @@
     <div class="player-header">
       <div class="page-heading">
         <a class="home-link" href="../guide/zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
-        <nav class="player-nav" aria-label="播放器菜单"><a data-nav="player" href="./zh.html" aria-current="page">播放器</a><a class="guide-link" href="../guide/zh.html">使用指南</a><a href="../api/zh.html">API 规则</a><a class="design-link" href="../guide/zh.html?view=design">设计</a><a href="../piece/zh.html">Piece</a><a href="../beatblue/zh.html">beat Blue</a><a href="../skin/?lang=zh">外壳</a></nav>
+        <nav class="player-nav" aria-label="播放器菜单"><a data-nav="player" href="./zh.html" aria-current="page">播放器</a><a class="guide-link" href="../guide/zh.html">使用指南</a><a href="../api/zh.html">API 规则</a><a class="design-link" href="../design/zh.html">设计</a><a href="../piece/zh.html">Piece</a><a href="../beatblue/zh.html">原创 IP</a><a href="../skin/?lang=zh">外壳</a></nav>
       </div>
       <details class="language-picker">
         <summary aria-label="Language">
@@ -104,19 +104,19 @@
     <h1 class="page-title">NEMOB 播放器</h1>
     <section id="overview">
       <h2>1. 播放器概览</h2>
-      <p class="def">NEMOB 是一款手掌大小的收藏型音乐播放器，放入 Piece 即可立即播放 Piece 中收录的音乐。</p>
+      <p class="def">NEMOB 是一款手掌大小的收藏型音乐播放器，放入 Piece 即可播放与 Piece 关联的音乐。</p>
       <div class="size"><div class="size-num"><span class="size-h">尺寸</span><strong>65 × 52 × 22 mm</strong><span>比信用卡还小的手掌尺寸。</span></div><svg class="sizecmp" viewBox="0 0 658 300" role="img" aria-label="NEMOB 65 × 52 mm, 信用卡 85.6 × 54 mm"><rect x="1" y="12" width="340.4" height="215.9" rx="13" fill="#eef1f3" stroke="#b9c0c6" stroke-width="1.5"/><text x="171.2" y="126.0" text-anchor="middle" class="in">信用卡</text><image href="images/player-front.webp" x="390.4" y="19.8" width="260.0" height="208.1" preserveAspectRatio="xMidYMax meet"/><text x="171.2" y="261.9" text-anchor="middle" class="nm">信用卡</text><text x="171.2" y="289.9" text-anchor="middle" class="dm">85.6 × 54 mm</text><text x="520.4" y="261.9" text-anchor="middle" class="nm">NEMOB</text><text x="520.4" y="289.9" text-anchor="middle" class="dm">65 × 52 mm</text></svg></div>
       <div class="hero"><figure><a href="images/player-closed.webp" data-zoom><img src="images/player-closed.webp" width="746" height="673" alt="关上盖子的样子" loading="lazy"></a><figcaption>关上盖子的样子</figcaption></figure><figure><a href="images/player-open.webp" data-zoom><img src="images/player-open.webp" width="746" height="673" alt="打开盖子的样子" loading="lazy"></a><figcaption>打开盖子的样子</figcaption></figure></div>
-      <div class="item"><h3>这是什么产品</h3><p>透过透明前盖可以直接看到 Piece 的设计，不播放时就是一件陈列周边。</p><p>采用更换 Piece 的方式，是一种可以收集专辑和系列的全新实体音乐形式。</p><p>Piece 也可以在 NEMOZ App 中登记，在播放器和 App 中收藏、收听同样的音乐。</p></div>
+      <div class="item"><h3>产品特点</h3><ul class="dots"><li><strong>可陈列的唱片</strong> 透过透明前盖可直接看到 Piece 的设计，不播放时也可作为陈列周边。</li><li><strong>无需手机即可播放</strong> 音源保存在播放器中播放，下载过一次的音乐无需网络即可收听。</li><li><strong>与 App 同步收藏</strong> 同一张 Piece 也可登记到 NEMOZ App，在播放器和 App 中收藏同样的音乐。</li><li><strong>可装饰的主机</strong> 通过卡扣式可换外壳和挂绳孔，可以更换外观或挂在包上。</li></ul></div>
       <div class="item"><h3>产品构成</h3><div class="scroll"><table><thead><tr><th>构成</th><th>说明</th></tr></thead><tbody><tr><th>NEMOB 主机</th><td>放入 Piece 即可播放音乐的播放器</td></tr><tr><th>专辑 Piece</th><td>收录 K-POP 艺人音乐的限定版 Piece</td></tr><tr><th>艺术 Piece</th><td>与动画、游戏、角色画师合作的收藏型 Piece</td></tr><tr><th>空白 Piece</th><td>自己放入喜欢的音乐、专属于自己的 Piece</td></tr><tr><th>可换外壳</th><td>更换主机外观的外壳</td></tr><tr><th>艺人版</th><td>采用艺人配色与标志的限定版播放器</td></tr></tbody></table></div></div>
-      <div class="item"><h3>如何销售</h3><ul class="dots"><li>购买一次主机后，可以持续收集 Piece 和外壳。</li><li>通过 NEMOZ 官方商店 NEMOZ SHOP 直接面向全球粉丝销售。</li><li>专辑 Piece 和艺人版以各艺人的限定版形式推出。</li></ul></div>
-      <div class="item"><h3>如何制造</h3><ol class="flow"><li>确定设计</li><li>制作模具</li><li>样机·品质测试</li><li>量产</li></ol><p>Piece 可以在 60 × 40 mm 范围内自由选择形状和材质（PVC、纸、亚克力、透明 PET 等），按艺人和作品制作不同的设计。</p></div>
-      <div class="item"><h3>如何推广</h3><ol class="steps"><li><strong>K-POP 专辑 Piece</strong> 在 NEMOZ SHOP 独家推出艺人限定专辑 Piece，与粉丝一起起步。</li><li><strong>亚文化 IP</strong> 与动画、游戏 IP 合作，把 Piece 本身培养成收藏品。</li><li><strong>艺术 Piece</strong> 与插画师、角色画师合作，推出收藏价值高的艺术 Piece。</li><li><strong>社区</strong> 通过设计大赛和空白 Piece 定制，扩大粉丝亲手创作的文化。</li></ol></div>
-      <p class="more">开机、Wi-Fi 连接和按键操作详见<a href="../guide/zh.html">使用指南</a>。</p>
+      <div class="item"><h3>销售结构</h3><ul class="dots"><li><strong>主机一次购买，Piece 与外壳持续购买</strong> 主机购买一次，Piece 和外壳可持续收集。</li><li><strong>全球直销</strong> 通过 NEMOZ 官方商店 NEMOZ SHOP 直接面向全球粉丝销售。NEMOZ App 会员中约 80% 为海外粉丝。</li><li><strong>限量发售</strong> 专辑 Piece 和艺人版按艺人限量发售。</li></ul></div>
+      <div class="item"><h3>生产方式</h3><ul class="dots"><li><strong>主机只有一款，版本由 Piece 和外壳决定</strong> 主机采用同一套通用设计生产，各艺人和 IP 的版本通过 Piece 与外壳设计来实现。推出新版本时无需重新制作主机模具。</li><li><strong>音源保存在服务器而非 Piece</strong> Piece 中只存放 NFC 识别信息，音源由播放器通过 Wi-Fi 下载并保存。因此 Piece 仅通过印刷工艺即可制作。</li><li><strong>每部作品都有不同的 Piece</strong> Piece 可在 60 × 40 mm 范围内更换形状和材质（PVC、纸、亚克力、透明 PET 等），少量限定版也能按作品单独设计。</li><li><strong>现有的制作与流通基础</strong> NEMOZ LAB 一直为韩国主要经纪公司制作和流通官方智能专辑，并以同样的策划与制作体系发行专辑 Piece。</li></ul></div>
+      <div class="item"><h3>发售与扩展计划</h3><ol class="steps"><li><strong>第一阶段 · K-POP 专辑 Piece</strong> 在 NEMOZ SHOP 独家发售艺人限定专辑 Piece，并优先向现有 NEMOZ App 会员介绍。</li><li><strong>第二阶段 · 动画与游戏 IP</strong> 通过与亚文化 IP 合作的艺术 Piece 和外壳，拓展 K-POP 以外的收藏需求。</li><li><strong>第三阶段 · 画师与博物馆合作</strong> 发售与插画师、角色画师及博物馆文创合作的高端艺术 Piece。</li><li><strong>第四阶段 · 粉丝参与创作</strong> 通过设计大赛、空白 Piece 定制以及虚拟艺人 beat Blue 的粉丝创作者计划，增加由粉丝亲手打造的 Piece。</li></ol></div>
+      <p class="more">Piece 的种类与术语定义详见<a href="../piece/zh.html#overview">Piece 概览</a>。<br>开机、Wi-Fi 连接和按键操作详见<a href="../guide/zh.html">使用指南</a>。</p>
     </section>
     <section id="spec">
       <h2>2. 产品规格</h2>
-      <div class="scroll"><table><thead><tr><th>项目</th><th>规格</th></tr></thead><tbody><tr><th>尺寸</th><td>65.01 × 52.02 × 22.07 mm（含喇叭厚度 23.67 mm）</td></tr><tr><th>存储空间</th><td>内置 8GB · 约 1,000 首 · 离线播放</td></tr><tr><th>电池</th><td>600 mAh 锂聚合物 · 连续播放约 4 小时 · USB-C 充电</td></tr><tr><th>喇叭</th><td>Ø32 mm · 内置 2W</td></tr><tr><th>连接</th><td>Wi-Fi 2.4GHz · 蓝牙（BLE，用于连接 NEMOZ App）</td></tr><tr><th>前盖</th><td>透明盖 · 最大打开 35°</td></tr><tr><th>Piece 规格</th><td>60 × 40 mm · 厚度 0.8~1.5 mm</td></tr></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>项目</th><th>规格</th></tr></thead><tbody><tr><th>尺寸</th><td>65.01 × 52.02 × 22.07 mm（含喇叭厚度 23.67 mm）</td></tr><tr><th>存储空间</th><td>内置 8GB · 约 1,000 首 · 离线播放</td></tr><tr><th>电池</th><td>1000 mAh 锂聚合物 · 连续播放约 6 小时 · USB-C 充电</td></tr><tr><th>喇叭</th><td>Ø32 mm · 内置 2W</td></tr><tr><th>连接</th><td>Wi-Fi 2.4GHz · 蓝牙（BLE，用于连接 NEMOZ App）</td></tr><tr><th>前盖</th><td>透明盖 · 最大打开 35°</td></tr><tr><th>Piece 规格</th><td>60 × 40 mm · 厚度 0.8~1.5 mm</td></tr></tbody></table></div>
       <p class="more">各部分的位置和操作方法详见<a href="../guide/zh.html#controls">使用指南</a>。</p>
     </section>
     <section id="photos">
@@ -132,7 +132,7 @@
   </dialog>
   <script defer src="../top-button.js?v=pos1"></script>
   <script defer src="../language-picker.js?v=3"></script>
-  <script defer src="../zoom-viewer.js?v=1"></script>
+  <script defer src="../zoom-viewer.js?v=2"></script>
   <script>
     addEventListener('DOMContentLoaded', () => {
       initPlayerLanguagePicker('zh');

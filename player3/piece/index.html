@@ -19,7 +19,8 @@
     .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;padding:6px 10px}
     main{width:min(960px,calc(100% - 64px));margin:var(--player-intro-space) auto 0;padding-bottom:64px}
     @media(max-width:730px){main{width:calc(100% - 20px)}}
-    .lead{margin:8px 0 32px}
+    .lead{margin:16px 0 32px}
+    section{scroll-margin-top:72px}
     section{border-top:1px solid var(--line);padding:28px 0 8px}
     h2{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 12px}
     h3{font-size:17px;font-weight:600;margin:0 0 10px}
@@ -54,7 +55,7 @@
     <div class="player-header">
       <div class="page-heading">
         <a class="home-link" href="/player3/" aria-label="홈" title="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
-        <nav class="player-nav" aria-label="nemoB 메뉴"><a class="guide-link" href="../guide/">사용법</a><a href="../api/">API 규칙</a><a class="design-link" href="../guide/?view=design">디자인</a><a href="../skin/?lang=ko">스킨</a><a href="./" aria-current="page">피스</a></nav>
+        <nav class="player-nav" aria-label="nemoB 메뉴"><a class="guide-link" href="../guide/">사용법</a><a href="../api/">API 규칙</a><a class="design-link" href="../guide/?view=design">디자인</a><a href="./" aria-current="page">피스</a><a href="../skin/?lang=ko">스킨</a></nav>
       </div>
       <details class="language-picker">
         <summary aria-label="Language">
@@ -68,6 +69,7 @@
 
   <main id="main">
     <h1 class="page-title">nemoB 피스</h1>
+    <nav class="contents section-tabs view-menu" aria-label="목차"><a href="#album" aria-current="location">앨범 피스</a><a href="#art">아트 피스</a><a href="#blank">공피스</a></nav>
     <p class="lead">피스는 nemoB에 넣어 음악을 재생하는 실물 매체예요. 피스 안에 NFC가 들어 있어 플레이어와 NEMOZ 앱이 피스를 알아봐요. 피스는 앨범 피스, 아트 피스, 공피스 3종류예요.</p>
     <section id="album">
       <h2>1. 앨범 피스</h2>
@@ -97,6 +99,9 @@
   <script>
     addEventListener('DOMContentLoaded', () => {
       initPlayerLanguagePicker('ko');
+      const tabs = [...document.querySelectorAll('.contents a')];
+      const mark = () => { const cur = tabs.find(a => a.hash === location.hash) || tabs[0]; tabs.forEach(a => a === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); };
+      addEventListener('hashchange', mark); mark();
       const dialog = document.querySelector('.zoom');
       const big = dialog.querySelector('img');
       document.addEventListener('click', event => {

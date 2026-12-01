@@ -12,8 +12,11 @@
     .demo-views { flex: none; margin-top: 0; }
     .demo-expand[hidden] { display: none; }
     .demo-viewer {
-      --lp-controls-height: 88px;
+      /* Same height as the LP viewer without its track line below. */
+      --track-space: 37px;
+      --lp-controls-height: calc(88px - var(--track-space));
       display: grid;
+      margin-bottom: var(--track-space);
       flex: 1;
       min-height: 0;
       margin-inline: 0;
@@ -29,7 +32,7 @@
     .cube-photo img[data-photo="back"] { transform: scale(.97); }
     .cube-photo img[hidden] { display: none; }
     @media (max-width: 480px) {
-      .demo-viewer { --lp-controls-height: 144px; }
+      .demo-viewer { --lp-controls-height: calc(144px - var(--track-space)); }
     }
   </style>
   <script>

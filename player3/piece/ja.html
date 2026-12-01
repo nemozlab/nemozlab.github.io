@@ -26,7 +26,9 @@
     .def{font-weight:600;margin:0 0 4px}
     section>p{margin:0 0 4px}
     .item{margin:24px 0 8px}
-    .pair{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:14px;align-items:end;max-width:680px;margin:0 0 16px}
+    .pair{--m:min(220px,36vw);display:flex;align-items:flex-end;gap:16px;margin:0 0 16px}
+    .pair figure{flex:none;width:calc(var(--m) * .65)}
+    .pair figure.mounted{width:var(--m)}
     figure{margin:0}
     figure a{display:block;cursor:zoom-in}
     figure img{display:block;width:100%;height:auto}

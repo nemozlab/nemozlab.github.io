@@ -325,7 +325,7 @@ html:has(.demo-fullscreen[open]) { overflow: hidden; }
 .player-design :is(.general-options, .artist-options) a[aria-current="page"] { border-color: var(--green); background: var(--mist); color: var(--green); }
 :root {
   --artist-frame-height: clamp(440px, 73dvh, 680px);
-  --artist-angle-height: 44px;
+  --artist-angle-height: 36px;
 }
 :is(.artist-angle-controls, .player-design[data-design="artist"]:not([data-artist]) .hero > .demo-views) {
   flex: none;
@@ -338,7 +338,7 @@ html:has(.demo-fullscreen[open]) { overflow: hidden; }
 :is(.artist-angle-controls, .player-design[data-design="artist"]:not([data-artist]) .hero > .demo-views) button:focus-visible {
   outline-offset: -3px;
 }
-.player-design[data-design="artist"]:not([data-artist]) .hero > .demo-views { margin-top: 10px; }
+.player-design[data-design="artist"]:not([data-artist]) .hero > .demo-views { margin-top: 12px; }
 .player-design[data-design="artist"]:not([data-artist]) .hero > .demo-viewer {
   display: flex;
   flex-direction: column;
@@ -357,7 +357,7 @@ html:has(.demo-fullscreen[open]) { overflow: hidden; }
   box-sizing: border-box;
 }
 .player-design[data-design="artist"]:not([data-artist]) .hero > .demo-viewer :is(.demo-viewer-toolbar, .demo-track) { flex: none; }
-.artist-player-view { margin-top: 10px; overflow: hidden; border: 1px solid #e4eaed; border-radius: 14px; background: #f4f7f8; }
+.artist-player-view { margin-top: 12px; overflow: hidden; border: 1px solid #e4eaed; border-radius: 14px; background: #f4f7f8; }
 .artist-player-view iframe { display: block; width: 100%; height: var(--artist-frame-height); border: 0; }
 .player-design[data-artist] .artist-player-view { overflow: visible; border: 0; background: var(--paper); }
 html[data-artist-fullscreen] .artist-player-view iframe { padding: 8px 12px 0; }

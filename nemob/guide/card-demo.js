@@ -8,6 +8,27 @@
   const generalDesignMode = designMode && variant !== 'artist';
   const generalOptions = [...document.querySelectorAll('.general-options a')];
   const editionOptions = generalOptions.filter(option => option.hasAttribute('data-palette'));
+  // Artist views use the same viewer height as the general view (measured from the general layout).
+  function syncArtistHeight() {
+    const root = document.documentElement;
+    const design = root.dataset.design, artistKey = root.dataset.artist;
+    root.dataset.design = 'basic';
+    delete root.dataset.artist;
+    // Sum the general viewer rows; the toolbar may be empty here, so fall back to its usual height.
+    const box = el => { if (!el) return 0; const s = getComputedStyle(el); return el.getBoundingClientRect().height + parseFloat(s.marginTop) + parseFloat(s.marginBottom); };
+    const toolbar = box(document.querySelector('.hero > .demo-viewer > .demo-viewer-toolbar'));
+    const stageHeight = box(document.querySelector('#demo-stage'));
+    const height = stageHeight ? stageHeight + Math.max(toolbar, innerWidth <= 560 ? 106 : 50) + box(document.querySelector('.hero > .demo-viewer > .demo-track')) + 2 : 0;
+    root.dataset.design = design;
+    if (artistKey) root.dataset.artist = artistKey;
+    if (height) root.style.setProperty('--artist-frame-height', `calc(var(--artist-angle-height) + 10px + ${height}px)`);
+  }
+  if (designMode && variant === 'artist') {
+    syncArtistHeight();
+    addEventListener('resize', syncArtistHeight);
+    addEventListener('load', syncArtistHeight);
+    setTimeout(syncArtistHeight, 1500);
+  }
   if (designMode) {
     document.querySelector('#title').textContent = l10n('NEMOB 디자인', 'NEMOB デザイン', 'NEMOB 设计');
     document.querySelector('.player-nav .guide-link').removeAttribute('aria-current');
@@ -75,7 +96,7 @@
       if (event.data === 'nemoz-artist-close') setFullscreen(false);
     });
     view.hidden = false;
-    frame.src = (artist === 'teenieping' ? './teenieping/?v=height2' : './g-dragon/?v=shadow-free') + '#' + uiLang;
+    frame.src = (artist === 'teenieping' ? './teenieping/?v=height3' : './g-dragon/?v=height3') + '#' + uiLang;
   }
 
   const stage = document.querySelector('#demo-stage');

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hans" data-nav-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NEMOB 专辑与系列结构、播放方式、NFC 识别流程与 Piece URL 规则">
+  <meta name="theme-color" content="#1b2233">
+  <title>NEMOB API 规则</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/api/">
+  <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/api/ja.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/api/zh.html">
+  <link rel="stylesheet" href="../player-header.css?v=nav6">
+  <style>
+    :root{--fg:#444;--muted:#666;--line:#ddd;--paper:#fff;--nav-bg:#f3f5f9;--nav-fg:#1b2233;--nav-muted:#5d667a;--nav-line:#d9deea;color-scheme:light}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--fg);font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+    main{width:min(960px,calc(100% - 64px));margin:var(--player-intro-space) auto 0;padding-bottom:64px}
+    @media(max-width:730px){main{width:calc(100% - 20px)}}
+    h1{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 8px}
+    .lead{margin:0 0 32px;color:var(--fg)}
+    section{border-top:1px solid var(--line);padding:28px 0 8px}
+    h2{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 12px}
+    ul,ol{margin:0 0 16px;padding-inline-start:22px}
+    li{margin:4px 0}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f3f3;padding:1px 5px;border-radius:4px;word-break:break-all}
+    table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+    th,td{border:1px solid #ccc;padding:8px 10px;text-align:left;vertical-align:top}
+    th{background:#1b2233;color:#fff;font-weight:600}
+    td:first-child{white-space:nowrap}
+    .flow{list-style:none;padding:0;counter-reset:f}
+    .flow li{counter-increment:f;position:relative;padding:10px 12px 10px 44px;border:1px solid #ccc;border-radius:6px;margin:0 0 8px}
+    .flow li::before{content:counter(f);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:#1b2233;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+    .figure{margin:8px 0 20px}
+    .figure img{display:block;width:100%;height:auto}
+  </style>
+  <script>
+    document.documentElement.dataset.navLang = 'zh';
+  </script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="player-header">
+      <div class="page-heading">
+        <a class="home-link" href="../guide/zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+        <nav class="player-nav" aria-label="播放器菜单"><a class="guide-link" href="../guide/zh.html">使用指南</a><a href="./zh.html" aria-current="page">API 规则</a><a class="design-link" href="../guide/zh.html?view=design">设计</a><a href="../piece/zh.html">Piece</a><a href="../beatblue/zh.html">beat Blue</a><a href="../skin/?lang=zh">外壳</a></nav>
+      </div>
+      <details class="language-picker">
+        <summary aria-label="Language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span class="language-code" aria-hidden="true">ZH</span>
+        </summary>
+        <div class="language-options"><button type="button" data-language="ko" lang="ko" aria-pressed="false" data-href="./">한국어</button><button type="button" data-language="zh" lang="zh-Hans" aria-pressed="true">简体中文</button><button type="button" data-language="ja" lang="ja" aria-pressed="false" data-href="ja.html">日本語</button></div>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">NEMOB API 规则</h1>
+    <p class="lead">专辑与系列结构、播放方式、NFC 识别流程与 Piece URL 规则</p>
+
+    <section id="structure">
+      <h2>1. 结构</h2>
+      <ul>
+        <li>系列是归类专辑的单位，一张专辑只能属于一个系列。</li>
+        <li>属于系列的专辑可在播放器和 NEMOZ App 上播放。</li>
+        <li>不属于系列的专辑只能在 NEMOZ App 上播放。</li>
+      </ul>
+      <table>
+        <thead><tr><th>类别</th><th>播放</th><th>Piece URL</th></tr></thead>
+        <tbody>
+          <tr><td>系列所属专辑</td><td>播放器 + NEMOZ App</td><td><code>https://n1.nemoz.io/a/{16位}?album_no=N</code><br>例：<code>https://n1.nemoz.io/a/62FMMYMY8ECK6HNU?album_no=122</code></td></tr>
+          <tr><td>系列 Piece<br>（扭蛋型系列）</td><td>播放器 + NEMOZ App</td><td>与系列所属专辑格式相同。将一张 Piece 视为只有 1 首歌的专辑，通过 <code>album_no</code> 查找该曲目。<br><code>https://n1.nemoz.io/a/{16位}?album_no=N</code></td></tr>
+          <tr><td>非系列专辑</td><td>NEMOZ App</td><td><code>https://n1.nemoz.io/a/{16位}</code><br>例：<code>https://n1.nemoz.io/a/62FMMYMY8ECK6HNU</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="playback">
+      <h2>2. 播放方式</h2>
+      <table>
+        <thead><tr><th>类型</th><th>下载</th><th>播放</th></tr></thead>
+        <tbody>
+          <tr><td>专辑型系列<br>（专辑 Piece）</td><td>播放器识别 Piece 后，下载该专辑所属系列的全部音源。</td><td>从第一首开始播放。</td></tr>
+          <tr><td>扭蛋型系列<br>（系列 Piece）</td><td>连接 Wi-Fi 后，无论是否拥有专辑，都会提前下载扭蛋型系列的全部音源（约 20 首）。</td><td>每次放入 Piece 只播放该 Piece 的 1 首歌，歌曲结束后从头循环。下载后无需 Wi-Fi 即可播放。</td></tr>
+        </tbody>
+      </table>
+      <p>下载时，专辑型系列音源优先于扭蛋型系列音源。</p>
+    </section>
+
+    <section id="flow">
+      <h2>3. 识别流程</h2>
+      <ol class="flow">
+        <li>读取 Piece 的 NFC。</li>
+        <li>从 URL 中提取 <code>album_no</code>。</li>
+        <li>若专辑已下载，立即播放已保存的音源。重新放入同一张 Piece 时从暂停处继续播放，放入其他 Piece 时从第一首开始播放。</li>
+        <li>若专辑尚未下载，检查 Wi-Fi 连接。已连接时依次执行“正在下载”提示 → 调用音源信息 API → 下载 → 播放。未连接时播放“请连接 Wi-Fi”提示。</li>
+        <li>尚未下载的专辑需连接 Wi-Fi 下载后才能播放。已下载的音源无需 Wi-Fi 即可播放。</li>
+      </ol>
+    </section>
+
+  </main>
+  <script defer src="../top-button.js?v=lang3"></script>
+  <script defer src="../language-picker.js?v=3"></script>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      const nav = document.querySelector('.player-nav');
+      initPlayerLanguagePicker(document.documentElement.dataset.navLang || 'ko', language => {
+        document.documentElement.dataset.navLang = language;
+        nav.setAttribute('aria-label', '播放器菜单');
+        try { localStorage.setItem('nemo-lang', language); } catch {}
+      });
+    });
+  </script>
+</body>
+</html>

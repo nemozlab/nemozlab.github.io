@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NEMOB 첫 설정, 피스 삽입, 버튼 조작과 상태 LED 안내">
+  <meta name="theme-color" content="#1b2233">
+  <title>NEMOB 사용법</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/guide/">
+  <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/guide/ja.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/guide/zh.html">
+  <link rel="stylesheet" href="../player-header.css?v=nav6">
+  <link rel="stylesheet" href="guide.css?v=zoom1">
+  <script>
+    try {
+      const preferredLanguage = localStorage.getItem('nemo-lang') || (/^ja/i.test(navigator.language) ? 'ja' : /^zh/i.test(navigator.language) ? 'zh' : 'ko');
+      if (preferredLanguage === 'ja' || preferredLanguage === 'zh') location.replace(preferredLanguage + '.html' + location.search + location.hash);
+    } catch {}
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('view') === 'design') {
+      const variant = params.get('type');
+      document.documentElement.classList.add('player-design');
+      document.documentElement.dataset.design = variant === 'artist' ? 'artist' : ['color', 'retro'].includes(variant) ? 'color' : 'basic';
+      const artist = params.get('artist');
+      if (variant === 'artist') {
+        if (artist === 'g-dragon') document.documentElement.dataset.artist = artist;
+        if (artist === 'teenieping' || artist === 'demon-slayer') document.documentElement.dataset.artist = 'teenieping';
+      }
+      document.title = 'NEMOB 디자인';
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-head">
+    <div class="player-header">
+      <div class="page-heading">
+        <a class="home-link" href="/nemob/" aria-label="홈" title="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+        <nav class="player-nav" aria-label="NEMOB 메뉴"><a class="guide-link" href="./" aria-current="page"><span lang="ko">사용법</span> <span lang="zh-Hans" class="nav-zh">使用指南</span></a><a href="../api/"><span lang="ko">API 규칙</span> <span lang="zh-Hans" class="nav-zh">API 规则</span></a><a class="design-link" href="./?view=design"><span lang="ko">디자인</span> <span lang="zh-Hans" class="nav-zh">设计</span></a><a href="../piece/">피스</a><a href="../beatblue/">비트블루</a><a href="../skin/?lang=ko"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav>
+      </div>
+      <details class="language-picker">
+        <summary aria-label="Language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span class="language-code" aria-hidden="true">KO</span>
+        </summary>
+        <div class="language-options"><button type="button" data-language="ko" lang="ko" aria-pressed="true">한국어</button><button type="button" data-language="zh" lang="zh-Hans" aria-pressed="false" data-href="zh.html">简体中文</button><button type="button" data-language="ja" lang="ja" aria-pressed="false" data-href="ja.html">日本語</button></div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title" class="page-title">NEMOB 사용법</h1>
+      <nav class="contents section-tabs view-menu" aria-label="목차">
+        <a href="#setup" aria-current="location">사용 순서</a>
+        <a href="#controls">버튼 조작</a>
+        <a href="#status">LED와 충전</a>
+        <a href="#sounds">안내음</a>
+      </nav>
+      <nav class="design-menu section-tabs view-menu" aria-label="디자인 유형">
+        <a href="./?view=design" data-design-link="general">일반형</a>
+        <a href="./?view=design&amp;type=artist" data-design-link="artist">아티스트형</a>
+      </nav>
+      <div class="design-options general-options" role="group" aria-label="일반형 디자인 선택">
+        <a href="./?view=design">기본</a>
+        <a href="./?view=design&amp;type=color&amp;edition=pop" data-palette="df3026,df3026,f8f2e9,df3026,221c1b" data-window-art="pop" data-sticker-color="ffffff">팝아트</a>
+        <a href="./?view=design&amp;type=color&amp;edition=najeon" data-palette="161719,141517,202124,c9d0d7,c9d0d7" data-window-art="najeon" data-sticker-color="202328">나전칠기</a>
+        <a href="./?view=design&amp;type=color&amp;edition=kids" data-palette="ffd339,ffd339,ddeeff,399fcb,ef544c" data-window-art="kids" data-sticker-color="fef6df">키즈</a>
+      </div>
+      <div class="design-options artist-options" role="group" aria-label="아티스트 시안 선택">
+        <button type="button" data-window-art="a2o-soul" aria-pressed="true">A2O SOUL</button>
+        <a class="artist-a2o-link" href="./?view=design&amp;type=artist">A2O SOUL</a>
+        <a data-artist-player="g-dragon" href="./?view=design&amp;type=artist&amp;artist=g-dragon">지드래곤 LP</a>
+        <a data-artist-player="teenieping" href="./?view=design&amp;type=artist&amp;artist=teenieping">티니핑 큐브</a>
+      </div>
+      <section id="artist-player-view" class="artist-player-view" hidden>
+        <div class="artist-player-head" hidden>
+          <strong></strong>
+          <button type="button" class="demo-reset" id="artist-player-close">닫기</button>
+        </div>
+        <iframe title="아티스트 3D 플레이어"></iframe>
+      </section>
+      <div class="demo-views" role="group" aria-label="플레이어 보는 방향" hidden>
+        <button type="button" data-view="home" data-yaw="45" aria-label="기본 각도, 오른쪽 앞 45도" aria-pressed="true">기본</button>
+        <button type="button" data-view="right" data-yaw="90" aria-pressed="false">오른쪽 측면</button>
+        <button type="button" data-view="back-right" data-yaw="135" aria-pressed="false">오른쪽 뒤</button>
+        <button type="button" data-view="back" data-yaw="180" aria-pressed="false" aria-label="뒷면 스피커">뒷면</button>
+        <button type="button" data-view="back-left" data-yaw="225" aria-pressed="false">왼쪽 뒤</button>
+        <button type="button" data-view="left" data-yaw="270" aria-pressed="false">왼쪽 측면</button>
+        <button type="button" data-view="front-left" data-yaw="315" aria-pressed="false">왼쪽 앞</button>
+        <button type="button" data-view="front" data-yaw="0" aria-pressed="false">전면</button>
+        <button type="button" data-view="top" aria-pressed="false">윗면</button>
+        <button type="button" class="demo-expand" id="demo-expand" aria-haspopup="dialog" hidden>전체 화면</button>
+      </div>
+      <div class="demo-viewer">
+        <button class="demo-stage" type="button" id="demo-stage" aria-label="플레이어에서 커버 열기" disabled>
+          <span class="demo-preview a2o-preview" hidden>
+            <img class="demo-product" src="images/a2o-player-preview.webp" alt="" loading="lazy">
+          </span>
+          <span class="demo-preview" hidden>
+            <img class="demo-product" src="images/cad-home-45.webp" alt="">
+            <img class="demo-loose-card" src="images/card.webp?v=mymy" alt="" hidden>
+          </span>
+          <canvas class="demo-canvas" aria-hidden="true" hidden></canvas>
+        </button>
+        <div class="demo-viewer-toolbar">
+          <div class="demo-actions" role="group" aria-label="재생 조작">
+            <button class="demo-reset" type="button" id="demo-reset" aria-label="홈, 처음부터" title="처음부터" hidden>
+              <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"/></svg>
+            </button>
+            <button class="demo-reset" type="button" id="demo-auto" aria-label="자동 시연" title="자동 시연" aria-pressed="false" hidden>AUTO</button>
+            <button class="demo-reset" type="button" data-track-direction="-1" aria-label="이전 곡" title="이전 곡" disabled hidden>
+              <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M6 5h2v14H6zm12 0v14L9 12z"/></svg>
+            </button>
+            <button class="demo-reset" type="button" id="demo-playback" aria-label="앨범 재생" title="앨범 재생" hidden>
+              <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="icon-fill play-icon" d="M7 3.8v16.4L20 12z"/>
+                <path class="icon-fill pause-icon" d="M7 4h3.5v16H7zm6.5 0H17v16h-3.5z"/>
+              </svg>
+            </button>
+            <button class="demo-reset" type="button" data-track-direction="1" aria-label="다음 곡" title="다음 곡" disabled hidden>
+              <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg>
+            </button>
+          </div>
+          <div class="demo-step-actions">
+            <button class="demo-reset" type="button" id="demo-piece-toggle" aria-pressed="true" hidden>피스 표시 <span aria-hidden="true">ON</span></button>
+            <button class="primary-link" type="button" id="demo-next" hidden>
+              <span class="step-label">1. 커버 열기</span>
+            </button>
+          </div>
+        </div>
+        <div class="demo-controls">
+          <div class="demo-skin" hidden>
+            <button type="button" id="demo-skin-toggle" aria-pressed="false">스킨 분리</button>
+            <div class="demo-swatches" role="group" aria-label="스킨 색상">
+              <button type="button" data-color="c5cad0" style="--swatch:#f2f2ef" aria-label="화이트" aria-pressed="true"></button>
+              <button type="button" data-color="16161a" style="--swatch:#16161a" aria-label="블랙" aria-pressed="false"></button>
+              <button type="button" data-color="4fd8c4" style="--swatch:#4fd8c4" aria-label="네모즈 민트" aria-pressed="false"></button>
+            </div>
+          </div>
+        </div>
+        <p id="demo-instruction" class="demo-instruction" aria-live="polite"></p>
+        <p class="demo-track" aria-live="polite"><span class="guide-track-label">용용 · 새벽 끝의 소나타 remix (feat. 빈첸 (VINXEN), Kimos) · 30초</span><span class="a2o-track-label">A2O SOUL · SUPERSTAR</span></p>
+      </div>
+      <dialog class="demo-fullscreen" id="demo-fullscreen" aria-labelledby="demo-fullscreen-title">
+        <header class="demo-fullscreen-head">
+          <h2 id="demo-fullscreen-title">NEMOB</h2>
+          <button type="button" class="demo-reset" id="demo-fullscreen-close" autofocus>닫기</button>
+        </header>
+      </dialog>
+      <p id="design-unavailable" role="status" hidden>이 환경에서는 3D 인쇄 시안을 표시할 수 없어요.</p>
+      <div class="a2o-piece-preview" role="group" aria-label="A2O SOUL SUPERSTAR 피스 앞뒷면">
+        <img src="images/a2o-superstar-cassette-front.webp?v=flat-screws" width="1418" height="945" alt="A2O SOUL SUPERSTAR 피스 앞면" loading="lazy">
+        <img src="images/a2o-superstar-cassette-back.webp?v=flat-screws" width="1418" height="945" alt="A2O SOUL SUPERSTAR 피스 뒷면" loading="lazy">
+      </div>
+      <audio id="demo-audio" data-src="audio/card-demo.mp3?v=sonata-remix" preload="none"></audio>
+    </section>
+
+
+    <section id="setup" class="guide-section" aria-labelledby="steps-heading">
+      <div class="section-head">
+        <h2 id="steps-heading">사용 순서</h2>
+      </div>
+      <ol class="usage-steps">
+        <li>
+          <div class="step-copy">
+            <h3>처음 한 번, Wi-Fi 연결</h3>
+            <p><strong>플레이어에 Wi-Fi 연결하기</strong></p>
+            <ol class="wifi-steps">
+              <li>휴대폰의 블루투스를 켜고 NEMOZ 앱을 여세요.</li>
+              <li>플레이어 오른쪽 측면의 전원 버튼을 누르세요. 처음 켜면 Wi-Fi 설정 모드가 시작되고 윗면 LED가 파란색으로 천천히 깜빡여요.</li>
+              <li>NEMOZ 앱에서 플레이어를 검색해 블루투스(BLE)로 연결하세요.</li>
+              <li>앱의 Wi-Fi 목록에서 공유기의 <strong>2.4GHz 네트워크</strong>를 선택하고 비밀번호를 입력하세요. 플레이어는 5GHz Wi-Fi를 지원하지 않아요. “Wi-Fi 설정에 성공했습니다”라는 안내가 나오면 연결이 끝나요.</li>
+            </ol>
+            <p>앨범 피스나 시리즈 피스를 휴대폰에 태그해 등록할 때도 같은 NEMOZ 앱을 사용해요.</p>
+          </div>
+          <a class="step-photo power-photo" href="images/cad-right.webp?v=contrast" data-zoom="side" aria-label="오른쪽 전원 버튼 위치 확대">
+            <img src="images/cad-right.webp?v=contrast" alt="오른쪽 측면 아래의 전원 버튼" loading="lazy">
+            <span class="power-caption"><span aria-hidden="true">←</span> 전원 버튼</span>
+          </a>
+        </li>
+        <li id="play">
+          <div class="step-copy"><h3>전면 커버 열기</h3><p>앞쪽의 투명 커버를 앞으로 여세요. 커버는 35°까지 열려요.</p></div>
+          <a class="step-photo cover-photo" href="images/cad-cover-open.webp?v=rounded-card" data-zoom="cover" aria-label="투명 전면 커버를 앞으로 연 상태 확대">
+            <span class="cover-frame"><img src="images/cad-cover-open.webp?v=rounded-card" alt="투명 전면 커버를 앞으로 연 상태" loading="lazy"></span>
+            <span class="cover-caption">투명 전면 커버</span>
+          </a>
+        </li>
+        <li>
+          <div class="step-copy">
+            <h3>앨범 피스·시리즈 피스로 등록하고 듣기</h3>
+            <p>같은 앨범 피스나 시리즈 피스를 NEMOZ 앱에 등록하고 NEMOB에서도 재생할 수 있어요. 플레이어에서는 시리즈에 들어간 앨범만 재생돼요.</p>
+            <ul class="wifi-steps">
+              <li><strong>앱에 등록하기</strong> · 피스를 휴대폰에 태그하면 NEMOZ 연결 링크가 떠요. 링크를 열어 앱에서 등록하세요.</li>
+              <li><strong>플레이어에서 재생하기</strong> · 같은 피스를 열린 커버 안쪽의 피스 거치부에 넣으세요.</li>
+            </ul>
+          </div>
+          <a class="step-photo card-photo" href="images/cad-card-insert.webp?v=rounded-card" data-zoom aria-label="플레이어 커버 안쪽 거치부에 피스를 넣는 모습 확대"><img src="images/cad-card-insert.webp?v=rounded-card" alt="플레이어 커버 안쪽 거치부에 피스를 넣는 모습" loading="lazy"></a>
+        </li>
+        <li>
+          <div class="step-copy"><h3>커버 닫고 음악 재생</h3><p>피스를 넣고 커버를 완전히 닫으면 저장된 음원이 자동으로 재생돼요. 커버를 열면 음악이 멈춰요. 처음 듣는 피스는 Wi-Fi로 음원을 내려받아요.</p></div>
+          <a class="step-photo" href="images/cad-front.webp?v=rounded-card" data-zoom aria-label="피스를 넣고 전면 커버를 닫은 플레이어 확대"><img src="images/cad-front.webp?v=rounded-card" alt="피스를 넣고 전면 커버를 닫은 플레이어" loading="lazy"></a>
+        </li>
+        <li>
+          <div class="step-copy"><h3>버튼과 볼륨 휠로 조작</h3><p>윗면 버튼으로 곡을 바꾸거나 재생을 멈출 수 있어요. 왼쪽 휠을 돌리면 음량이 조절돼요.</p><a href="#controls">버튼 위치 자세히 보기</a></div>
+          <a class="step-photo buttons-photo" href="images/cad-top.webp?v=button-icons" data-zoom aria-label="왼쪽부터 이전, 재생·일시정지, 다음 버튼과 상태 LED 확대"><img src="images/cad-top.webp?v=button-icons" alt="왼쪽부터 이전, 재생·일시정지, 다음 버튼과 상태 LED" loading="lazy"></a>
+        </li>
+      </ol>
+      <div class="questions">
+        <details>
+          <summary>휴대폰에 태그하는 것과 플레이어에 넣는 건 어떻게 달라요?</summary>
+          <p>휴대폰에 태그하면 NEMOZ 앱에 피스를 등록할 수 있어요. NEMOB에서 음악을 들으려면 같은 피스를 플레이어에 넣고 커버를 닫으세요. 음원이 플레이어에 저장되면 휴대폰 없이도 들을 수 있어요.</p>
+        </details>
+        <details>
+          <summary>휴대폰에 태그했는데 NEMOZ 링크가 안 떠요.</summary>
+          <p>휴대폰의 잠금을 풀고, NFC를 켜는 설정이 있는 기기라면 켜져 있는지 확인하세요. 카드 지갑이나 두꺼운 케이스를 빼고 피스를 휴대폰 뒷면에 몇 초간 대보세요. 계속 링크가 뜨지 않으면 피스의 NFC 상태를 고객센터에 문의해 주세요.</p>
+        </details>
+        <details>
+          <summary>Wi-Fi 변경 및 연결 실패 시 다시 설정하기</summary>
+          <p>처음 연결할 때와 같이 오른쪽 측면의 전원 버튼을 사용해요. 전원 버튼을 3초간 누르면 Wi-Fi 설정 모드로 들어가요.</p>
+          <p>파란 LED가 깜빡이면 NEMOZ 앱에서 플레이어에 연결한 뒤 2.4GHz Wi-Fi를 선택하고 비밀번호를 입력하세요. 5분 안에 설정을 마치지 못하면 설정 모드가 종료되고 실패 안내가 나와요.</p>
+        </details>
+        <details>
+          <summary>인터넷 없이도 들을 수 있나요?</summary>
+          <p>음원이 플레이어에 저장되어 있으면 Wi-Fi가 없어도 들을 수 있어요. 음원이 아직 저장되지 않았다면 플레이어를 Wi-Fi에 연결하세요. 다운로드가 시작되는 시점은 피스 유형에 따라 달라요.</p>
+        </details>
+        <details>
+          <summary>앨범 피스는 곡이 몇 개 재생되나요?</summary>
+          <p>앨범 한 장에 연결된 피스예요. 피스 안에 NFC가 들어 있어요. 피스를 넣고 커버를 닫으면 해당 앨범의 수록곡을 모두 들을 수 있어요. 음원이 저장되어 있지 않으면 Wi-Fi에 연결된 상태에서 앨범 피스를 인식할 때 그 앨범이 속한 시리즈(앨범형 시리즈)의 음원을 모두 다운로드해요. 윗면의 이전·다음 버튼으로 앨범 안에서 곡을 바꿀 수 있어요.</p>
+        </details>
+        <details>
+          <summary>시리즈 피스는 어떻게 다운로드하고 재생하나요?</summary>
+          <p>장르, 아티스트, 특정 연도, 데뷔 기념일처럼 하나의 주제로 엮은 음악을 피스 한 장에 한 곡씩 모을 수 있는 피스예요. 이렇게 엮은 시리즈를 가차형 시리즈라고 해요. 특정 연도에 발표된 곡을 모아 그해의 음악을 돌아보거나, ‘빅뱅 데뷔 20주년 기념 시리즈’처럼 한 아티스트의 활동을 곡으로 되짚어 볼 수 있어요.</p>
+          <p><strong>다운로드</strong> — 플레이어가 Wi-Fi에 연결되면 피스를 넣기 전에도 가차형 시리즈 음원을 모두 미리 다운로드해요. 갖고 있는 앨범과 관계없이 받아요. 예를 들어 20곡으로 구성되어 있다면 20곡을 내려받아요. 앨범형 시리즈 음원을 먼저 받고, 그다음 가차형 시리즈 음원을 받아요.</p>
+          <p><strong>재생</strong> — 피스 한 장에는 재생할 곡 한 곡이 연결돼 있어요. 1번 피스를 넣고 커버를 닫으면 1번 곡만 재생되고, 2번 곡을 들으려면 2번 피스를 넣으면 돼요. 곡이 끝나면 처음부터 다시 반복 재생돼요. 해당 음원이 저장된 뒤에는 Wi-Fi 없이도 재생할 수 있어요.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="controls" class="guide-section" aria-labelledby="controls-heading">
+      <div class="section-head">
+        <h2 id="controls-heading">버튼과 볼륨 휠</h2>
+        <p>재생과 볼륨은 플레이어 본체에서 조작해요.</p>
+      </div>
+      <div class="device-map">
+        <div class="control-views">
+          <figure>
+            <figcaption>윗면</figcaption>
+            <div class="top-photo">
+              <img src="images/cad-top.webp?v=button-icons" width="382" height="144" alt="왼쪽부터 이전 버튼, 재생·일시정지 버튼, 다음 버튼, 상태 LED" loading="lazy">
+              <span class="button-callout" style="--x:35%;--y:15%" aria-hidden="true"><span class="button-number">1</span></span>
+              <span class="button-callout" style="--x:50%;--y:15%" aria-hidden="true"><span class="button-number">2</span></span>
+              <span class="button-callout" style="--x:66%;--y:15%" aria-hidden="true"><span class="button-number">3</span></span>
+              <span class="button-callout" style="--x:84%;--y:15%" aria-hidden="true"><span class="button-number">4</span></span>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>왼쪽</figcaption>
+            <div class="side-photo">
+              <img src="images/cad-left.webp?v=contrast" width="144" height="311" alt="왼쪽 측면의 볼륨 휠" loading="lazy">
+              <span class="button-callout" style="--x:84%;--y:45%" aria-hidden="true"><span class="button-number">5</span></span>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>오른쪽</figcaption>
+            <div class="side-photo">
+              <img src="images/cad-right.webp?v=contrast" width="144" height="311" alt="오른쪽 측면의 USB-C 포트와 전원 버튼" loading="lazy">
+              <span class="button-callout" style="--x:84%;--y:26%" aria-hidden="true"><span class="button-number">6</span></span>
+              <span class="button-callout" style="--x:84%;--y:54%" aria-hidden="true"><span class="button-number">7</span></span>
+            </div>
+          </figure>
+        </div>
+        <dl class="top-labels">
+          <div><dt><span class="button-number" aria-hidden="true">1</span>이전</dt><dd>이전 곡으로 이동해요.</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">2</span>재생·일시정지</dt><dd>짧게 눌러 재생하거나 멈춰요. 3초간 눌러 랜덤 재생을 켜거나 꺼요.</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">3</span>다음</dt><dd>다음 곡으로 이동해요.</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">4</span>상태 LED</dt><dd><a href="#status">LED 색상별 의미 보기</a></dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">5</span>볼륨 휠</dt><dd>휠을 돌려 음량을 조절하세요. 가장 작게 돌리면 무음이에요.</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">6</span>USB-C 포트</dt><dd>충전 케이블을 연결하세요.</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">7</span>전원 버튼</dt><dd>플레이어를 켜고 끌 때 사용해요.</dd></div>
+        </dl>
+      </div>
+      <div class="questions">
+        <details id="shuffle">
+          <summary>랜덤 재생 켜기·끄기</summary>
+          <p>윗면 가운데의 재생·일시정지 버튼(2번)을 3초간 누르면 효과음과 함께 랜덤 재생이 켜져요. 수록곡이 여러 개인 앨범 피스의 곡을 섞어서 들을 수 있어요. 순서대로 듣고 싶으면 같은 버튼을 다시 3초간 누르세요.</p>
+        </details>
+        <details>
+          <summary>플레이어 초기화하기</summary>
+          <p>플레이어를 끈 뒤 윗면의 이전과 다음 버튼(1번과 3번)을 동시에 누른 상태에서 전원을 켜세요. 초기화가 끝나면 종료음이 나고 플레이어가 꺼져요.</p>
+        </details>
+        <details><summary>피스를 빼거나 바꾸면 어떻게 되나요?</summary><p>피스를 빼면 재생이 멈춰요. 같은 피스를 다시 넣으면 이어서 재생되고, 다른 피스를 넣으면 처음부터 재생돼요.</p></details>
+        <details><summary>첫 곡이나 마지막 곡에서 버튼을 누르면 어떻게 되나요?</summary><p>첫 곡에서 이전 버튼을 누르면 마지막 곡으로, 마지막 곡에서 다음 버튼을 누르면 첫 곡으로 이동해요. 앨범 피스는 마지막 곡이 끝나면 재생이 멈춰요.</p></details>
+        <details><summary>전원이 자동으로 꺼지는 조건은 무엇인가요?</summary><p>재생이 멈춘 채 5분이 지나거나 피스를 뺀 뒤 5분이 지나면 전원이 꺼져요. 두 조건 중 먼저 충족되는 조건이 적용돼요.</p></details>
+      </div>
+    </section>
+
+    <section id="status" class="guide-section" aria-labelledby="status-heading">
+      <div class="section-head">
+        <h2 id="status-heading">상태 LED와 충전</h2>
+        <p>윗면 오른쪽 LED의 색과 깜빡임으로 상태를 확인할 수 있어요.</p>
+      </div>
+      <table class="led-table">
+        <thead><tr><th scope="col">LED 표시</th><th scope="col">플레이어 상태</th><th scope="col">안내음</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><i class="led green led-fast led-four" aria-hidden="true"></i>초록 빠르게 4회 점멸</th><td>전원 켜짐</td><td><div class="led-sounds"><div><audio controls preload="none" src="audio/01_sfx_power_on.mp3" aria-label="전원 켜짐 듣기"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led red led-fast led-four" aria-hidden="true"></i>빨강 빠르게 4회 점멸</th><td>전원 꺼짐</td><td><div class="led-sounds"><div><audio controls preload="none" src="audio/02_sfx_power_off.mp3" aria-label="전원 꺼짐 듣기"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led red led-fast" aria-hidden="true"></i>빨강 빠른 점멸</th><td>배터리 15% 이하</td><td><div class="led-sounds"><div><audio controls preload="none" src="audio/03_sfx_low_battery.mp3" aria-label="배터리 부족 듣기"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led blue led-slow" aria-hidden="true"></i>파랑 느린 점멸 (초당 1회)</th><td>앱 연결 또는 Wi-Fi 설정 중</td><td><div class="led-sounds"><div><span>Wi-Fi 설정 시작</span><audio controls preload="none" src="audio/04_voice_wifi_setup_enter.mp3" aria-label="Wi-Fi 설정 시작 듣기"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led yellow"></i>노랑 점멸</th><td>Wi-Fi 미연결</td><td><div class="led-sounds"><div><span>음원 다운로드에 연결이 필요할 때</span><audio controls preload="none" src="audio/09_voice_wifi_connect_request.mp3" aria-label="음원 다운로드에 연결이 필요할 때 듣기"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led white"></i>흰색 깜빡임</th><td>음원 다운로드 중</td><td><div class="led-sounds"><div><span>3초 경과 후 안내</span><audio controls preload="none" src="audio/10_voice_downloading_1.mp3" aria-label="3초 경과 후 안내 듣기"></audio></div><div><span>30초 경과 후 안내</span><audio controls preload="none" src="audio/11_voice_downloading_2.mp3" aria-label="30초 경과 후 안내 듣기"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led orange"></i>주황</th><td>USB-C 충전 중</td><td>—</td></tr>
+          <tr><th scope="row"><i class="led green"></i>초록</th><td>충전 완료</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <button type="button" id="led-preview">LED 점멸 다시 보기</button>
+      <script>
+        const ledPreview = document.querySelector('#led-preview');
+        const ledTable = document.querySelector('.led-table');
+        function previewLedPatterns() {
+          ledTable.classList.remove('led-preview-active');
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            ledTable.classList.add('led-preview-active');
+          }));
+        }
+        ledPreview.addEventListener('click', previewLedPatterns);
+        if ('IntersectionObserver' in window) {
+          const ledObserver = new IntersectionObserver((entries, observer) => {
+            if (!entries[0].isIntersecting) return;
+            previewLedPatterns();
+            observer.disconnect();
+          });
+          ledObserver.observe(ledTable);
+        }
+      </script>
+      <p class="fine-print">상태가 겹치면 저전력(빨강), 앱 연결·Wi-Fi 설정(파랑), Wi-Fi 미연결(노랑), 음원 다운로드 중(흰색) 순으로 우선 표시돼요.</p>
+      <details class="troubleshoot">
+        <summary>피스를 넣었는데 음악이 바로 나오지 않아요.</summary>
+        <p>피스가 피스 거치부에 들어갔는지, 커버가 완전히 닫혔는지, 볼륨 휠이 무음 위치에 있는지 확인하세요. 흰색 LED가 깜빡이면 음원을 다운로드하는 중이에요. Wi-Fi 연결 안내가 들리면 연결 상태를 확인하세요.</p>
+      </details>
+    </section>
+    <section id="sounds" class="guide-section" aria-labelledby="sounds-heading">
+      <div class="section-head">
+        <h2 id="sounds-heading">음성 안내와 효과음</h2>
+        <p>플레이어에서 나오는 음성 안내와 효과음을 미리 들을 수 있어요.</p>
+      </div>
+      <ol class="sound-list">
+        <li><div><h3>전원 켜짐 <time class="sound-duration" datetime="PT4.0S">4.0초</time></h3><p>플레이어 전원을 켤 때 · 초록 LED가 빠르게 4번 깜빡여요.</p></div><audio controls preload="none" src="audio/01_sfx_power_on.mp3" aria-label="전원 켜짐 미리 듣기"></audio></li>
+        <li><div><h3>전원 꺼짐 <time class="sound-duration" datetime="PT3.9S">3.9초</time></h3><p>플레이어를 끄거나 전원이 자동으로 꺼질 때 · 종료음과 함께 빨강 LED가 빠르게 4번 깜빡여요.</p></div><audio controls preload="none" src="audio/02_sfx_power_off.mp3" aria-label="전원 꺼짐 미리 듣기"></audio></li>
+        <li><div><h3>배터리 부족 <time class="sound-duration" datetime="PT3.2S">3.2초</time></h3><p>배터리가 부족할 때 · 빨강 LED가 빠르게 깜빡이고, 부족 안내음은 10분마다 한 번 나와요.</p></div><audio controls preload="none" src="audio/03_sfx_low_battery.mp3" aria-label="배터리 부족 미리 듣기"></audio></li>
+        <li><div><h3>Wi-Fi 설정 시작 <time class="sound-duration" datetime="PT12.2S">12.2초</time></h3><p>플레이어가 Wi-Fi 설정 모드에 들어갈 때 · 파랑 LED가 초당 한 번씩 깜빡여요.</p><p class="voice-line">“Wi-Fi 설정 모드로 진입합니다.”</p></div><audio controls preload="none" src="audio/04_voice_wifi_setup_enter.mp3" aria-label="Wi-Fi 설정 시작 미리 듣기"></audio></li>
+        <li><div><h3>Wi-Fi 설정 성공 <time class="sound-duration" datetime="PT11.5S">11.5초</time></h3><p>새 Wi-Fi 설정으로 연결이 확인됐을 때</p><p class="voice-line">“Wi-Fi 설정에 성공했습니다.”</p></div><audio controls preload="none" src="audio/05_voice_wifi_setup_success.mp3" aria-label="Wi-Fi 설정 성공 미리 듣기"></audio></li>
+        <li><div><h3>Wi-Fi 설정 실패 <time class="sound-duration" datetime="PT11.7S">11.7초</time></h3><p>설정 도중 Wi-Fi 연결에 실패하거나 대기 시간이 끝났을 때</p><p class="voice-line">“Wi-Fi 설정에 실패했습니다.”</p></div><audio controls preload="none" src="audio/06_voice_wifi_setup_fail.mp3" aria-label="Wi-Fi 설정 실패 미리 듣기"></audio></li>
+        <li><div><h3>Wi-Fi 연결 끊김 <time class="sound-duration" datetime="PT2.7S">2.7초</time></h3><p>음원 다운로드 중 Wi-Fi가 끊겼을 때</p></div><audio controls preload="none" src="audio/07_sfx_wifi_disconnected.mp3" aria-label="Wi-Fi 연결 끊김 미리 듣기"></audio></li>
+        <li><div><h3>Wi-Fi 다시 연결됨 <time class="sound-duration" datetime="PT1.8S">1.8초</time></h3><p>Wi-Fi가 다시 연결됐을 때</p></div><audio controls preload="none" src="audio/08_sfx_wifi_connected.mp3" aria-label="Wi-Fi 다시 연결됨 미리 듣기"></audio></li>
+        <li><div><h3>Wi-Fi 연결 필요 <time class="sound-duration" datetime="PT11.3S">11.3초</time></h3><p>피스의 음원이 저장되어 있지 않고 Wi-Fi에도 연결되어 있지 않을 때</p><p class="voice-line">“Wi-Fi에 연결해 주세요.”</p></div><audio controls preload="none" src="audio/09_voice_wifi_connect_request.mp3" aria-label="Wi-Fi 연결 필요 미리 듣기"></audio></li>
+        <li><div><h3>다운로드 중 첫 안내 <time class="sound-duration" datetime="PT8.8S">8.8초</time></h3><p>다운로드가 필요한 상태에서 피스를 넣고 3초가 지났을 때</p><p class="voice-line">“다운로드 중입니다.”</p></div><audio controls preload="none" src="audio/10_voice_downloading_1.mp3" aria-label="다운로드 중 첫 안내 미리 듣기"></audio></li>
+        <li><div><h3>다운로드 중 두 번째 안내 <time class="sound-duration" datetime="PT17.0S">17.0초</time></h3><p>다운로드가 끝나지 않은 채 30초가 지났을 때</p><p class="voice-line">“다운로드 중입니다. 잠시만 기다려 주세요.”</p></div><audio controls preload="none" src="audio/11_voice_downloading_2.mp3" aria-label="다운로드 중 두 번째 안내 미리 듣기"></audio></li>
+        <li><div><h3>랜덤 재생 켜기 <time class="sound-duration" datetime="PT1.8S">1.8초</time></h3><p>재생·일시정지 버튼을 3초간 눌러 랜덤 재생을 켤 때</p></div><audio controls preload="none" src="audio/12_sfx_shuffle_mode_enter.mp3" aria-label="랜덤 재생 켜기 미리 듣기"></audio></li>
+        <li><div><h3>랜덤 재생 끄기 <time class="sound-duration" datetime="PT1.7S">1.7초</time></h3><p>재생·일시정지 버튼을 다시 3초간 눌러 랜덤 재생을 끌 때</p></div><audio controls preload="none" src="audio/13_sfx_shuffle_mode_exit.mp3" aria-label="랜덤 재생 끄기 미리 듣기"></audio></li>
+        <li>
+          <div>
+            <h3>Wi-Fi에 이미 연결됨 <time class="sound-duration" datetime="PT9.6S">9.6초</time></h3>
+            <p>Wi-Fi 설정 중 플레이어에 이미 연결된 Wi-Fi를 다시 선택했을 때 · 설정 성공 안내 대신 나와요.</p>
+            <p class="voice-line">“Wi-Fi에 이미 연결되어 있습니다.”</p>
+            <p>한국어 → 일본어 → 영어 → 중국어</p>
+          </div>
+          <audio controls preload="none" src="audio/14_voice_wifi_already_connected.mp3" aria-label="Wi-Fi에 이미 연결됨 미리 듣기"></audio>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <dialog class="photo-dialog" aria-labelledby="photo-caption">
+    <div class="photo-dialog-head">
+      <h2 id="photo-caption"></h2>
+      <form method="dialog"><button type="submit" aria-label="사진 닫기" title="닫기">✕</button></form>
+    </div>
+    <div class="photo-dialog-visual">
+      <div class="dialog-photo-frame">
+        <img alt="">
+        <span class="power-caption" hidden><span aria-hidden="true">←</span> 전원 버튼</span>
+      </div>
+    </div>
+  </dialog>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script defer src="../language-picker.js?v=3"></script>
+  <script defer src="../zoom-viewer.js?v=1"></script>
+  <script defer src="guide.js?v=zoom1"></script>
+  <script defer src="card-demo.js?v=lang3"></script>
+  <script defer src="../top-button.js?v=lang3"></script>
+</body>
+</html>

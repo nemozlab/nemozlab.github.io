@@ -3,70 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>티니핑 큐브 · NEMOB 디자인</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../guide.css?v=artist-frame">
-  <style>
-    html, body, main { height: 100%; }
-    main { display: flex; flex-direction: column; }
-    .demo-views { flex: none; margin-top: 0; }
-    .demo-expand[hidden] { display: none; }
-    .demo-viewer {
-      --lp-controls-height: 88px;
-      display: grid;
-      flex: 1;
-      min-height: 0;
-      margin-inline: 0;
-      place-items: center;
-      container-type: size;
-    }
-    .cube-photo {
-      /* Match the product scale and optical center of the neighboring LP viewer. */
-      width: min(71cqw, calc((100cqh - var(--lp-controls-height)) * .95));
-      transform: translateY(calc((100cqh - var(--lp-controls-height)) * .034 - var(--lp-controls-height) / 2));
-    }
-    .cube-photo img { width: 100%; height: auto; }
-    .cube-photo img[data-photo="back"] { transform: scale(.97); }
-    .cube-photo img[hidden] { display: none; }
-    @media (max-width: 480px) {
-      .demo-viewer { --lp-controls-height: 144px; }
-    }
-  </style>
-  <script>
-    (() => {
-      const lang = location.hash.slice(1);
-      const text = {
-        ja: {title: 'ティニピン キューブ · NEMOB デザイン', group: 'キューブの視点', front: '正面', back: '背面', full: '全画面', altFront: 'ティニピン キューブ正面の斜めイメージ', altBack: 'ティニピン キューブ背面の斜めイメージ'},
-        zh: {title: 'Teenieping 立方体 · NEMOB 设计', group: '立方体视角', front: '正面', back: '背面', full: '全屏', altFront: 'Teenieping 立方体正面斜视图', altBack: 'Teenieping 立方体背面斜视图'},
-      }[lang];
-      if (!text) return;
-      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
-      document.title = text.title;
-      addEventListener('DOMContentLoaded', () => {
-        document.querySelector('.demo-views').setAttribute('aria-label', text.group);
-        document.querySelector('[data-cube-view="front"]').textContent = text.front;
-        document.querySelector('[data-cube-view="back"]').textContent = text.back;
-        document.querySelector('#cube-expand').textContent = text.full;
-        document.querySelector('[data-photo="front"]').alt = text.altFront;
-        document.querySelector('[data-photo="back"]').alt = text.altBack;
-      });
-    })();
-  </script>
-  <script defer src="views.js?v=two-photos"></script>
+  <meta name="robots" content="noindex">
+  <title>NEMOB</title>
+  <script>location.replace(location.pathname.replace(/^\/player3\//, '/nemob/') + location.search + location.hash);</script>
 </head>
 <body>
-  <main>
-    <div class="demo-views artist-angle-controls" role="group" aria-label="큐브 보는 방향">
-      <button type="button" data-cube-view="front" aria-pressed="true">전면</button>
-      <button type="button" data-cube-view="back" aria-pressed="false">뒷면</button>
-      <button type="button" class="demo-expand" id="cube-expand" hidden>전체 화면</button>
-    </div>
-    <div class="demo-viewer">
-      <figure class="cube-photo">
-        <img data-photo="front" src="../images/artist-teenieping-front.webp?v=shadow-free" width="887" height="887" alt="티니핑 큐브 전면 사선 이미지">
-        <img data-photo="back" src="../images/artist-teenieping-back.webp?v=shadow-free" width="887" height="887" alt="티니핑 큐브 뒷면 사선 이미지" hidden>
-      </figure>
-    </div>
-  </main>
+  <p><a href="/nemob/">NEMOB</a></p>
 </body>
 </html>

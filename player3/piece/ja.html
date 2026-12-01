@@ -37,11 +37,12 @@
     .mounted img{width:100%}
     figcaption{font-size:14px;color:var(--muted);margin-top:6px}
     @media(max-width:520px){.pair{gap:6px}figcaption{font-size:11px}}
-    .zoom{border:0;padding:0;background:transparent;max-width:min(1100px,96vw);max-height:94vh}
-    .zoom::backdrop{background:#000c}
-    .zoom img{display:block;max-width:100%;max-height:86vh;width:auto;height:auto;margin:0 auto;border-radius:8px}
-    .zoom form{text-align:right;margin:0 0 8px}
-    .zoom button{font:inherit;font-size:14px;color:#fff;background:#1b2233;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+    .zoom{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#000e;overflow:hidden;touch-action:none}
+    .zoom::backdrop{background:#000e}
+    .zoom img{position:absolute;left:50%;top:50%;max-width:none;max-height:none;height:auto;border-radius:8px;transform-origin:center;cursor:grab;user-select:none;-webkit-user-drag:none}
+    .zoom img.drag{cursor:grabbing}
+    .zoom form{position:absolute;top:12px;right:12px;z-index:1;margin:0}
+    .zoom button{width:44px;height:44px;padding:0;font:300 30px/44px sans-serif;color:#fff;text-shadow:0 0 6px #000;background:transparent;border:0;cursor:pointer}
   </style>
 </head>
 <body>
@@ -86,7 +87,7 @@
     </section>
   </main>
   <dialog class="zoom" aria-label="拡大して見る">
-    <form method="dialog"><button type="submit">閉じる</button></form>
+    <form method="dialog"><button type="submit" aria-label="閉じる" title="閉じる">✕</button></form>
     <img alt="">
   </dialog>
   <script defer src="../top-button.js?v=lang3"></script>
@@ -99,15 +100,35 @@
       addEventListener('hashchange', mark); mark();
       const dialog = document.querySelector('.zoom');
       const big = dialog.querySelector('img');
+      let s = 1, x = 0, y = 0, moved = false;
+      const pts = new Map(); let last = null;
+      const fit = () => { if (!big.naturalWidth) return; const k = Math.min(innerWidth * .94 / big.naturalWidth, innerHeight * .9 / big.naturalHeight); big.style.width = big.naturalWidth * k + 'px'; };
+      big.addEventListener('load', fit); addEventListener('resize', fit);
+      const apply = () => { big.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) scale(${s})`; };
+      const zoomAt = (k, cx, cy) => { const n = Math.min(8, Math.max(1, s * k)); const r = n / s; const ox = cx - innerWidth / 2, oy = cy - innerHeight / 2; x = ox - (ox - x) * r; y = oy - (oy - y) * r; s = n; if (s === 1) { x = 0; y = 0; } apply(); };
       document.addEventListener('click', event => {
         const link = event.target.closest('a[data-zoom]');
         if (!link || typeof dialog.showModal !== 'function' || event.metaKey || event.ctrlKey) return;
         event.preventDefault();
+        s = 1; x = 0; y = 0; apply();
         big.src = link.href;
         big.alt = link.querySelector('img').alt;
         dialog.showModal();
       });
-      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('wheel', event => { event.preventDefault(); zoomAt(Math.exp(-event.deltaY * 0.0015), event.clientX, event.clientY); }, { passive: false });
+      dialog.addEventListener('dblclick', event => { if (event.target === big) zoomAt(s > 1 ? 1 / s : 2.5, event.clientX, event.clientY); });
+      dialog.addEventListener('pointerdown', event => { if (event.target.closest('form')) return; pts.set(event.pointerId, [event.clientX, event.clientY]); dialog.setPointerCapture(event.pointerId); moved = false; last = null; big.classList.add('drag'); });
+      dialog.addEventListener('pointermove', event => {
+        if (!pts.has(event.pointerId)) return;
+        const p = pts.get(event.pointerId); const dx = event.clientX - p[0], dy = event.clientY - p[1];
+        if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+        pts.set(event.pointerId, [event.clientX, event.clientY]);
+        if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (last) zoomAt(d / last, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); last = d; }
+        else if (s > 1) { x += dx; y += dy; apply(); }
+      });
+      const up = event => { pts.delete(event.pointerId); last = null; if (!pts.size) big.classList.remove('drag'); };
+      dialog.addEventListener('pointerup', up); dialog.addEventListener('pointercancel', up);
+      dialog.addEventListener('click', event => { if (event.target === dialog && !moved) dialog.close(); });
     });
   </script>
 </body>

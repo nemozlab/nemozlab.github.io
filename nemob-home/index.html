@@ -220,7 +220,7 @@ img{height:auto}
 @media (max-width:700px){.film-box{border-radius:16px}.now{left:12px;bottom:12px;font-size:12px}.vid-ctl{right:12px;bottom:12px}
 .skin-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.skin-tabs button{padding:10px 0;text-align:center;font-size:14px}
 .steps{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.steps li{flex-basis:82%}
-.gal{grid-template-columns:1fr 1fr}.gal .big{grid-column:1/-1;grid-row:auto}.gal .big img{aspect-ratio:1/1}}
+.gal{grid-template-columns:1fr 1fr}.gal .big{grid-column:1/-1;grid-row:auto}.gal .big img{aspect-ratio:auto;height:auto}}
 @media (max-width:480px){.hero-meta{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}.hero-meta strong{font-size:18px;white-space:nowrap}
 .lang{display:none}.pieces{grid-template-columns:1fr;gap:24px}.pc{grid-template-columns:132px 1fr;column-gap:16px;row-gap:4px}.pc img{grid-row:span 2;align-self:start}.pc h3{margin-top:0}}
 /* nemoz.io 브랜드 톤 */
@@ -269,6 +269,30 @@ img{height:auto}
 @media (max-width:900px){.hd .wrap{height:auto}.menu a{font-size:14px}}
 @media (max-width:820px){.hero{padding-block:44px 48px}.hero .wrap{grid-template-columns:1fr;gap:32px}.hero h1{font-size:clamp(30px,8.4vw,40px)}.hero-meta strong{font-size:18px}}
 @media (max-width:700px){.sec{padding-block:80px}}
+/* 편집형: 카드 틀 없이 이미지를 배경 위에 바로 */
+.about-fig{margin:0;display:grid;justify-items:center;gap:18px}
+.about-fig img{width:min(100%,460px);filter:drop-shadow(0 24px 30px rgba(0,0,0,.10))}
+.about-fig figcaption{font-size:14px;color:var(--ink-2)}
+.steps figure{background:none;border:0;border-radius:0;overflow:visible;border-bottom:1px solid var(--line);padding-bottom:12px}
+.steps img{padding:0 4%}
+.ctrl-img{background:none;border-radius:0;padding:0}
+.ctrl-img img{max-width:440px;mix-blend-mode:normal;filter:drop-shadow(0 24px 30px rgba(0,0,0,.10))}
+.modes{gap:0 56px;border-top:1px solid #dcdcdc;margin-top:72px}
+.mode{background:none;border-radius:0;padding:28px 0 0}
+.skin-view img{background:none}
+.spec{background:#fff}
+.spec-img{background:none;padding:12px 24px}
+.spec-img img{filter:drop-shadow(0 22px 28px rgba(0,0,0,.14))}
+.gal{gap:40px 32px}
+.gal figure{background:none;border-radius:0;overflow:visible}
+.gal img{padding:0}
+.gal .big img{padding:0;border-radius:0}
+.gal figcaption{position:static;margin-top:10px;text-align:center}
+.pc img{border-radius:10px;box-shadow:0 10px 22px rgba(20,20,20,.10)}
+.hero-film .film-box{border-radius:14px}
+#gallery{background:var(--mist)}
+.skin-tabs{justify-content:center}.skin-desc{text-align:center;margin-inline:auto}
+@media (max-width:700px){.modes{gap:0;margin-top:48px}.mode+.mode{margin-top:28px}}
 </style>
 
 <header class="hd">
@@ -329,13 +353,10 @@ img{height:auto}
           <div><h3>꾸미는 본체</h3><p>교체형 스킨으로 외관을 바꾸고, 키링 고리로 가방에 걸 수 있습니다.</p></div>
         </div>
       </div>
-      <div class="size">
-        <div class="size-stage">
-          <div class="cc"></div>
-          <img width="845" height="681" loading="lazy" decoding="async" class="dev" src="img/size_dev.webp" alt="NEMOB 정면, 신용카드와 크기 비교">
-        </div>
-        <p class="size-cap">NEMOB 65 × 52 mm · 점선은 신용카드 85.6 × 54 mm</p>
-      </div>
+      <figure class="about-fig">
+        <img width="887" height="1000" loading="lazy" decoding="async" src="img/p_album_m.webp" alt="앨범 피스를 넣은 NEMOB">
+        <figcaption>65 × 52 × 22 mm · 손바닥에 들어오는 크기</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -361,7 +382,7 @@ img{height:auto}
 
   <section class="sec ctrl" id="control">
     <div class="wrap">
-      <div class="ctrl-img"><img width="883" height="996" loading="lazy" decoding="async" src="img/hero.webp" alt="윗면 버튼과 측면 전원 버튼이 보이는 NEMOB"></div>
+      <div class="ctrl-img"><img width="746" height="673" loading="lazy" decoding="async" src="img/closed.webp" alt="윗면 버튼과 측면 전원 버튼이 보이는 NEMOB"></div>
       <div>
         <p class="eyebrow">Control</p>
         <h2 class="h2" style="margin-top:14px">손끝으로 다루는<br>간결한 조작</h2>

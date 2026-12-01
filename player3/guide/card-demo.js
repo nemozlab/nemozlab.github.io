@@ -9,7 +9,7 @@
   const generalOptions = [...document.querySelectorAll('.general-options a')];
   const editionOptions = generalOptions.filter(option => option.hasAttribute('data-palette'));
   if (designMode) {
-    document.querySelector('#title').textContent = l10n('nemoB 디자인', 'nemoB デザイン', 'nemoB 设计');
+    document.querySelector('#title').textContent = l10n('NEMOB 디자인', 'NEMOB デザイン', 'NEMOB 设计');
     document.querySelector('.player-nav .guide-link').removeAttribute('aria-current');
     document.querySelector('.player-nav .design-link').setAttribute('aria-current', 'page');
     const group = variant === 'artist' ? 'artist' : 'general';
@@ -240,7 +240,7 @@
       stepLabel.textContent = `${step + 1}. ${action}`;
       next.setAttribute('aria-label', stepLabel.textContent);
     }
-    stage.setAttribute('aria-label', a2oMode ? l10n('nemoB 디자인 3D 모델', 'nemoB デザイン 3Dモデル', 'nemoB 设计 3D 模型') : action);
+    stage.setAttribute('aria-label', a2oMode ? l10n('NEMOB 디자인 3D 모델', 'NEMOB デザイン 3Dモデル', 'NEMOB 设计 3D 模型') : action);
     stage.dataset.step = step;
     if (!drawModel && !designMode) {
       const image = step === 2 ? 'cad-demo-open-empty.webp?v=rounded-card' :

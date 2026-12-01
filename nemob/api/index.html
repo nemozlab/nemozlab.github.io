@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="NEMOB 앨범·시리즈 구조, 재생 방식, NFC 인식 흐름과 피스 URL 규칙">
   <meta name="theme-color" content="#1b2233">
-  <title>NEMOB API·버전 규칙</title>
+  <title>NEMOB 개발 규정</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/api/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/api/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/api/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=nav10">
+  <link rel="stylesheet" href="../player-header.css?v=nav11">
   <style>
     :root{--fg:#444;--muted:#666;--line:#ddd;--paper:#fff;--nav-bg:#f3f5f9;--nav-fg:#1b2233;--nav-muted:#5d667a;--nav-line:#d9deea;color-scheme:light}
     *{box-sizing:border-box}
@@ -39,15 +39,16 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="../site.css?v=4">
+<style>.standalone .home-link,.standalone .player-nav,.standalone .sub-nav{display:none!important}.standalone .player-header{justify-content:flex-end}.standalone .language-picker{margin-inline-start:auto!important}.sub{margin-top:28px}.sub h3{margin:0 0 10px}</style>
 </head>
-<body>
+<body class="standalone">
   <header class="site-head">
     <div class="player-header">
       <div class="page-heading">
         <a class="home-link" href="/nemob/" aria-label="홈" title="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="NEMOB 메뉴"><a data-nav="player" href="../player/">플레이어</a><a class="guide-link" href="../guide/"><span lang="ko">사용법</span> <span lang="zh-Hans" class="nav-zh">使用指南</span></a><a class="design-link" href="../design/"><span lang="ko">디자인</span> <span lang="zh-Hans" class="nav-zh">设计</span></a><a href="../piece/">피스</a><a href="../beatblue/">오리지널 IP</a></nav>
       </div>
-      <nav class="sub-nav" aria-label="개발 문서"><a href="./" aria-current="page"><span lang="ko">API·버전 규칙</span> <span lang="zh-Hans" class="nav-zh">API·版本规则</span></a><a href="../skin/?lang=ko" target="_blank" rel="noopener"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav>
+      <nav class="sub-nav" aria-label="개발 문서"><a href="./" aria-current="page"><span lang="ko">개발 규정</span> <span lang="zh-Hans" class="nav-zh">开发规范</span></a><a href="../skin/?lang=ko" target="_blank" rel="noopener"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -57,14 +58,16 @@
       </details>
     </div>
   
-    <nav class="contents section-tabs view-menu" aria-label="목차"><a href="#structure" aria-current="location">구조</a><a href="#playback">재생 방식</a><a href="#flow">인식 흐름</a><a href="#version">버전</a></nav>
+    <nav class="contents section-tabs view-menu" aria-label="목차"><a href="#api" aria-current="location">API</a><a href="#version">버전</a></nav>
   </header>
 
   <main>
-    <h1 class="page-title">NEMOB API·버전 규칙</h1>
+    <h1 class="page-title">NEMOB 개발 규정</h1>
 
-    <section id="structure">
-      <h2>1. 구조</h2>
+    <section id="api">
+      <h2>1. API</h2>
+      <div class="sub" id="structure">
+      <h3>1.1 구조</h3>
       <ul>
         <li>시리즈는 앨범을 묶는 단위이고, 앨범 하나는 시리즈 하나에만 들어간다.</li>
         <li>시리즈에 들어간 앨범은 플레이어와 NEMOZ 앱에서 모두 재생된다.</li>
@@ -78,10 +81,10 @@
           <tr><td>시리즈 미소속 앨범</td><td>NEMOZ 앱</td><td><code>https://n1.nemoz.io/a/{16자}</code><br>예: <code>https://n1.nemoz.io/a/62FMMYMY8ECK6HNU</code></td></tr>
         </tbody>
       </table>
-    </section>
+    </div>
 
-    <section id="playback">
-      <h2>2. 재생 방식</h2>
+    <div class="sub" id="playback">
+      <h3>1.2 재생 방식</h3>
       <table>
         <thead><tr><th>유형</th><th>다운로드</th><th>재생</th></tr></thead>
         <tbody>
@@ -90,10 +93,10 @@
         </tbody>
       </table>
       <p>다운로드할 때는 앨범형 시리즈 오디오를 가차형 시리즈 오디오보다 먼저 받는다.</p>
-    </section>
+    </div>
 
-    <section id="flow">
-      <h2>3. 인식 흐름</h2>
+    <div class="sub" id="flow">
+      <h3>1.3 인식 흐름</h3>
       <ol class="flow">
         <li>피스의 NFC를 읽는다.</li>
         <li>URL에서 <code>album_no</code>를 추출한다.</li>
@@ -101,10 +104,11 @@
         <li>받지 않은 앨범이면 Wi-Fi 연결을 확인한다. 연결되어 있으면 ‘다운로드 중’ 안내 → 오디오 정보 API 호출 → 다운로드 → 재생한다. 연결되어 있지 않으면 ‘Wi-Fi에 연결해 주세요’ 안내를 낸다.</li>
         <li>아직 다운로드하지 않은 앨범은 Wi-Fi에 연결해 다운로드한 뒤에 재생할 수 있다. 이미 받아 둔 오디오는 Wi-Fi 없이 재생된다.</li>
       </ol>
+    </div>
     </section>
 
     <section id="version">
-      <h2>4. 플레이어 버전</h2>
+      <h2>2. 플레이어 버전</h2>
       <ul>
         <li>표기는 <code>NEMO_PLAYER_v{주 버전}.{부 버전}</code> 형식이다.</li>
         <li>부 버전은 0~9의 한 자리 숫자다. 부 버전이 9에서 올라가면 주 버전을 1 올리고 부 버전은 0이 된다.</li>

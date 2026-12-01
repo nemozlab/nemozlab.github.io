@@ -75,7 +75,7 @@
       if (event.data === 'nemoz-artist-close') setFullscreen(false);
     });
     view.hidden = false;
-    frame.src = (artist === 'teenieping' ? './teenieping/?v=shadow-free' : './g-dragon/?v=shadow-free') + '#' + uiLang;
+    frame.src = (artist === 'teenieping' ? './teenieping/?v=height2' : './g-dragon/?v=shadow-free') + '#' + uiLang;
   }
 
   const stage = document.querySelector('#demo-stage');

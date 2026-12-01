@@ -4,7 +4,7 @@
 <meta charset="utf-8">
   <base href="/player3/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>nemoB 스킨</title>
+<title>NEMOB 스킨</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1b2233">
 <meta name="mobile-web-app-capable" content="yes">
@@ -304,7 +304,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
 </head>
 <body>
   <header class="site-head">
-    <div class="player-header"><div class="page-heading"><a class="home-link" href="/player3/" data-kt="home" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><nav class="player-nav" aria-label="nemoB 메뉴"><a class="guide-link" href="./guide/"><span lang="ko">사용법</span> <span lang="zh-Hans" class="nav-zh">使用指南</span></a><a href="./api/"><span lang="ko">API 규칙</span> <span lang="zh-Hans" class="nav-zh">API 规则</span></a><a class="design-link" href="./guide/?view=design"><span lang="ko">디자인</span> <span lang="zh-Hans" class="nav-zh">设计</span></a><a href="/player3/skin/" aria-current="page"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav></div>
+    <div class="player-header"><div class="page-heading"><a class="home-link" href="/player3/" data-kt="home" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><nav class="player-nav" aria-label="NEMOB 메뉴"><a class="guide-link" href="./guide/"><span lang="ko">사용법</span> <span lang="zh-Hans" class="nav-zh">使用指南</span></a><a href="./api/"><span lang="ko">API 규칙</span> <span lang="zh-Hans" class="nav-zh">API 规则</span></a><a class="design-link" href="./guide/?view=design"><span lang="ko">디자인</span> <span lang="zh-Hans" class="nav-zh">设计</span></a><a href="/player3/skin/" aria-current="page"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav></div>
     <details class="language-picker">
       <summary aria-label="Language">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -319,7 +319,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
     </div>
   </header>
   <div class="page-intro">
-    <h1 class="page-title" data-k="title">nemoB 스킨</h1>
+    <h1 class="page-title" data-k="title">NEMOB 스킨</h1>
     <nav class="section-tabs view-menu" aria-label="뷰어 메뉴 / 查看菜单 / ビューアメニュー">
             <button type="button" id="vp" aria-current="page"><span data-k="vp">완제품</span></button>
             <button type="button" id="vm"><span data-k="vm">금형별 분해</span></button>
@@ -440,7 +440,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
   var MZ={1:'模具 ①',2:'模具 ②',3:'模具 ③',4:'模具 ④',5:'Skin Parts'};
   var MJ={1:'金型 ①',2:'金型 ②',3:'金型 ③',4:'金型 ④',5:'スキン'};
   var I18N={
-    title:['nemoB 스킨','nemoB 外壳','nemoB スキン'],
+    title:['NEMOB 스킨','NEMOB 外壳','NEMOB スキン'],
     skinPanel:['스킨','换肤','スキン'],skinTitle:['교체형 스킨','可换外壳','交換式スキン'],
     moldTitle:['금형 세트','模具套组','金型セット'],allMolds:['전체 세트','全部套组','全セット'],
     asm:['합쳐진 모양','组装状态','組み立てた状態'],sep:['분리된 모양','分解状态','分解した状態'],
@@ -1104,7 +1104,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
     var h=['guide/'+f,'api/'+f,'guide/'+f+'?view=design','piece/'+f,'skin/?lang='+k],cls=['guide-link','','design-link','',''];
     var nav=document.querySelector('.player-nav');nav.textContent='';
     t.forEach(function(x,i){var a=document.createElement('a');a.href=h[i];a.textContent=x;if(cls[i])a.className=cls[i];if(i===4)a.setAttribute('aria-current','page');nav.appendChild(a)});
-    nav.setAttribute('aria-label',{ko:'nemoB 메뉴',zh:'播放器菜单',ja:'nemoB メニュー'}[k]);
+    nav.setAttribute('aria-label',{ko:'NEMOB 메뉴',zh:'播放器菜单',ja:'NEMOB メニュー'}[k]);
     document.querySelector('.home-link').href='guide/'+f;
   }
   function setLang(v){lang=v;try{localStorage.setItem('nemo-lang',LANGS[v])}catch(e){}applyLang()}

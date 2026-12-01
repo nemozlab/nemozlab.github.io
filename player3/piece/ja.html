@@ -19,7 +19,8 @@
     .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;padding:6px 10px}
     main{width:min(960px,calc(100% - 64px));margin:var(--player-intro-space) auto 0;padding-bottom:64px}
     @media(max-width:730px){main{width:calc(100% - 20px)}}
-    .lead{margin:8px 0 32px}
+    .lead{margin:16px 0 32px}
+    section{scroll-margin-top:72px}
     section{border-top:1px solid var(--line);padding:28px 0 8px}
     h2{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 12px}
     h3{font-size:17px;font-weight:600;margin:0 0 10px}
@@ -62,6 +63,7 @@
 
   <main id="main">
     <h1 class="page-title">nemoB ピース</h1>
+    <nav class="contents section-tabs view-menu" aria-label="目次"><a href="#album" aria-current="location">アルバムピース</a><a href="#art">アートピース</a><a href="#blank">ブランクピース</a></nav>
     <p class="lead">ピースは、nemoBに入れて音楽を再生する実物メディアです。ピースにはNFCが内蔵されており、プレーヤーとNEMOZアプリがピースを認識します。ピースはアルバムピース、アートピース、ブランクピースの3種類です。</p>
     <section id="album">
       <h2>1. アルバムピース</h2>
@@ -91,6 +93,9 @@
   <script>
     addEventListener('DOMContentLoaded', () => {
       initPlayerLanguagePicker('ja');
+      const tabs = [...document.querySelectorAll('.contents a')];
+      const mark = () => { const cur = tabs.find(a => a.hash === location.hash) || tabs[0]; tabs.forEach(a => a === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); };
+      addEventListener('hashchange', mark); mark();
       const dialog = document.querySelector('.zoom');
       const big = dialog.querySelector('img');
       document.addEventListener('click', event => {

@@ -19,7 +19,8 @@
     .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;padding:6px 10px}
     main{width:min(960px,calc(100% - 64px));margin:var(--player-intro-space) auto 0;padding-bottom:64px}
     @media(max-width:730px){main{width:calc(100% - 20px)}}
-    .lead{margin:8px 0 32px}
+    .lead{margin:16px 0 32px}
+    section{scroll-margin-top:72px}
     section{border-top:1px solid var(--line);padding:28px 0 8px}
     h2{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 12px}
     h3{font-size:17px;font-weight:600;margin:0 0 10px}
@@ -62,6 +63,7 @@
 
   <main id="main">
     <h1 class="page-title">nemoB Piece</h1>
+    <nav class="contents section-tabs view-menu" aria-label="目录"><a href="#album" aria-current="location">专辑 Piece</a><a href="#art">艺术 Piece</a><a href="#blank">空白 Piece</a></nav>
     <p class="lead">Piece 是放入 nemoB 播放音乐的实体媒介。Piece 内置 NFC，播放器和 NEMOZ App 可以识别 Piece。Piece 分为专辑 Piece、艺术 Piece、空白 Piece 三种。</p>
     <section id="album">
       <h2>1. 专辑 Piece</h2>
@@ -91,6 +93,9 @@
   <script>
     addEventListener('DOMContentLoaded', () => {
       initPlayerLanguagePicker('zh');
+      const tabs = [...document.querySelectorAll('.contents a')];
+      const mark = () => { const cur = tabs.find(a => a.hash === location.hash) || tabs[0]; tabs.forEach(a => a === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); };
+      addEventListener('hashchange', mark); mark();
       const dialog = document.querySelector('.zoom');
       const big = dialog.querySelector('img');
       document.addEventListener('click', event => {

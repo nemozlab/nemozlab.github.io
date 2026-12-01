@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="NEMOB のアルバム・シリーズ構造、再生方式、NFC認識フローとピースURLのルール">
   <meta name="theme-color" content="#1b2233">
-  <title>NEMOB API仕様</title>
+  <title>NEMOB 開発規定</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/api/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/api/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/api/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=nav10">
+  <link rel="stylesheet" href="../player-header.css?v=nav11">
   <style>
     :root{--fg:#444;--muted:#666;--line:#ddd;--paper:#fff;--nav-bg:#f3f5f9;--nav-fg:#1b2233;--nav-muted:#5d667a;--nav-line:#d9deea;color-scheme:light}
     *{box-sizing:border-box}
@@ -36,15 +36,16 @@
     document.documentElement.dataset.navLang = 'ja';
   </script>
   <link rel="stylesheet" href="../site.css?v=4">
+<style>.standalone .home-link,.standalone .player-nav,.standalone .sub-nav{display:none!important}.standalone .player-header{justify-content:flex-end}.standalone .language-picker{margin-inline-start:auto!important}.sub{margin-top:28px}.sub h3{margin:0 0 10px}</style>
 </head>
-<body>
+<body class="standalone">
   <header class="site-head">
     <div class="player-header">
       <div class="page-heading">
         <a class="home-link" href="../guide/ja.html" aria-label="ホーム" title="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="../player/ja.html">プレーヤー</a><a class="guide-link" href="../guide/ja.html">使い方</a><a class="design-link" href="../design/ja.html">デザイン</a><a href="../piece/ja.html">ピース</a><a href="../beatblue/ja.html">オリジナルIP</a></nav>
       </div>
-      <nav class="sub-nav" aria-label="開発資料"><a href="./ja.html" aria-current="page">API仕様</a><a href="../skin/?lang=ja" target="_blank" rel="noopener">スキン</a></nav>
+      <nav class="sub-nav" aria-label="開発資料"><a href="./ja.html" aria-current="page">開発規定</a><a href="../skin/?lang=ja" target="_blank" rel="noopener">スキン</a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -54,14 +55,16 @@
       </details>
     </div>
   
-    <nav class="contents section-tabs view-menu" aria-label="目次"><a href="#structure" aria-current="location">構造</a><a href="#playback">再生方式</a><a href="#flow">認識フロー</a></nav>
+    <nav class="contents section-tabs view-menu" aria-label="目次"><a href="#api" aria-current="location">API</a><a href="#version">バージョン</a></nav>
   </header>
 
   <main>
-    <h1 class="page-title">NEMOB API仕様</h1>
+    <h1 class="page-title">NEMOB 開発規定</h1>
 
-    <section id="structure">
-      <h2>1. 構造</h2>
+    <section id="api">
+      <h2>1. API</h2>
+      <div class="sub" id="structure">
+      <h3>1.1 構造</h3>
       <ul>
         <li>シリーズはアルバムをまとめる単位で、1つのアルバムは1つのシリーズにのみ属する。</li>
         <li>シリーズに属するアルバムは、プレーヤーとNEMOZアプリの両方で再生できる。</li>
@@ -75,10 +78,10 @@
           <tr><td>シリーズ非所属アルバム</td><td>NEMOZアプリ</td><td><code>https://n1.nemoz.io/a/{16文字}</code><br>例: <code>https://n1.nemoz.io/a/62FMMYMY8ECK6HNU</code></td></tr>
         </tbody>
       </table>
-    </section>
+    </div>
 
-    <section id="playback">
-      <h2>2. 再生方式</h2>
+    <div class="sub" id="playback">
+      <h3>1.2 再生方式</h3>
       <table>
         <thead><tr><th>種類</th><th>ダウンロード</th><th>再生</th></tr></thead>
         <tbody>
@@ -87,10 +90,10 @@
         </tbody>
       </table>
       <p>ダウンロード時は、アルバム型シリーズのオーディオをガチャ型シリーズのオーディオより先にダウンロードする。</p>
-    </section>
+    </div>
 
-    <section id="flow">
-      <h2>3. 認識フロー</h2>
+    <div class="sub" id="flow">
+      <h3>1.3 認識フロー</h3>
       <ol class="flow">
         <li>ピースのNFCを読み取る。</li>
         <li>URLから<code>album_no</code>を取り出す。</li>
@@ -98,6 +101,18 @@
         <li>未ダウンロードのアルバムなら、Wi-Fi接続を確認する。接続されていれば「ダウンロード中」の案内 → オーディオ情報APIの呼び出し → ダウンロード → 再生の順に進む。接続されていなければ「Wi-Fiに接続してください」と案内する。</li>
         <li>まだダウンロードしていないアルバムは、Wi-Fiに接続してダウンロードした後に再生できる。ダウンロード済みのオーディオはWi-Fiなしで再生できる。</li>
       </ol>
+    </div>
+    </section>
+
+    <section id="version">
+      <h2>2. プレーヤーのバージョン</h2>
+      <ul>
+        <li>表記は <code>NEMO_PLAYER_v{メジャー}.{マイナー}</code> の形式とする。</li>
+        <li>マイナーは0~9の1桁の数字とする。マイナーが9から上がるときはメジャーを1上げ、マイナーを0に戻す。</li>
+        <li>メジャーは桁数の制限なく上げる。</li>
+        <li>現在のバージョンは <code>NEMO_PLAYER_v1.0</code> である。</li>
+      </ul>
+      <p>順序: <code>v1.0 → v1.1 → … → v1.9 → v2.0 → … → v9.9 → v10.0 → … → v99.9 → v100.0 → …</code></p>
     </section>
 
   </main>

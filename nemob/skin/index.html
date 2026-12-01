@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="player-header.css?v=nav10">
+<link rel="stylesheet" href="player-header.css?v=nav11">
 <style>
 /* Layout: 3D viewer left, mold list + controls right; stacks on phone.
    Color: mint and rose distinguish the main mold sets from the clear parts. */
@@ -302,11 +302,12 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
 </style>
 
   <link rel="stylesheet" href="site.css?v=4">
+<style>.standalone .home-link,.standalone .player-nav,.standalone .sub-nav{display:none!important}.standalone .player-header{justify-content:flex-end}.standalone .language-picker{margin-inline-start:auto!important}</style>
 </head>
-<body>
+<body class="standalone">
   <header class="site-head">
     <div class="player-header"><div class="page-heading"><a class="home-link" href="/nemob/" data-kt="home" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><nav class="player-nav" aria-label="NEMOB 메뉴"><a data-nav="player" href="./player/">플레이어</a><a class="guide-link" href="./guide/"><span lang="ko">사용법</span> <span lang="zh-Hans" class="nav-zh">使用指南</span></a><a class="design-link" href="./design/"><span lang="ko">디자인</span> <span lang="zh-Hans" class="nav-zh">设计</span></a><a href="./piece/">피스</a><a href="./beatblue/">오리지널 IP</a></nav></div>
-    <nav class="sub-nav" aria-label="개발 문서"><a href="./api/" target="_blank" rel="noopener"><span lang="ko">API 규칙</span> <span lang="zh-Hans" class="nav-zh">API 规则</span></a><a href="/nemob/skin/" aria-current="page"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav>
+    <nav class="sub-nav" aria-label="개발 문서"><a href="./api/" target="_blank" rel="noopener"><span lang="ko">개발 규정</span> <span lang="zh-Hans" class="nav-zh">开发规范</span></a><a href="/nemob/skin/" aria-current="page"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav>
       <details class="language-picker">
       <summary aria-label="Language">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -1103,7 +1104,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
     hint.innerHTML=selected?'<b>'+label(selected)+'</b>':'';
   }
   function renderNav(){
-    var k=LANGS[lang],f={ko:'',zh:'zh.html',ja:'ja.html'}[k],t={ko:['플레이어','사용법','API 규칙','디자인','피스','오리지널 IP','스킨'],zh:['播放器','使用指南','API 规则','设计','Piece','原创 IP','外壳'],ja:['プレーヤー','使い方','API仕様','デザイン','ピース','オリジナルIP','スキン']}[k];
+    var k=LANGS[lang],f={ko:'',zh:'zh.html',ja:'ja.html'}[k],t={ko:['플레이어','사용법','개발 규정','디자인','피스','오리지널 IP','스킨'],zh:['播放器','使用指南','开发规范','设计','Piece','原创 IP','外壳'],ja:['プレーヤー','使い方','開発規定','デザイン','ピース','オリジナルIP','スキン']}[k];
     var h=['player/'+f,'guide/'+f,'api/'+f,'design/'+f,'piece/'+f,'beatblue/'+f,'skin/?lang='+k],cls=['','guide-link','','design-link','','',''];
     var nav=document.querySelector('.player-nav');nav.textContent='';
     var sub=document.querySelector('.sub-nav');sub.textContent='';sub.setAttribute('aria-label',{ko:'개발 문서',zh:'开发文档',ja:'開発資料'}[k]);t.forEach(function(x,i){var a=document.createElement('a');a.href=h[i];a.textContent=x;if(cls[i])a.className=cls[i];if(i===6)a.setAttribute('aria-current','page');if(i===2){a.target='_blank';a.rel='noopener'}(i===2||i===6?sub:nav).appendChild(a)});

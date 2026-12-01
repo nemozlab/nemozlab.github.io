@@ -586,7 +586,7 @@
     const [parts, controls, artwork, legacyFrontPrint, artistMarks, backArtwork] = await Promise.all([
       readParts('../parts.json'),
       readParts('control-parts.json'),
-      textures.loadAsync(a2oMode ? 'images/a2o-superstar-cassette-front.webp?v=flat-screws' : 'images/card.webp?v=mymy'),
+      textures.loadAsync(a2oMode ? 'images/a2o-superstar-cassette-front.webp?v=flat-screws' : 'images/card.webp?v=real1'),
       textures.loadAsync('images/basic-front-print.png?v=basic-design-markings'),
       a2oMode ? Promise.all([
         textures.loadAsync('images/a2o-wordmark.png'),

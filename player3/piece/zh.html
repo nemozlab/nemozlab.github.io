@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hans" data-nav-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="nemoB 专辑 Piece、艺术 Piece、空白 Piece 的定义与设计">
+  <meta name="theme-color" content="#1b2233">
+  <title>nemoB Piece</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../player-header.css?v=lang3">
+  <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/player3/piece/">
+  <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/player3/piece/ja.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/player3/piece/zh.html">
+  <style>
+    :root{--fg:#444;--muted:#666;--line:#ddd;--paper:#fff;--nav-bg:#f3f5f9;--nav-fg:#1b2233;--nav-muted:#5d667a;--nav-line:#d9deea;color-scheme:light}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--fg);font-family:Pretendard,"Noto Sans KR","Noto Sans JP","Noto Sans SC",system-ui,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+    :root:lang(ja) body,:root:lang(zh-Hans) body{word-break:normal;line-break:strict}
+    .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;padding:6px 10px}
+    main{width:min(960px,calc(100% - 64px));margin:var(--player-intro-space) auto 0;padding-bottom:64px}
+    @media(max-width:730px){main{width:calc(100% - 20px)}}
+    .lead{margin:8px 0 32px}
+    section{border-top:1px solid var(--line);padding:28px 0 8px}
+    h2{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 12px}
+    h3{font-size:17px;font-weight:600;margin:0 0 10px}
+    .def{font-weight:600;margin:0 0 4px}
+    section>p{margin:0 0 4px}
+    .item{margin:24px 0 8px}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 16px}
+    figure{margin:0}
+    figure a{display:block;cursor:zoom-in}
+    figure img{display:block;width:100%;height:auto;border-radius:6px}
+    figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+    @media(max-width:520px){.pair{gap:8px}figcaption{font-size:12px}}
+    .zoom{border:0;padding:0;background:transparent;max-width:min(1100px,96vw);max-height:94vh}
+    .zoom::backdrop{background:#000c}
+    .zoom img{display:block;max-width:100%;max-height:86vh;width:auto;height:auto;margin:0 auto;border-radius:8px}
+    .zoom form{text-align:right;margin:0 0 8px}
+    .zoom button{font:inherit;font-size:14px;color:#fff;background:#1b2233;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-head">
+    <div class="player-header">
+      <div class="page-heading">
+        <a class="home-link" href="../guide/zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+        <nav class="player-nav" aria-label="播放器菜单"><a class="guide-link" href="../guide/zh.html">使用指南</a><a href="../api/zh.html">API 规则</a><a class="design-link" href="../guide/zh.html?view=design">设计</a><a href="../skin/?lang=zh">外壳</a><a href="./zh.html" aria-current="page">Piece</a></nav>
+      </div>
+      <details class="language-picker">
+        <summary aria-label="Language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span class="language-code" aria-hidden="true">ZH</span>
+        </summary>
+        <div class="language-options"><button type="button" data-language="ko" lang="ko" aria-pressed="false" data-href="./">한국어</button><button type="button" data-language="zh" lang="zh-Hans" aria-pressed="true">简体中文</button><button type="button" data-language="ja" lang="ja" aria-pressed="false" data-href="./ja.html">日本語</button></div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1 class="page-title">nemoB Piece</h1>
+    <p class="lead">Piece 是放入 nemoB 播放音乐的实体媒介。Piece 内置 NFC，播放器和 NEMOZ App 可以识别 Piece。Piece 分为专辑 Piece、艺术 Piece、空白 Piece 三种。</p>
+    <section id="album">
+      <h2>1. 专辑 Piece</h2>
+      <p class="def">收录 K-POP 艺人音乐发行的限定版 Piece。</p>
+      <p>与一张专辑对应，放入播放器并关上盖子，即可收听该专辑的全部曲目。</p>
+      <div class="item"><h3>A2O SOUL · SUPERSTAR</h3><div class="pair"><figure><a href="images/album_a2o-1.webp" data-zoom><img src="images/album_a2o-1.webp" width="756" height="520" alt="A2O SOUL · SUPERSTAR 正面" loading="lazy"></a><figcaption>正面</figcaption></figure><figure><a href="images/album_a2o-2.webp" data-zoom><img src="images/album_a2o-2.webp" width="756" height="520" alt="A2O SOUL · SUPERSTAR 背面" loading="lazy"></a><figcaption>背面</figcaption></figure></div></div>
+    </section>
+    <section id="art">
+      <h2>2. 艺术 Piece</h2>
+      <p class="def">与动画、漫画、游戏等亚文化 IP 或角色画师合作制作的 Piece。</p>
+      <p>Piece 的设计本身就是作品，具有收藏和展示的价值。</p>
+      <div class="item"><h3>铁臂阿童木</h3><div class="pair"><figure><a href="images/art_atom-1.webp" data-zoom><img src="images/art_atom-1.webp" width="756" height="520" alt="铁臂阿童木 正面" loading="lazy"></a><figcaption>正面</figcaption></figure><figure><a href="images/art_atom-2.webp" data-zoom><img src="images/art_atom-2.webp" width="756" height="520" alt="铁臂阿童木 背面" loading="lazy"></a><figcaption>背面</figcaption></figure></div></div><div class="item"><h3>城市猎人</h3><div class="pair"><figure><a href="images/art_cityhunter-1.webp" data-zoom><img src="images/art_cityhunter-1.webp" width="756" height="520" alt="城市猎人 正面" loading="lazy"></a><figcaption>正面</figcaption></figure><figure><a href="images/art_cityhunter-2.webp" data-zoom><img src="images/art_cityhunter-2.webp" width="756" height="520" alt="城市猎人 背面" loading="lazy"></a><figcaption>背面</figcaption></figure></div></div><div class="item"><h3>乱马1/2</h3><div class="pair"><figure><a href="images/art_ranma-1.webp" data-zoom><img src="images/art_ranma-1.webp" width="756" height="520" alt="乱马1/2 正面" loading="lazy"></a><figcaption>正面</figcaption></figure><figure><a href="images/art_ranma-2.webp" data-zoom><img src="images/art_ranma-2.webp" width="756" height="520" alt="乱马1/2 背面" loading="lazy"></a><figcaption>背面</figcaption></figure></div></div>
+    </section>
+    <section id="blank">
+      <h2>3. 空白 Piece</h2>
+      <p class="def">不预置音源、以空白状态提供的 Piece。</p>
+      <p>用户可以放入自己想要的内容，做成专属于自己的 Piece。</p>
+      <div class="item"><h3>小王子</h3><div class="pair"><figure><a href="images/blank_little_prince-1.webp" data-zoom><img src="images/blank_little_prince-1.webp" width="756" height="520" alt="小王子 正面" loading="lazy"></a><figcaption>正面</figcaption></figure><figure><a href="images/blank_little_prince-2.webp" data-zoom><img src="images/blank_little_prince-2.webp" width="756" height="520" alt="小王子 背面" loading="lazy"></a><figcaption>背面</figcaption></figure></div></div><div class="item"><h3>喜鹊与老虎</h3><div class="pair"><figure><a href="images/blank_tiger-1.webp" data-zoom><img src="images/blank_tiger-1.webp" width="756" height="520" alt="喜鹊与老虎 正面" loading="lazy"></a><figcaption>正面</figcaption></figure><figure><a href="images/blank_tiger-2.webp" data-zoom><img src="images/blank_tiger-2.webp" width="756" height="520" alt="喜鹊与老虎 背面" loading="lazy"></a><figcaption>背面</figcaption></figure></div></div><div class="item"><h3>Type A</h3><div class="pair"><figure><a href="images/blank_typeA3-1.webp" data-zoom><img src="images/blank_typeA3-1.webp" width="756" height="520" alt="Type A · 橙色 正面" loading="lazy"></a><figcaption>橙色 · 正面</figcaption></figure><figure><a href="images/blank_typeA3-2.webp" data-zoom><img src="images/blank_typeA3-2.webp" width="756" height="520" alt="Type A · 橙色 背面" loading="lazy"></a><figcaption>橙色 · 背面</figcaption></figure></div><div class="pair"><figure><a href="images/blank_typeA3-3.webp" data-zoom><img src="images/blank_typeA3-3.webp" width="756" height="520" alt="Type A · 粉色 正面" loading="lazy"></a><figcaption>粉色 · 正面</figcaption></figure><figure><a href="images/blank_typeA3-4.webp" data-zoom><img src="images/blank_typeA3-4.webp" width="756" height="520" alt="Type A · 粉色 背面" loading="lazy"></a><figcaption>粉色 · 背面</figcaption></figure></div><div class="pair"><figure><a href="images/blank_typeA3-5.webp" data-zoom><img src="images/blank_typeA3-5.webp" width="756" height="520" alt="Type A · 蓝色 正面" loading="lazy"></a><figcaption>蓝色 · 正面</figcaption></figure><figure><a href="images/blank_typeA3-6.webp" data-zoom><img src="images/blank_typeA3-6.webp" width="756" height="520" alt="Type A · 蓝色 背面" loading="lazy"></a><figcaption>蓝色 · 背面</figcaption></figure></div></div><div class="item"><h3>Type B</h3><div class="pair"><figure><a href="images/blank_typeB3-1.webp" data-zoom><img src="images/blank_typeB3-1.webp" width="756" height="520" alt="Type B · 灰色 正面" loading="lazy"></a><figcaption>灰色 · 正面</figcaption></figure><figure><a href="images/blank_typeB3-2.webp" data-zoom><img src="images/blank_typeB3-2.webp" width="756" height="520" alt="Type B · 灰色 背面" loading="lazy"></a><figcaption>灰色 · 背面</figcaption></figure></div><div class="pair"><figure><a href="images/blank_typeB3-3.webp" data-zoom><img src="images/blank_typeB3-3.webp" width="756" height="520" alt="Type B · 蓝色 正面" loading="lazy"></a><figcaption>蓝色 · 正面</figcaption></figure><figure><a href="images/blank_typeB3-4.webp" data-zoom><img src="images/blank_typeB3-4.webp" width="756" height="520" alt="Type B · 蓝色 背面" loading="lazy"></a><figcaption>蓝色 · 背面</figcaption></figure></div><div class="pair"><figure><a href="images/blank_typeB3-5.webp" data-zoom><img src="images/blank_typeB3-5.webp" width="756" height="520" alt="Type B · 粉色 正面" loading="lazy"></a><figcaption>粉色 · 正面</figcaption></figure><figure><a href="images/blank_typeB3-6.webp" data-zoom><img src="images/blank_typeB3-6.webp" width="756" height="520" alt="Type B · 粉色 背面" loading="lazy"></a><figcaption>粉色 · 背面</figcaption></figure></div></div>
+    </section>
+  </main>
+  <dialog class="zoom" aria-label="放大查看">
+    <form method="dialog"><button type="submit">关闭</button></form>
+    <img alt="">
+  </dialog>
+  <script defer src="../top-button.js?v=lang3"></script>
+  <script defer src="../language-picker.js?v=3"></script>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      initPlayerLanguagePicker('zh');
+      const dialog = document.querySelector('.zoom');
+      const big = dialog.querySelector('img');
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[data-zoom]');
+        if (!link || typeof dialog.showModal !== 'function' || event.metaKey || event.ctrlKey) return;
+        event.preventDefault();
+        big.src = link.href;
+        big.alt = link.querySelector('img').alt;
+        dialog.showModal();
+      });
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    });
+  </script>
+</body>
+</html>

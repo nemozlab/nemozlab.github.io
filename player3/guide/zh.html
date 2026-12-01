@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-Hans" data-nav-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="nemoB 初始设置、放入 Piece、按键操作与状态 LED 说明">
+  <meta name="theme-color" content="#1b2233">
+  <title>nemoB 使用指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/player3/guide/">
+  <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/player3/guide/ja.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/player3/guide/zh.html">
+  <link rel="stylesheet" href="../player-header.css?v=lang3">
+  <link rel="stylesheet" href="guide.css?v=a2o-cassette-piece">
+  <script>
+    document.documentElement.dataset.navLang = 'zh';
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('view') === 'design') {
+      const variant = params.get('type');
+      document.documentElement.classList.add('player-design');
+      document.documentElement.dataset.design = variant === 'artist' ? 'artist' : ['color', 'retro'].includes(variant) ? 'color' : 'basic';
+      const artist = params.get('artist');
+      if (variant === 'artist') {
+        if (artist === 'g-dragon') document.documentElement.dataset.artist = artist;
+        if (artist === 'teenieping' || artist === 'demon-slayer') document.documentElement.dataset.artist = 'teenieping';
+      }
+      document.title = 'nemoB 设计';
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-head">
+    <div class="player-header">
+      <div class="page-heading">
+        <a class="home-link" href="zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+        <nav class="player-nav" aria-label="播放器菜单"><a class="guide-link" href="./zh.html" aria-current="page">使用指南</a><a href="../api/zh.html">API 规则</a><a class="design-link" href="./zh.html?view=design">设计</a><a href="../skin/?lang=zh">外壳</a><a href="../piece/zh.html">Piece</a></nav>
+      </div>
+      <details class="language-picker">
+        <summary aria-label="Language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span class="language-code" aria-hidden="true">ZH</span>
+        </summary>
+        <div class="language-options"><button type="button" data-language="ko" lang="ko" aria-pressed="false" data-href="./">한국어</button><button type="button" data-language="zh" lang="zh-Hans" aria-pressed="true">简体中文</button><button type="button" data-language="ja" lang="ja" aria-pressed="false" data-href="ja.html">日本語</button></div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title" class="page-title">nemoB 使用指南</h1>
+      <nav class="contents section-tabs view-menu" aria-label="目录">
+        <a href="#setup" aria-current="location">使用步骤</a>
+        <a href="#controls">按键操作</a>
+        <a href="#status">LED 与充电</a>
+        <a href="#sounds">提示音</a>
+      </nav>
+      <nav class="design-menu section-tabs view-menu" aria-label="设计类型">
+        <a href="./?view=design" data-design-link="general">普通款</a>
+        <a href="./?view=design&amp;type=artist" data-design-link="artist">艺人款</a>
+      </nav>
+      <div class="design-options general-options" role="group" aria-label="选择普通款设计">
+        <a href="./?view=design">基础款</a>
+        <a href="./?view=design&amp;type=color&amp;edition=pop" data-palette="df3026,df3026,f8f2e9,df3026,221c1b" data-window-art="pop" data-sticker-color="ffffff">波普艺术</a>
+        <a href="./?view=design&amp;type=color&amp;edition=najeon" data-palette="161719,141517,202124,c9d0d7,c9d0d7" data-window-art="najeon" data-sticker-color="202328">螺钿漆器</a>
+        <a href="./?view=design&amp;type=color&amp;edition=kids" data-palette="ffd339,ffd339,ddeeff,399fcb,ef544c" data-window-art="kids" data-sticker-color="fef6df">儿童款</a>
+      </div>
+      <div class="design-options artist-options" role="group" aria-label="选择艺人方案">
+        <button type="button" data-window-art="a2o-soul" aria-pressed="true">A2O SOUL</button>
+        <a class="artist-a2o-link" href="./?view=design&amp;type=artist">A2O SOUL</a>
+        <a data-artist-player="g-dragon" href="./?view=design&amp;type=artist&amp;artist=g-dragon">G-DRAGON LP</a>
+        <a data-artist-player="teenieping" href="./?view=design&amp;type=artist&amp;artist=teenieping">Teenieping 立方体</a>
+      </div>
+      <section id="artist-player-view" class="artist-player-view" hidden>
+        <div class="artist-player-head" hidden>
+          <strong></strong>
+          <button type="button" class="demo-reset" id="artist-player-close">关闭</button>
+        </div>
+        <iframe title="艺人 3D 播放器"></iframe>
+      </section>
+      <div class="demo-views" role="group" aria-label="播放器视角" hidden>
+        <button type="button" data-view="home" data-yaw="45" aria-label="默认角度，右前方45度" aria-pressed="true">默认</button>
+        <button type="button" data-view="right" data-yaw="90" aria-pressed="false">右侧</button>
+        <button type="button" data-view="back-right" data-yaw="135" aria-pressed="false">右后方</button>
+        <button type="button" data-view="back" data-yaw="180" aria-pressed="false" aria-label="背面喇叭">背面</button>
+        <button type="button" data-view="back-left" data-yaw="225" aria-pressed="false">左后方</button>
+        <button type="button" data-view="left" data-yaw="270" aria-pressed="false">左侧</button>
+        <button type="button" data-view="front-left" data-yaw="315" aria-pressed="false">左前方</button>
+        <button type="button" data-view="front" data-yaw="0" aria-pressed="false">正面</button>
+        <button type="button" data-view="top" aria-pressed="false">顶面</button>
+        <button type="button" class="demo-expand" id="demo-expand" aria-haspopup="dialog" hidden>全屏</button>
+      </div>
+      <div class="demo-viewer">
+        <button class="demo-stage" type="button" id="demo-stage" aria-label="打开播放器盖子" disabled>
+          <span class="demo-preview a2o-preview" hidden>
+            <img class="demo-product" src="images/a2o-player-preview.webp" alt="" loading="lazy">
+          </span>
+          <span class="demo-preview" hidden>
+            <img class="demo-product" src="images/cad-home-45.webp" alt="">
+            <img class="demo-loose-card" src="images/card.webp?v=mymy" alt="" hidden>
+          </span>
+          <canvas class="demo-canvas" aria-hidden="true" hidden></canvas>
+        </button>
+        <div class="demo-viewer-toolbar">
+          <div class="demo-actions" role="group" aria-label="播放控制">
+            <button class="demo-reset" type="button" id="demo-reset" aria-label="首页，从头开始" title="从头开始" hidden>
+              <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"/></svg>
+            </button>
+            <button class="demo-reset" type="button" id="demo-auto" aria-label="自动演示" title="自动演示" aria-pressed="false" hidden>AUTO</button>
+            <button class="demo-reset" type="button" data-track-direction="-1" aria-label="上一首" title="上一首" disabled hidden>
+              <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M6 5h2v14H6zm12 0v14L9 12z"/></svg>
+            </button>
+            <button class="demo-reset" type="button" id="demo-playback" aria-label="播放专辑" title="播放专辑" hidden>
+              <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="icon-fill play-icon" d="M7 3.8v16.4L20 12z"/>
+                <path class="icon-fill pause-icon" d="M7 4h3.5v16H7zm6.5 0H17v16h-3.5z"/>
+              </svg>
+            </button>
+            <button class="demo-reset" type="button" data-track-direction="1" aria-label="下一首" title="下一首" disabled hidden>
+              <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg>
+            </button>
+          </div>
+          <div class="demo-step-actions">
+            <button class="demo-reset" type="button" id="demo-piece-toggle" aria-pressed="true" hidden>显示 Piece <span aria-hidden="true">ON</span></button>
+            <button class="primary-link" type="button" id="demo-next" hidden>
+              <span class="step-label">1. 打开盖子</span>
+            </button>
+          </div>
+        </div>
+        <div class="demo-controls">
+          <div class="demo-skin" hidden>
+            <button type="button" id="demo-skin-toggle" aria-pressed="false">拆下外壳</button>
+            <div class="demo-swatches" role="group" aria-label="外壳颜色">
+              <button type="button" data-color="c5cad0" style="--swatch:#f2f2ef" aria-label="白色" aria-pressed="true"></button>
+              <button type="button" data-color="16161a" style="--swatch:#16161a" aria-label="黑色" aria-pressed="false"></button>
+              <button type="button" data-color="4fd8c4" style="--swatch:#4fd8c4" aria-label="NEMOZ 薄荷绿" aria-pressed="false"></button>
+            </div>
+          </div>
+        </div>
+        <p id="demo-instruction" class="demo-instruction" aria-live="polite"></p>
+        <p class="demo-track" aria-live="polite"><span class="guide-track-label">용용 · 새벽 끝의 소나타 remix (feat. 빈첸 (VINXEN), Kimos) · 30秒</span><span class="a2o-track-label">A2O SOUL · SUPERSTAR</span></p>
+      </div>
+      <dialog class="demo-fullscreen" id="demo-fullscreen" aria-labelledby="demo-fullscreen-title">
+        <header class="demo-fullscreen-head">
+          <h2 id="demo-fullscreen-title">nemoB</h2>
+          <button type="button" class="demo-reset" id="demo-fullscreen-close" autofocus>关闭</button>
+        </header>
+      </dialog>
+      <p id="design-unavailable" role="status" hidden>当前环境无法显示 3D 印刷方案。</p>
+      <div class="a2o-piece-preview" role="group" aria-label="A2O SOUL SUPERSTAR Piece 正反面">
+        <img src="images/a2o-superstar-cassette-front.webp?v=flat-screws" width="1418" height="945" alt="A2O SOUL SUPERSTAR Piece 正面" loading="lazy">
+        <img src="images/a2o-superstar-cassette-back.webp?v=flat-screws" width="1418" height="945" alt="A2O SOUL SUPERSTAR Piece 背面" loading="lazy">
+      </div>
+      <audio id="demo-audio" data-src="audio/card-demo.mp3?v=sonata-remix" preload="none"></audio>
+    </section>
+
+
+    <section id="setup" class="guide-section" aria-labelledby="steps-heading">
+      <div class="section-head">
+        <h2 id="steps-heading">使用步骤</h2>
+      </div>
+      <ol class="usage-steps">
+        <li>
+          <div class="step-copy">
+            <h3>首次使用时连接 Wi-Fi</h3>
+            <p><strong>为播放器连接 Wi-Fi</strong></p>
+            <ol class="wifi-steps">
+              <li>打开手机蓝牙，并打开 NEMOZ App。</li>
+              <li>按下播放器右侧的电源键。首次开机会进入 Wi-Fi 设置模式，顶部 LED 呈蓝色慢闪。</li>
+              <li>在 NEMOZ App 中搜索播放器，通过蓝牙（BLE）连接。</li>
+              <li>在 App 的 Wi-Fi 列表中选择路由器的 <strong>2.4GHz 网络</strong>并输入密码。播放器不支持 5GHz Wi-Fi。听到“Wi-Fi 设置成功”的提示即表示连接完成。</li>
+            </ol>
+            <p>将专辑 Piece 或系列 Piece 贴近手机进行登记时，也使用同一个 NEMOZ App。</p>
+          </div>
+          <a class="step-photo power-photo" href="images/cad-right.webp?v=contrast" data-zoom="side" aria-label="放大查看右侧电源键位置">
+            <img src="images/cad-right.webp?v=contrast" alt="右侧下方的电源键" loading="lazy">
+            <span class="power-caption"><span aria-hidden="true">←</span> 电源键</span>
+          </a>
+        </li>
+        <li id="play">
+          <div class="step-copy"><h3>打开前盖</h3><p>将前侧的透明盖子向前打开。盖子最大可打开 35°。</p></div>
+          <a class="step-photo cover-photo" href="images/cad-cover-open.webp?v=rounded-card" data-zoom="cover" aria-label="放大查看透明前盖向前打开的状态">
+            <span class="cover-frame"><img src="images/cad-cover-open.webp?v=rounded-card" alt="透明前盖向前打开的状态" loading="lazy"></span>
+            <span class="cover-caption">透明前盖</span>
+          </a>
+        </li>
+        <li>
+          <div class="step-copy">
+            <h3>登记并收听专辑 Piece、系列 Piece</h3>
+            <p>同一张专辑 Piece 或系列 Piece 可以登记到 NEMOZ App，也可以在 nemoB 上播放。播放器只能播放已加入系列的专辑。</p>
+            <ul class="wifi-steps">
+              <li><strong>登记到 App</strong> · 将 Piece 贴近手机，会弹出 NEMOZ 链接。打开链接，在 App 中完成登记。</li>
+              <li><strong>在播放器上播放</strong> · 将同一张 Piece 放入打开的盖子内侧的 Piece 槽位。</li>
+            </ul>
+          </div>
+          <a class="step-photo card-photo" href="images/cad-card-insert.webp?v=rounded-card" data-zoom aria-label="放大查看将 Piece 放入盖子内侧槽位的样子"><img src="images/cad-card-insert.webp?v=rounded-card" alt="将 Piece 放入盖子内侧槽位的样子" loading="lazy"></a>
+        </li>
+        <li>
+          <div class="step-copy"><h3>关上盖子播放音乐</h3><p>放入 Piece 并完全关上盖子后，已保存的音源会自动播放。打开盖子音乐即停止。首次收听的 Piece 会通过 Wi-Fi 下载音源。</p></div>
+          <a class="step-photo" href="images/cad-front.webp?v=rounded-card" data-zoom aria-label="放大查看放入 Piece 并关上前盖的播放器"><img src="images/cad-front.webp?v=rounded-card" alt="放入 Piece 并关上前盖的播放器" loading="lazy"></a>
+        </li>
+        <li>
+          <div class="step-copy"><h3>用按键和音量滚轮操作</h3><p>使用顶部按键可以切换曲目或暂停播放。转动左侧滚轮可调节音量。</p><a href="#controls">查看按键位置详情</a></div>
+          <a class="step-photo buttons-photo" href="images/cad-top.webp?v=button-icons" data-zoom aria-label="放大查看从左起的上一首、播放/暂停、下一首按键与状态 LED"><img src="images/cad-top.webp?v=button-icons" alt="从左起依次为上一首、播放/暂停、下一首按键与状态 LED" loading="lazy"></a>
+        </li>
+      </ol>
+      <div class="questions">
+        <details>
+          <summary>贴近手机和放入播放器有什么区别？</summary>
+          <p>贴近手机可以将 Piece 登记到 NEMOZ App。要在 nemoB 上听音乐，请将同一张 Piece 放入播放器并关上盖子。音源保存到播放器后，无需手机也能收听。</p>
+        </details>
+        <details>
+          <summary>贴近手机后没有弹出 NEMOZ 链接。</summary>
+          <p>请解锁手机；如果手机有开启 NFC 的设置，请确认已开启。取下卡包或较厚的手机壳，将 Piece 贴在手机背面几秒钟。如果仍然没有弹出链接，请就 Piece 的 NFC 状态咨询客服中心。</p>
+        </details>
+        <details>
+          <summary>更换 Wi-Fi 或连接失败时重新设置</summary>
+          <p>与首次连接时一样，使用右侧的电源键。长按电源键 3 秒即可进入 Wi-Fi 设置模式。</p>
+          <p>蓝色 LED 闪烁时，在 NEMOZ App 中连接播放器，选择 2.4GHz Wi-Fi 并输入密码。如果 5 分钟内未完成设置，设置模式将结束并播放失败提示。</p>
+        </details>
+        <details>
+          <summary>没有网络也能听吗？</summary>
+          <p>只要音源已保存在播放器中，没有 Wi-Fi 也能收听。如果音源尚未保存，请将播放器连接 Wi-Fi。开始下载的时机因 Piece 类型而异。</p>
+        </details>
+        <details>
+          <summary>专辑 Piece 能播放几首歌？</summary>
+          <p>这是与一张专辑对应的 Piece，内置 NFC。放入 Piece 并关上盖子，即可收听该专辑的全部曲目。如果音源尚未保存，在连接 Wi-Fi 的状态下识别专辑 Piece 时，会下载该专辑所属系列（专辑型系列）的全部音源。使用顶部的上一首、下一首按键可以在专辑内切换曲目。</p>
+        </details>
+        <details>
+          <summary>系列 Piece 如何下载和播放？</summary>
+          <p>这种 Piece 可以把按同一主题（如流派、艺人、特定年份、出道纪念日）整理的音乐，以一张 Piece 一首歌的方式收集起来。这样组成的系列称为扭蛋型系列。可以收集某一年发表的歌曲来回顾那一年的音乐，也可以像“BIGBANG 出道 20 周年纪念系列”那样，用歌曲回顾一位艺人的活动。</p>
+          <p><strong>下载</strong>：播放器连接 Wi-Fi 后，即使尚未放入 Piece，也会提前下载扭蛋型系列的全部音源，与已拥有的专辑无关。例如系列由 20 首歌组成，就会下载 20 首。先下载专辑型系列音源，再下载扭蛋型系列音源。</p>
+          <p><strong>播放</strong>：每张 Piece 对应一首要播放的歌。放入 1 号 Piece 并关上盖子只播放 1 号歌曲，想听 2 号歌曲就放入 2 号 Piece。歌曲播放结束后会从头循环播放。音源保存后，没有 Wi-Fi 也能播放。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="controls" class="guide-section" aria-labelledby="controls-heading">
+      <div class="section-head">
+        <h2 id="controls-heading">按键与音量滚轮</h2>
+        <p>播放和音量在播放器本体上操作。</p>
+      </div>
+      <div class="device-map">
+        <div class="control-views">
+          <figure>
+            <figcaption>顶面</figcaption>
+            <div class="top-photo">
+              <img src="images/cad-top.webp?v=button-icons" width="382" height="144" alt="从左起依次为上一首键、播放/暂停键、下一首键、状态 LED" loading="lazy">
+              <span class="button-callout" style="--x:35%;--y:15%" aria-hidden="true"><span class="button-number">1</span></span>
+              <span class="button-callout" style="--x:50%;--y:15%" aria-hidden="true"><span class="button-number">2</span></span>
+              <span class="button-callout" style="--x:66%;--y:15%" aria-hidden="true"><span class="button-number">3</span></span>
+              <span class="button-callout" style="--x:84%;--y:15%" aria-hidden="true"><span class="button-number">4</span></span>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>左侧</figcaption>
+            <div class="side-photo">
+              <img src="images/cad-left.webp?v=contrast" width="144" height="311" alt="左侧的音量滚轮" loading="lazy">
+              <span class="button-callout" style="--x:84%;--y:45%" aria-hidden="true"><span class="button-number">5</span></span>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>右侧</figcaption>
+            <div class="side-photo">
+              <img src="images/cad-right.webp?v=contrast" width="144" height="311" alt="右侧的 USB-C 接口与电源键" loading="lazy">
+              <span class="button-callout" style="--x:84%;--y:26%" aria-hidden="true"><span class="button-number">6</span></span>
+              <span class="button-callout" style="--x:84%;--y:54%" aria-hidden="true"><span class="button-number">7</span></span>
+            </div>
+          </figure>
+        </div>
+        <dl class="top-labels">
+          <div><dt><span class="button-number" aria-hidden="true">1</span>上一首</dt><dd>切换到上一首。</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">2</span>播放/暂停</dt><dd>短按播放或暂停。长按 3 秒开启或关闭随机播放。</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">3</span>下一首</dt><dd>切换到下一首。</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">4</span>状态 LED</dt><dd><a href="#status">查看 LED 各颜色的含义</a></dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">5</span>音量滚轮</dt><dd>转动滚轮调节音量。调到最小即为静音。</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">6</span>USB-C 接口</dt><dd>连接充电线。</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">7</span>电源键</dt><dd>用于开关播放器。</dd></div>
+        </dl>
+      </div>
+      <div class="questions">
+        <details id="shuffle">
+          <summary>开启/关闭随机播放</summary>
+          <p>长按顶部中间的播放/暂停键（2 号）3 秒，伴随提示音开启随机播放。可以打乱顺序收听收录多首歌曲的专辑 Piece。想按顺序收听时，再次长按同一按键 3 秒。</p>
+        </details>
+        <details>
+          <summary>重置播放器</summary>
+          <p>关闭播放器后，同时按住顶部的上一首和下一首键（1 号和 3 号）并开机。重置完成后会响起关机音，播放器随即关闭。</p>
+        </details>
+        <details><summary>取出或更换 Piece 会怎样？</summary><p>取出 Piece 后播放停止。重新放入同一张 Piece 会继续播放，放入其他 Piece 则从头播放。</p></details>
+        <details><summary>在第一首或最后一首时按键会怎样？</summary><p>在第一首时按上一首键会跳到最后一首，在最后一首时按下一首键会跳到第一首。专辑 Piece 在最后一首播放结束后停止播放。</p></details>
+        <details><summary>自动关机的条件是什么？</summary><p>暂停播放超过 5 分钟，或取出 Piece 后超过 5 分钟，播放器会自动关机。以先满足的条件为准。</p></details>
+      </div>
+    </section>
+
+    <section id="status" class="guide-section" aria-labelledby="status-heading">
+      <div class="section-head">
+        <h2 id="status-heading">状态 LED 与充电</h2>
+        <p>通过顶部右侧 LED 的颜色和闪烁可以确认状态。</p>
+      </div>
+      <table class="led-table">
+        <thead><tr><th scope="col">LED 显示</th><th scope="col">播放器状态</th><th scope="col">提示音</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><i class="led green led-fast led-four" aria-hidden="true"></i>绿色快闪 4 次</th><td>开机</td><td><div class="led-sounds"><div><audio controls preload="none" src="audio/01_sfx_power_on.mp3" aria-label="收听开机提示音"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led red led-fast led-four" aria-hidden="true"></i>红色快闪 4 次</th><td>关机</td><td><div class="led-sounds"><div><audio controls preload="none" src="audio/02_sfx_power_off.mp3" aria-label="收听关机提示音"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led red led-fast" aria-hidden="true"></i>红色快闪</th><td>电量 15% 以下</td><td><div class="led-sounds"><div><audio controls preload="none" src="audio/03_sfx_low_battery.mp3" aria-label="收听低电量提示音"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led blue led-slow" aria-hidden="true"></i>蓝色慢闪（每秒 1 次）</th><td>正在连接 App 或设置 Wi-Fi</td><td><div class="led-sounds"><div><span>开始设置 Wi-Fi</span><audio controls preload="none" src="audio/04_voice_wifi_setup_enter.mp3" aria-label="收听开始设置 Wi-Fi 提示音"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led yellow"></i>黄色闪烁</th><td>未连接 Wi-Fi</td><td><div class="led-sounds"><div><span>下载音源需要连接时</span><audio controls preload="none" src="audio/09_voice_wifi_connect_request.mp3" aria-label="收听下载音源需要连接时的提示音"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led white"></i>白色闪烁</th><td>正在下载音源</td><td><div class="led-sounds"><div><span>3 秒后的提示</span><audio controls preload="none" src="audio/10_voice_downloading_1.mp3" aria-label="收听 3 秒后的提示"></audio></div><div><span>30 秒后的提示</span><audio controls preload="none" src="audio/11_voice_downloading_2.mp3" aria-label="收听 30 秒后的提示"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led orange"></i>橙色</th><td>USB-C 充电中</td><td>—</td></tr>
+          <tr><th scope="row"><i class="led green"></i>绿色</th><td>充电完成</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <button type="button" id="led-preview">再看一次 LED 闪烁</button>
+      <script>
+        const ledPreview = document.querySelector('#led-preview');
+        const ledTable = document.querySelector('.led-table');
+        function previewLedPatterns() {
+          ledTable.classList.remove('led-preview-active');
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            ledTable.classList.add('led-preview-active');
+          }));
+        }
+        ledPreview.addEventListener('click', previewLedPatterns);
+        if ('IntersectionObserver' in window) {
+          const ledObserver = new IntersectionObserver((entries, observer) => {
+            if (!entries[0].isIntersecting) return;
+            previewLedPatterns();
+            observer.disconnect();
+          });
+          ledObserver.observe(ledTable);
+        }
+      </script>
+      <p class="fine-print">多种状态同时出现时，按低电量（红）、App 连接/Wi-Fi 设置（蓝）、未连接 Wi-Fi（黄）、正在下载音源（白）的顺序优先显示。</p>
+      <details class="troubleshoot">
+        <summary>放入 Piece 后音乐没有马上播放。</summary>
+        <p>请确认 Piece 已放入 Piece 槽位、盖子已完全关上、音量滚轮不在静音位置。白色 LED 闪烁表示正在下载音源。听到 Wi-Fi 连接提示时，请检查连接状态。</p>
+      </details>
+    </section>
+    <section id="sounds" class="guide-section" aria-labelledby="sounds-heading">
+      <div class="section-head">
+        <h2 id="sounds-heading">语音提示与提示音</h2>
+        <p>可以试听播放器发出的语音提示和提示音。</p>
+      </div>
+      <ol class="sound-list">
+        <li><div><h3>开机 <time class="sound-duration" datetime="PT4.0S">4.0秒</time></h3><p>播放器开机时 · 绿色 LED 快速闪烁 4 次。</p></div><audio controls preload="none" src="audio/01_sfx_power_on.mp3" aria-label="试听开机"></audio></li>
+        <li><div><h3>关机 <time class="sound-duration" datetime="PT3.9S">3.9秒</time></h3><p>关闭播放器或自动关机时 · 伴随关机音，红色 LED 快速闪烁 4 次。</p></div><audio controls preload="none" src="audio/02_sfx_power_off.mp3" aria-label="试听关机"></audio></li>
+        <li><div><h3>电量不足 <time class="sound-duration" datetime="PT3.2S">3.2秒</time></h3><p>电量不足时 · 红色 LED 快速闪烁，低电量提示音每 10 分钟响一次。</p></div><audio controls preload="none" src="audio/03_sfx_low_battery.mp3" aria-label="试听电量不足"></audio></li>
+        <li><div><h3>开始设置 Wi-Fi <time class="sound-duration" datetime="PT12.2S">12.2秒</time></h3><p>播放器进入 Wi-Fi 设置模式时 · 蓝色 LED 每秒闪烁一次。</p><p class="voice-line">“进入 Wi-Fi 设置模式。”</p></div><audio controls preload="none" src="audio/04_voice_wifi_setup_enter.mp3" aria-label="试听开始设置 Wi-Fi"></audio></li>
+        <li><div><h3>Wi-Fi 设置成功 <time class="sound-duration" datetime="PT11.5S">11.5秒</time></h3><p>使用新的 Wi-Fi 设置确认连接成功时</p><p class="voice-line">“Wi-Fi 设置成功。”</p></div><audio controls preload="none" src="audio/05_voice_wifi_setup_success.mp3" aria-label="试听 Wi-Fi 设置成功"></audio></li>
+        <li><div><h3>Wi-Fi 设置失败 <time class="sound-duration" datetime="PT11.7S">11.7秒</time></h3><p>设置过程中 Wi-Fi 连接失败或等待超时时</p><p class="voice-line">“Wi-Fi 设置失败。”</p></div><audio controls preload="none" src="audio/06_voice_wifi_setup_fail.mp3" aria-label="试听 Wi-Fi 设置失败"></audio></li>
+        <li><div><h3>Wi-Fi 连接断开 <time class="sound-duration" datetime="PT2.7S">2.7秒</time></h3><p>下载音源过程中 Wi-Fi 断开时</p></div><audio controls preload="none" src="audio/07_sfx_wifi_disconnected.mp3" aria-label="试听 Wi-Fi 连接断开"></audio></li>
+        <li><div><h3>Wi-Fi 重新连接 <time class="sound-duration" datetime="PT1.8S">1.8秒</time></h3><p>Wi-Fi 重新连接时</p></div><audio controls preload="none" src="audio/08_sfx_wifi_connected.mp3" aria-label="试听 Wi-Fi 重新连接"></audio></li>
+        <li><div><h3>需要连接 Wi-Fi <time class="sound-duration" datetime="PT11.3S">11.3秒</time></h3><p>Piece 的音源尚未保存，且未连接 Wi-Fi 时</p><p class="voice-line">“请连接 Wi-Fi。”</p></div><audio controls preload="none" src="audio/09_voice_wifi_connect_request.mp3" aria-label="试听需要连接 Wi-Fi"></audio></li>
+        <li><div><h3>下载中第一次提示 <time class="sound-duration" datetime="PT8.8S">8.8秒</time></h3><p>在需要下载的状态下放入 Piece 3 秒后</p><p class="voice-line">“正在下载。”</p></div><audio controls preload="none" src="audio/10_voice_downloading_1.mp3" aria-label="试听下载中第一次提示"></audio></li>
+        <li><div><h3>下载中第二次提示 <time class="sound-duration" datetime="PT17.0S">17.0秒</time></h3><p>下载未完成且已过 30 秒时</p><p class="voice-line">“正在下载，请稍候。”</p></div><audio controls preload="none" src="audio/11_voice_downloading_2.mp3" aria-label="试听下载中第二次提示"></audio></li>
+        <li><div><h3>开启随机播放 <time class="sound-duration" datetime="PT1.8S">1.8秒</time></h3><p>长按播放/暂停键 3 秒开启随机播放时</p></div><audio controls preload="none" src="audio/12_sfx_shuffle_mode_enter.mp3" aria-label="试听开启随机播放"></audio></li>
+        <li><div><h3>关闭随机播放 <time class="sound-duration" datetime="PT1.7S">1.7秒</time></h3><p>再次长按播放/暂停键 3 秒关闭随机播放时</p></div><audio controls preload="none" src="audio/13_sfx_shuffle_mode_exit.mp3" aria-label="试听关闭随机播放"></audio></li>
+        <li>
+          <div>
+            <h3>已连接 Wi-Fi <time class="sound-duration" datetime="PT9.6S">9.6秒</time></h3>
+            <p>设置 Wi-Fi 时再次选择了播放器已连接的 Wi-Fi · 代替设置成功提示播放。</p>
+            <p class="voice-line">“已连接 Wi-Fi。”</p>
+            <p>韩语 → 日语 → 英语 → 中文</p>
+          </div>
+          <audio controls preload="none" src="audio/14_voice_wifi_already_connected.mp3" aria-label="试听已连接 Wi-Fi"></audio>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <dialog class="photo-dialog" aria-labelledby="photo-caption">
+    <div class="photo-dialog-head">
+      <h2 id="photo-caption"></h2>
+      <form method="dialog"><button type="submit" aria-label="关闭图片">关闭</button></form>
+    </div>
+    <div class="photo-dialog-visual">
+      <div class="dialog-photo-frame">
+        <img alt="">
+        <span class="power-caption" hidden><span aria-hidden="true">←</span> 电源键</span>
+      </div>
+    </div>
+  </dialog>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script defer src="../language-picker.js?v=3"></script>
+  <script defer src="guide.js?v=lang3"></script>
+  <script defer src="card-demo.js?v=lang3"></script>
+  <script defer src="../top-button.js?v=lang3"></script>
+</body>
+</html>

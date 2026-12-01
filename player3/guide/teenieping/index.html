@@ -32,6 +32,26 @@
       .demo-viewer { --lp-controls-height: 144px; }
     }
   </style>
+  <script>
+    (() => {
+      const lang = location.hash.slice(1);
+      const text = {
+        ja: {title: 'ティニピン キューブ · nemoB デザイン', group: 'キューブの視点', front: '正面', back: '背面', full: '全画面', altFront: 'ティニピン キューブ正面の斜めイメージ', altBack: 'ティニピン キューブ背面の斜めイメージ'},
+        zh: {title: 'Teenieping 立方体 · nemoB 设计', group: '立方体视角', front: '正面', back: '背面', full: '全屏', altFront: 'Teenieping 立方体正面斜视图', altBack: 'Teenieping 立方体背面斜视图'},
+      }[lang];
+      if (!text) return;
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+      document.title = text.title;
+      addEventListener('DOMContentLoaded', () => {
+        document.querySelector('.demo-views').setAttribute('aria-label', text.group);
+        document.querySelector('[data-cube-view="front"]').textContent = text.front;
+        document.querySelector('[data-cube-view="back"]').textContent = text.back;
+        document.querySelector('#cube-expand').textContent = text.full;
+        document.querySelector('[data-photo="front"]').alt = text.altFront;
+        document.querySelector('[data-photo="back"]').alt = text.altBack;
+      });
+    })();
+  </script>
   <script defer src="views.js?v=two-photos"></script>
 </head>
 <body>

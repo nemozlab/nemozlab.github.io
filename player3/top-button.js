@@ -5,8 +5,10 @@
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'top-button';
-  button.setAttribute('aria-label', '맨 위로');
-  button.title = '맨 위로';
+  const lang = (document.documentElement.lang || 'ko').slice(0, 2);
+  const label = {ja: 'ページの先頭へ', zh: '回到顶部'}[lang] || '맨 위로';
+  button.setAttribute('aria-label', label);
+  button.title = label;
   button.textContent = '↑';
   button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   document.body.append(button);

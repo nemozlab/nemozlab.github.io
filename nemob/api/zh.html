@@ -44,7 +44,7 @@
         <a class="home-link" href="../guide/zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="播放器菜单"><a data-nav="player" href="../player/zh.html">播放器</a><a class="guide-link" href="../guide/zh.html">使用指南</a><a class="design-link" href="../design/zh.html">设计</a><a href="../piece/zh.html">Piece</a><a href="../beatblue/zh.html">原创 IP</a></nav>
       </div>
-      <nav class="sub-nav" aria-label="开发文档"><a href="./zh.html" aria-current="page">API 规则</a><a href="../skin/?lang=zh">外壳</a></nav>
+      <nav class="sub-nav" aria-label="开发文档"><a href="./zh.html" aria-current="page">API 规则</a><a href="../skin/?lang=zh" target="_blank" rel="noopener">外壳</a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -82,11 +82,11 @@
       <table>
         <thead><tr><th>类型</th><th>下载</th><th>播放</th></tr></thead>
         <tbody>
-          <tr><td>专辑型系列<br>（专辑 Piece）</td><td>播放器识别 Piece 后，下载该专辑所属系列的全部音源。</td><td>从第一首开始播放。</td></tr>
-          <tr><td>扭蛋型系列<br>（系列 Piece）</td><td>连接 Wi-Fi 后，无论是否拥有专辑，都会提前下载扭蛋型系列的全部音源（约 20 首）。</td><td>每次放入 Piece 只播放该 Piece 的 1 首歌，歌曲结束后从头循环。下载后无需 Wi-Fi 即可播放。</td></tr>
+          <tr><td>专辑型系列<br>（专辑 Piece）</td><td>播放器识别 Piece 后，下载该专辑所属系列的全部音频。</td><td>从第一首开始播放。</td></tr>
+          <tr><td>扭蛋型系列<br>（系列 Piece）</td><td>连接 Wi-Fi 后，无论是否拥有专辑，都会提前下载扭蛋型系列的全部音频（约 20 首）。</td><td>每次放入 Piece 只播放该 Piece 的 1 首歌，歌曲结束后从头循环。下载后无需 Wi-Fi 即可播放。</td></tr>
         </tbody>
       </table>
-      <p>下载时，专辑型系列音源优先于扭蛋型系列音源。</p>
+      <p>下载时，专辑型系列音频优先于扭蛋型系列音频。</p>
     </section>
 
     <section id="flow">
@@ -94,9 +94,9 @@
       <ol class="flow">
         <li>读取 Piece 的 NFC。</li>
         <li>从 URL 中提取 <code>album_no</code>。</li>
-        <li>若专辑已下载，立即播放已保存的音源。重新放入同一张 Piece 时从暂停处继续播放，放入其他 Piece 时从第一首开始播放。</li>
-        <li>若专辑尚未下载，检查 Wi-Fi 连接。已连接时依次执行“正在下载”提示 → 调用音源信息 API → 下载 → 播放。未连接时播放“请连接 Wi-Fi”提示。</li>
-        <li>尚未下载的专辑需连接 Wi-Fi 下载后才能播放。已下载的音源无需 Wi-Fi 即可播放。</li>
+        <li>若专辑已下载，立即播放已保存的音频。重新放入同一张 Piece 时从暂停处继续播放，放入其他 Piece 时从第一首开始播放。</li>
+        <li>若专辑尚未下载，检查 Wi-Fi 连接。已连接时依次执行“正在下载”提示 → 调用音频信息 API → 下载 → 播放。未连接时播放“请连接 Wi-Fi”提示。</li>
+        <li>尚未下载的专辑需连接 Wi-Fi 下载后才能播放。已下载的音频无需 Wi-Fi 即可播放。</li>
       </ol>
     </section>
 

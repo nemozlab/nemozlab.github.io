@@ -382,21 +382,32 @@ html[data-artist-fullscreen] .artist-player-view iframe { flex: 1; min-height: 0
 .player-design .design-options button:disabled { opacity: .5; cursor: default; }
 .player-design .design-note { display: block; color: var(--muted); font-size: 13px; margin: 12px 0 20px; }
 
+.led-th { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 #led-preview {
-  margin-block: 10px 0;
-  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 3px 9px 3px 5px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 999px;
   background: var(--white);
-  color: inherit;
-  font: inherit;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
   cursor: pointer;
 }
+.led-switch-track { position: relative; width: 26px; height: 14px; border-radius: 999px; background: #cfd5dc; transition: background .15s; }
+.led-switch-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; transition: transform .15s; }
+#led-preview[aria-checked="true"] { border-color: var(--green); color: var(--green); }
+#led-preview[aria-checked="true"] .led-switch-track { background: var(--green); }
+#led-preview[aria-checked="true"] .led-switch-track::after { transform: translateX(12px); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .led-preview-active .led-fast { animation: led-pulse 500ms steps(1, end) 8; }
-  .led-preview-active .led-slow { animation: led-pulse 1s steps(1, end) 4; }
-  .led-preview-active .led-four { animation-iteration-count: 4; }
+  .led-loop .led-fast { animation: led-pulse 500ms steps(1, end) infinite; }
+  .led-loop .led-slow { animation: led-pulse 1s steps(1, end) infinite; }
 }
 
 @keyframes led-pulse {
@@ -413,6 +424,6 @@ html[data-artist-fullscreen] .artist-player-view iframe { flex: 1; min-height: 0
 .player-design:not([data-design="artist"]) .general-options,
 .player-design[data-design="artist"] .artist-options { display: flex; flex-wrap: wrap; gap: 8px; }
 .player-design[data-design="color"] .design-note { display: none; }
-.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start;border-top:0}
+.faq-grid{display:grid;grid-template-columns:1fr;gap:0 32px;align-items:start;border-top:0}
 .faq-grid .faq-group{font-size:15px;font-weight:700;color:#222;margin:20px 0 0;padding-bottom:10px;border-bottom:2px solid #222}
 @media(max-width:720px){.faq-grid{grid-template-columns:1fr}}

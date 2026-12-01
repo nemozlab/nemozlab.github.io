@@ -44,7 +44,7 @@
         <a class="home-link" href="../guide/ja.html" aria-label="ホーム" title="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="../player/ja.html">プレーヤー</a><a class="guide-link" href="../guide/ja.html">使い方</a><a class="design-link" href="../design/ja.html">デザイン</a><a href="../piece/ja.html">ピース</a><a href="../beatblue/ja.html">オリジナルIP</a></nav>
       </div>
-      <nav class="sub-nav" aria-label="開発資料"><a href="./ja.html" aria-current="page">API仕様</a><a href="../skin/?lang=ja">スキン</a></nav>
+      <nav class="sub-nav" aria-label="開発資料"><a href="./ja.html" aria-current="page">API仕様</a><a href="../skin/?lang=ja" target="_blank" rel="noopener">スキン</a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -82,11 +82,11 @@
       <table>
         <thead><tr><th>種類</th><th>ダウンロード</th><th>再生</th></tr></thead>
         <tbody>
-          <tr><td>アルバム型シリーズ<br>（アルバムピース）</td><td>プレーヤーがピースを認識すると、そのアルバムが属するシリーズの音源をすべてダウンロードする。</td><td>1曲目から再生する。</td></tr>
-          <tr><td>ガチャ型シリーズ<br>（シリーズピース）</td><td>Wi-Fiに接続されると、アルバムの所有に関係なく、ガチャ型シリーズの音源（約20曲）をすべて事前にダウンロードする。</td><td>ピースを入れるたびにそのピースの1曲だけを再生し、曲が終わると最初から繰り返す。ダウンロード後はWi-Fiなしで再生できる。</td></tr>
+          <tr><td>アルバム型シリーズ<br>（アルバムピース）</td><td>プレーヤーがピースを認識すると、そのアルバムが属するシリーズのオーディオをすべてダウンロードする。</td><td>1曲目から再生する。</td></tr>
+          <tr><td>ガチャ型シリーズ<br>（シリーズピース）</td><td>Wi-Fiに接続されると、アルバムの所有に関係なく、ガチャ型シリーズのオーディオ（約20曲）をすべて事前にダウンロードする。</td><td>ピースを入れるたびにそのピースの1曲だけを再生し、曲が終わると最初から繰り返す。ダウンロード後はWi-Fiなしで再生できる。</td></tr>
         </tbody>
       </table>
-      <p>ダウンロード時は、アルバム型シリーズの音源をガチャ型シリーズの音源より先にダウンロードする。</p>
+      <p>ダウンロード時は、アルバム型シリーズのオーディオをガチャ型シリーズのオーディオより先にダウンロードする。</p>
     </section>
 
     <section id="flow">
@@ -94,9 +94,9 @@
       <ol class="flow">
         <li>ピースのNFCを読み取る。</li>
         <li>URLから<code>album_no</code>を取り出す。</li>
-        <li>ダウンロード済みのアルバムなら、保存された音源をすぐに再生する。同じピースを入れ直すと止まったところから続けて再生し、別のピースを入れると1曲目から再生する。</li>
-        <li>未ダウンロードのアルバムなら、Wi-Fi接続を確認する。接続されていれば「ダウンロード中」の案内 → 音源情報APIの呼び出し → ダウンロード → 再生の順に進む。接続されていなければ「Wi-Fiに接続してください」と案内する。</li>
-        <li>まだダウンロードしていないアルバムは、Wi-Fiに接続してダウンロードした後に再生できる。ダウンロード済みの音源はWi-Fiなしで再生できる。</li>
+        <li>ダウンロード済みのアルバムなら、保存されたオーディオをすぐに再生する。同じピースを入れ直すと止まったところから続けて再生し、別のピースを入れると1曲目から再生する。</li>
+        <li>未ダウンロードのアルバムなら、Wi-Fi接続を確認する。接続されていれば「ダウンロード中」の案内 → オーディオ情報APIの呼び出し → ダウンロード → 再生の順に進む。接続されていなければ「Wi-Fiに接続してください」と案内する。</li>
+        <li>まだダウンロードしていないアルバムは、Wi-Fiに接続してダウンロードした後に再生できる。ダウンロード済みのオーディオはWi-Fiなしで再生できる。</li>
       </ol>
     </section>
 

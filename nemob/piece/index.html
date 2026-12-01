@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1b2233">
   <title>NEMOB 피스</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../player-header.css?v=site1">
+  <link rel="stylesheet" href="../player-header.css?v=tabs1">
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/piece/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/piece/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/piece/zh.html">
@@ -59,7 +59,7 @@
       if (preferredLanguage === 'ja' || preferredLanguage === 'zh') location.replace(preferredLanguage + '.html' + location.search + location.hash);
     } catch {}
   </script>
-  <link rel="stylesheet" href="../site.css?v=1">
+  <link rel="stylesheet" href="../site.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -77,11 +77,12 @@
         <div class="language-options"><button type="button" data-language="ko" lang="ko" aria-pressed="true">한국어</button><button type="button" data-language="zh" lang="zh-Hans" aria-pressed="false" data-href="./zh.html">简体中文</button><button type="button" data-language="ja" lang="ja" aria-pressed="false" data-href="./ja.html">日本語</button></div>
       </details>
     </div>
+  
+    <nav class="contents section-tabs view-menu" aria-label="목차"><a href="#overview" aria-current="location">피스 개요</a><a href="#album">앨범 피스</a><a href="#art">아트 피스</a><a href="#blank">공피스</a><a href="#example">피스 예시</a></nav>
   </header>
 
   <main id="main">
     <h1 class="page-title">NEMOB 피스</h1>
-    <nav class="contents section-tabs view-menu" aria-label="목차"><a href="#overview" aria-current="location">피스 개요</a><a href="#album">앨범 피스</a><a href="#art">아트 피스</a><a href="#blank">공피스</a><a href="#example">피스 예시</a></nav>
     <section id="overview">
       <h2>1. 피스 개요</h2>
       <p class="def">피스는 NEMOB에 넣어 음악을 재생하는 실물 매체예요. 피스 안에 NFC가 들어 있어 플레이어와 NEMOZ 앱이 피스를 알아봐요. 피스는 앨범 피스, 아트 피스, 공피스 3종류예요.</p>
@@ -137,7 +138,7 @@
     <form method="dialog"><button type="submit" aria-label="닫기" title="닫기">✕</button></form>
     <img alt="">
   </dialog>
-  <script defer src="../top-button.js?v=lang3"></script>
+  <script defer src="../top-button.js?v=pos1"></script>
   <script defer src="../language-picker.js?v=3"></script>
   <script defer src="../zoom-viewer.js?v=1"></script>
   <script>

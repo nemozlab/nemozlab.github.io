@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/guide/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/guide/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/guide/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=site1">
+  <link rel="stylesheet" href="../player-header.css?v=tabs1">
   <link rel="stylesheet" href="guide.css?v=height3">
   <script>
     document.documentElement.dataset.navLang = 'zh';
@@ -31,7 +31,7 @@
       document.title = 'NEMOB 设计';
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=1">
+  <link rel="stylesheet" href="../site.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -49,21 +49,22 @@
         <div class="language-options"><button type="button" data-language="ko" lang="ko" aria-pressed="false" data-href="./">한국어</button><button type="button" data-language="zh" lang="zh-Hans" aria-pressed="true">简体中文</button><button type="button" data-language="ja" lang="ja" aria-pressed="false" data-href="ja.html">日本語</button></div>
       </details>
     </div>
-  </header>
-
-  <main id="main" class="shell">
-    <section class="hero" aria-labelledby="title">
-      <h1 id="title" class="page-title">NEMOB 使用指南</h1>
-      <nav class="contents section-tabs view-menu" aria-label="目录">
+  
+    <nav class="contents section-tabs view-menu" aria-label="目录">
         <a href="#setup" aria-current="location">使用步骤</a>
         <a href="#controls">按键操作</a>
         <a href="#status">LED 与充电</a>
         <a href="#sounds">提示音</a>
       </nav>
-      <nav class="design-menu section-tabs view-menu" aria-label="设计类型">
+    <nav class="design-menu section-tabs view-menu" aria-label="设计类型">
         <a href="./?view=design" data-design-link="general">普通款</a>
         <a href="./?view=design&amp;type=artist" data-design-link="artist">艺人款</a>
       </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title" class="page-title">NEMOB 使用指南</h1>
       <div class="design-options general-options" role="group" aria-label="选择普通款设计">
         <a href="./?view=design">基础款</a>
         <a href="./?view=design&amp;type=color&amp;edition=pop" data-palette="df3026,df3026,f8f2e9,df3026,221c1b" data-window-art="pop" data-sticker-color="ffffff">波普艺术</a>
@@ -143,7 +144,7 @@
           </div>
         </div>
         <p id="demo-instruction" class="demo-instruction" aria-live="polite"></p>
-        <p class="demo-track" aria-live="polite"><span class="guide-track-label">용용 · 새벽 끝의 소나타 remix (feat. 빈첸 (VINXEN), Kimos) · 30秒</span><span class="a2o-track-label">A2O SOUL · SUPERSTAR</span></p>
+        <p class="demo-track" aria-live="polite"><span class="guide-track-label">용용 · 새벽 끝의 소나타 remix (feat. 빈첸 (VINXEN), Kimos) · 30秒</span><span class="a2o-track-label">A2O SOUL · SUPERSTAR · 30秒</span></p>
       </div>
       <dialog class="demo-fullscreen" id="demo-fullscreen" aria-labelledby="demo-fullscreen-title">
         <header class="demo-fullscreen-head">
@@ -387,7 +388,7 @@
   <script defer src="../language-picker.js?v=3"></script>
   <script defer src="../zoom-viewer.js?v=1"></script>
   <script defer src="guide.js?v=zoom1"></script>
-  <script defer src="card-demo.js?v=height3"></script>
-  <script defer src="../top-button.js?v=lang3"></script>
+  <script defer src="card-demo.js?v=a2o1"></script>
+  <script defer src="../top-button.js?v=pos1"></script>
 </body>
 </html>

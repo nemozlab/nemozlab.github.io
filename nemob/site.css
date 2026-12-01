@@ -25,3 +25,7 @@ main table tbody th { font-weight: 600; }
 main table tr:last-child > * { border-bottom: 0; }
 main table thead tr:last-child > * { border-bottom: 1px solid var(--site-line); }
 @media (max-width: 600px) { main table :is(th, td) { padding: 8px 10px; } }
+
+/* 고정 헤더(1뎁스+2뎁스) 아래로 앵커 위치 맞춤 */
+#main, main [id] { scroll-margin-top: 112px; }
+@media (max-width: 730px) { #main, main [id] { scroll-margin-top: 12px; } }

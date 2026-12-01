@@ -115,7 +115,9 @@
   const audio = document.querySelector('#demo-audio');
   const trackLabel = document.querySelector('.guide-track-label');
   const trackControls = document.querySelectorAll('[data-track-direction]');
-  const tracks = a2oMode ? [] : [
+  const tracks = a2oMode ? [
+    {src: 'audio/a2o-superstar-demo.mp3', label: 'A2O SOUL · SUPERSTAR · ' + l10n('30초', '30秒', '30秒')},
+  ] : [
     {src: audio.dataset.src, label: trackLabel.textContent},
     {src: 'audio/yongyong-panorama-demo.mp3', label: '용용 · 소녀의 파노라마 (feat. 기욱 (ONEWE)) · ' + l10n('30초', '30秒', '30秒')},
     {src: 'audio/yongyong-monday-demo.mp3', label: '용용 · 월요병 · ' + l10n('30초', '30秒', '30秒')},

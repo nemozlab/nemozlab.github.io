@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/api/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/api/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/api/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=site1">
+  <link rel="stylesheet" href="../player-header.css?v=tabs1">
   <style>
     :root{--fg:#444;--muted:#666;--line:#ddd;--paper:#fff;--nav-bg:#f3f5f9;--nav-fg:#1b2233;--nav-muted:#5d667a;--nav-line:#d9deea;color-scheme:light}
     *{box-sizing:border-box}
@@ -38,7 +38,7 @@
       if (preferredLanguage === 'ja' || preferredLanguage === 'zh') location.replace(preferredLanguage + '.html' + location.search + location.hash);
     } catch {}
   </script>
-  <link rel="stylesheet" href="../site.css?v=1">
+  <link rel="stylesheet" href="../site.css?v=2">
 </head>
 <body>
   <header class="site-head">
@@ -55,11 +55,12 @@
         <div class="language-options"><button type="button" data-language="ko" lang="ko" aria-pressed="true">한국어</button><button type="button" data-language="zh" lang="zh-Hans" aria-pressed="false" data-href="zh.html">简体中文</button><button type="button" data-language="ja" lang="ja" aria-pressed="false" data-href="ja.html">日本語</button></div>
       </details>
     </div>
+  
+    <nav class="contents section-tabs view-menu" aria-label="목차"><a href="#structure" aria-current="location">구조</a><a href="#playback">재생 방식</a><a href="#flow">인식 흐름</a></nav>
   </header>
 
   <main>
     <h1 class="page-title">NEMOB API 규칙</h1>
-    <nav class="contents section-tabs view-menu" aria-label="목차"><a href="#structure" aria-current="location">구조</a><a href="#playback">재생 방식</a><a href="#flow">인식 흐름</a></nav>
     <p class="lead">앨범·시리즈 구조, 재생 방식, NFC 인식 흐름과 피스 URL 규칙</p>
 
     <section id="structure">
@@ -103,7 +104,7 @@
     </section>
 
   </main>
-  <script defer src="../top-button.js?v=lang3"></script>
+  <script defer src="../top-button.js?v=pos1"></script>
   <script defer src="../language-picker.js?v=3"></script>
   <script>
     addEventListener('DOMContentLoaded', () => {

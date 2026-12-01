@@ -138,7 +138,7 @@ html { scrollbar-gutter: stable; }
 :root:is([lang="ja"], [lang^="zh"]) body, :root:is([lang="ja"], [lang^="zh"]) body * { word-break: normal !important; line-break: strict; }
 @media (max-width: 520px) {
   .player-header .player-nav { flex-wrap: wrap; row-gap: 2px; }
-  .player-header .player-nav > a { flex: 1 0 30%; min-height: 34px; white-space: nowrap; }
+  .player-header .player-nav > a { flex: 1 0 22%; min-height: 34px; white-space: nowrap; }
 }
 
 /* 2뎁스 탭: 상단 메뉴 바로 아래 줄, 헤더와 한 덩어리 */

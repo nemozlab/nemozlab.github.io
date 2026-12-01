@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja" data-nav-lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NEMOB プレーヤーの概要、構成と仕様、実物写真">
+  <meta name="theme-color" content="#1b2233">
+  <title>NEMOB プレーヤー</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../player-header.css?v=nav7">
+  <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/player/">
+  <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/player/ja.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/player/zh.html">
+  <style>
+    :root{--fg:#444;--muted:#666;--line:#ddd;--paper:#fff;--nav-bg:#f3f5f9;--nav-fg:#1b2233;--nav-muted:#5d667a;--nav-line:#d9deea;color-scheme:light}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--fg);font-family:Pretendard,"Noto Sans KR","Noto Sans JP","Noto Sans SC",system-ui,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+    :root:lang(ja) body,:root:lang(zh-Hans) body{word-break:normal;line-break:strict}
+    .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;padding:6px 10px}
+    main{width:min(960px,calc(100% - 64px));margin:var(--player-intro-space) auto 0;padding-bottom:64px}
+    @media(max-width:730px){main{width:calc(100% - 20px)}}
+    .lead{margin:16px 0 32px}
+    section{scroll-margin-top:72px}
+    section{border-top:1px solid var(--line);padding:28px 0 8px}
+    h2{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 12px}
+    h3{font-size:17px;font-weight:600;margin:0 0 10px}
+    .def{font-weight:600;margin:0 0 4px}
+    section>p{margin:0 0 4px}
+    .item{margin:24px 0 8px}
+    .pair{--m:min(220px,27vw);display:flex;align-items:flex-end;gap:16px;margin:0 0 16px}
+    .pair figure{flex:none;width:var(--m)}
+    .pair figure.mounted{width:var(--m)}
+    .pair figure:not(.mounted) img{margin-bottom:calc(var(--m) * .18)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px;margin:0 0 20px}
+    .grid figcaption{font-size:12px;line-height:1.4}
+    .scroll{overflow-x:auto;margin:12px 0}
+    .cmp{width:100%}
+    @media(max-width:600px){.cmp{font-size:14px}.cmp tbody th{width:auto;white-space:normal}}
+    .cmp tbody th{width:7.5em;white-space:nowrap}
+    .kinds{margin:6px 0 0;padding-left:1.3em}
+    .kinds li{margin:4px 0}
+    h4{font-size:15px;font-weight:600;margin:22px 0 10px;color:#222}
+    figure{margin:0}
+    figure a{display:block;cursor:zoom-in}
+    figure img{display:block;width:100%;height:auto}
+    .mounted img{width:100%}
+    figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+    @media(max-width:520px){.pair{gap:6px}figcaption{font-size:11px}}
+    .zoom{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#000e;overflow:hidden;touch-action:none}
+    .zoom::backdrop{background:#000e}
+    .zoom img{position:absolute;left:50%;top:50%;max-width:none;max-height:none;height:auto;border-radius:8px;transform-origin:center;cursor:grab;user-select:none;-webkit-user-drag:none}
+    .zoom img.drag{cursor:grabbing}
+    .zoom form{position:absolute;top:12px;right:12px;z-index:1;margin:0}
+    .zoom button{width:44px;height:44px;padding:0;font:300 30px/44px sans-serif;color:#fff;text-shadow:0 0 6px #000;background:transparent;border:0;cursor:pointer}
+    .hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:20px 0 8px}
+    .hero figure{background:#f4f5f6;border-radius:12px;padding:16px}
+    .hero img{aspect-ratio:1;object-fit:contain}
+    .flow{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 10px;padding:0;list-style:none;counter-reset:f}
+    .flow li{counter-increment:f;display:flex;align-items:center;gap:8px;font-weight:600}
+    .flow li::before{content:counter(f);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--site-mist,#e8f9f9);color:var(--site-accent,#08777a);font-size:13px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:0 0 20px}
+    .gallery figure{background:#f4f5f6;border-radius:10px;padding:10px}
+    .gallery img{aspect-ratio:1;object-fit:contain}
+    table tbody th{white-space:nowrap}
+    @media(max-width:520px){.gallery{grid-template-columns:repeat(2,1fr);gap:8px}.hero{gap:8px}.hero figure{padding:8px}table tbody th{white-space:normal}}
+  </style>
+  <link rel="stylesheet" href="../site.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+  <header class="site-head">
+    <div class="player-header">
+      <div class="page-heading">
+        <a class="home-link" href="../guide/ja.html" aria-label="ホーム" title="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+        <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="./ja.html" aria-current="page">プレーヤー</a><a class="guide-link" href="../guide/ja.html">使い方</a><a href="../api/ja.html">API仕様</a><a class="design-link" href="../guide/ja.html?view=design">デザイン</a><a href="../piece/ja.html">ピース</a><a href="../beatblue/ja.html">ビートブルー</a><a href="../skin/?lang=ja">スキン</a></nav>
+      </div>
+      <details class="language-picker">
+        <summary aria-label="Language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span class="language-code" aria-hidden="true">JA</span>
+        </summary>
+        <div class="language-options"><button type="button" data-language="ko" lang="ko" aria-pressed="false" data-href="./">한국어</button><button type="button" data-language="zh" lang="zh-Hans" aria-pressed="false" data-href="./zh.html">简体中文</button><button type="button" data-language="ja" lang="ja" aria-pressed="true">日本語</button></div>
+      </details>
+    </div>
+  
+    <nav class="contents section-tabs view-menu" aria-label="目次"><a href="#overview" aria-current="location">プレーヤー概要</a><a href="#spec">構成と仕様</a><a href="#photos">実物写真</a></nav>
+  </header>
+
+  <main id="main">
+    <h1 class="page-title">NEMOB プレーヤー</h1>
+    <section id="overview">
+      <h2>1. プレーヤー概要</h2>
+      <p class="def">NEMOBは、ピースを入れるとピースに収録された音楽をすぐに再生する、手のひらサイズのコレクタブル・ミュージックプレーヤーです。</p>
+      <p>透明な前面カバーからピースのデザインがそのまま見えるので、再生しないときはディスプレイグッズとして飾れます。</p>
+      <p>ピースを差し替える方式なので、アルバムやシリーズを集められる新しいフィジカル音源フォーマットです。</p>
+      <div class="hero"><figure><a href="photos/IMG_0213.webp" data-zoom><img src="photos/IMG_0213-s.webp" width="480" height="640" alt="カバーを閉じた状態" loading="lazy"></a><figcaption>カバーを閉じた状態</figcaption></figure><figure><a href="photos/IMG_0224.webp" data-zoom><img src="photos/IMG_0224-s.webp" width="546" height="640" alt="カバーを開けた状態" loading="lazy"></a><figcaption>カバーを開けた状態</figcaption></figure></div>
+      <div class="item"><h3>使い方の流れ</h3><ol class="flow"><li>カバーを開ける</li><li>ピースを入れる</li><li>すぐに再生</li></ol><p>電源、Wi-Fi接続、ボタン操作は<a href="../guide/ja.html">使い方</a>で詳しく説明しています。</p></div>
+      <div class="item"><h3>ピースとNEMOZアプリ</h3><p>ピースはネモアルバムと同じNFC規格なので、NEMOZアプリにもそのまま登録できます。ピースの種類と再生方式は<a href="../piece/ja.html">ピース概要</a>をご覧ください。</p></div>
+    </section>
+    <section id="spec">
+      <h2>2. 構成と仕様</h2>
+      <div class="item"><h3>構成</h3><div class="scroll"><table><thead><tr><th>構成</th><th>位置</th><th>説明</th></tr></thead><tbody><tr><th>ボタン3個</th><td>上面</td><td>前へ・再生/一時停止・次へ。再生/一時停止ボタンを長押しするとランダム再生のオン・オフを切り替えます。</td></tr><tr><th>ステータスLED</th><td>上面右</td><td>充電、ダウンロード、バッテリーの状態を色で知らせます。</td></tr><tr><th>音量ホイール</th><td>左側面</td><td>ホイールを回して音量を調整します。一番下まで回すとミュートになります。</td></tr><tr><th>USB-Cポート</th><td>右側面上</td><td>充電ケーブルを接続します。</td></tr><tr><th>電源ボタン</th><td>右側面下</td><td>プレーヤーの電源を入れたり切ったりします。</td></tr><tr><th>透明前面カバー</th><td>前面</td><td>35°まで開きます。カバーを開けてピースを入れたり差し替えたりします。閉じるとピースのデザインがそのまま見えます。</td></tr><tr><th>スピーカー</th><td>背面</td><td>Ø32 mm、2Wのスピーカーを内蔵しています。</td></tr></tbody></table></div></div>
+      <div class="item"><h3>主な機能</h3><div class="scroll"><table><thead><tr><th>機能</th><th>説明</th></tr></thead><tbody><tr><th>入れると再生</th><td>ピース1枚に複数の曲を収録できます。同じピースを入れ直すと続きから再生されます。</td></tr><tr><th>3ボタン操作</th><td>前へ / 再生・一時停止 / 次へ。長押しでランダム再生</td></tr><tr><th>音量ホイール</th><td>側面のホイールで調整、一番下まで回すとミュート</td></tr><tr><th>ステータスLED</th><td>充電中 オレンジ・充電完了 緑・バッテリー低下 赤・ダウンロード 白</td></tr><tr><th>透明前面カバー</th><td>ピースのデザインがそのまま見えるディスプレイ型</td></tr><tr><th>充電・Wi-Fi</th><td>USB-C充電・最初に一度Wi-Fi接続・ワイヤレスアップデート</td></tr></tbody></table></div></div>
+      <div class="item"><h3>製品仕様</h3><div class="scroll"><table><thead><tr><th>項目</th><th>仕様</th></tr></thead><tbody><tr><th>サイズ</th><td>65.01 × 52.02 × 22.07 mm(スピーカーを含む厚さ 23.67 mm)、手のひらサイズ</td></tr><tr><th>ストレージ</th><td>8GB内蔵・約1,000曲・オフライン再生</td></tr><tr><th>バッテリー</th><td>600 mAh リチウムポリマー・連続再生 約4時間・USB-C充電</td></tr><tr><th>スピーカー</th><td>Ø32 mm・2W内蔵</td></tr><tr><th>接続</th><td>Wi-Fi 2.4GHz・Bluetooth(BLE、NEMOZアプリ接続用)</td></tr><tr><th>ピース規格</th><td>60 × 40 mm・厚さ 0.8~1.5 mm</td></tr></tbody></table></div></div>
+    </section>
+    <section id="photos">
+      <h2>3. 実物写真</h2>
+      <p class="def">塗装を終えたNEMOBの実物写真です。写真をクリックすると拡大して見られます。</p>
+      <div class="item"><h3>カバーを閉じた状態</h3><div class="gallery"><figure><a href="photos/IMG_0211.webp" data-zoom><img src="photos/IMG_0211-s.webp" width="640" height="581" alt="NEMOB 実物写真, カバーを閉じた状態 1" loading="lazy"></a></figure><figure><a href="photos/IMG_0212.webp" data-zoom><img src="photos/IMG_0212-s.webp" width="640" height="577" alt="NEMOB 実物写真, カバーを閉じた状態 2" loading="lazy"></a></figure><figure><a href="photos/IMG_0213.webp" data-zoom><img src="photos/IMG_0213-s.webp" width="480" height="640" alt="NEMOB 実物写真, カバーを閉じた状態 3" loading="lazy"></a></figure><figure><a href="photos/IMG_0214.webp" data-zoom><img src="photos/IMG_0214-s.webp" width="480" height="640" alt="NEMOB 実物写真, カバーを閉じた状態 4" loading="lazy"></a></figure><figure><a href="photos/IMG_0215.webp" data-zoom><img src="photos/IMG_0215-s.webp" width="640" height="625" alt="NEMOB 実物写真, カバーを閉じた状態 5" loading="lazy"></a></figure><figure><a href="photos/IMG_0216.webp" data-zoom><img src="photos/IMG_0216-s.webp" width="640" height="480" alt="NEMOB 実物写真, カバーを閉じた状態 6" loading="lazy"></a></figure><figure><a href="photos/IMG_0217.webp" data-zoom><img src="photos/IMG_0217-s.webp" width="640" height="480" alt="NEMOB 実物写真, カバーを閉じた状態 7" loading="lazy"></a></figure><figure><a href="photos/IMG_0218.webp" data-zoom><img src="photos/IMG_0218-s.webp" width="640" height="480" alt="NEMOB 実物写真, カバーを閉じた状態 8" loading="lazy"></a></figure><figure><a href="photos/IMG_0219.webp" data-zoom><img src="photos/IMG_0219-s.webp" width="480" height="640" alt="NEMOB 実物写真, カバーを閉じた状態 9" loading="lazy"></a></figure><figure><a href="photos/IMG_0220.webp" data-zoom><img src="photos/IMG_0220-s.webp" width="480" height="640" alt="NEMOB 実物写真, カバーを閉じた状態 10" loading="lazy"></a></figure></div></div>
+      <div class="item"><h3>カバーを開けた状態</h3><div class="gallery"><figure><a href="photos/IMG_0221.webp" data-zoom><img src="photos/IMG_0221-s.webp" width="480" height="640" alt="NEMOB 実物写真, カバーを開けた状態 1" loading="lazy"></a></figure><figure><a href="photos/IMG_0222.webp" data-zoom><img src="photos/IMG_0222-s.webp" width="640" height="582" alt="NEMOB 実物写真, カバーを開けた状態 2" loading="lazy"></a></figure><figure><a href="photos/IMG_0223.webp" data-zoom><img src="photos/IMG_0223-s.webp" width="480" height="640" alt="NEMOB 実物写真, カバーを開けた状態 3" loading="lazy"></a></figure><figure><a href="photos/IMG_0224.webp" data-zoom><img src="photos/IMG_0224-s.webp" width="546" height="640" alt="NEMOB 実物写真, カバーを開けた状態 4" loading="lazy"></a></figure><figure><a href="photos/IMG_0225.webp" data-zoom><img src="photos/IMG_0225-s.webp" width="480" height="640" alt="NEMOB 実物写真, カバーを開けた状態 5" loading="lazy"></a></figure><figure><a href="photos/IMG_0226.webp" data-zoom><img src="photos/IMG_0226-s.webp" width="640" height="577" alt="NEMOB 実物写真, カバーを開けた状態 6" loading="lazy"></a></figure><figure><a href="photos/IMG_0227.webp" data-zoom><img src="photos/IMG_0227-s.webp" width="640" height="480" alt="NEMOB 実物写真, カバーを開けた状態 7" loading="lazy"></a></figure><figure><a href="photos/IMG_0228.webp" data-zoom><img src="photos/IMG_0228-s.webp" width="640" height="595" alt="NEMOB 実物写真, カバーを開けた状態 8" loading="lazy"></a></figure><figure><a href="photos/IMG_0229.webp" data-zoom><img src="photos/IMG_0229-s.webp" width="480" height="640" alt="NEMOB 実物写真, カバーを開けた状態 9" loading="lazy"></a></figure><figure><a href="photos/IMG_0230.webp" data-zoom><img src="photos/IMG_0230-s.webp" width="480" height="640" alt="NEMOB 実物写真, カバーを開けた状態 10" loading="lazy"></a></figure></div></div>
+      <div class="item"><h3>上から見た状態</h3><div class="gallery"><figure><a href="photos/IMG_0231.webp" data-zoom><img src="photos/IMG_0231-s.webp" width="640" height="480" alt="NEMOB 実物写真, 上から見た状態 1" loading="lazy"></a></figure><figure><a href="photos/IMG_0232.webp" data-zoom><img src="photos/IMG_0232-s.webp" width="640" height="266" alt="NEMOB 実物写真, 上から見た状態 2" loading="lazy"></a></figure><figure><a href="photos/IMG_0234.webp" data-zoom><img src="photos/IMG_0234-s.webp" width="480" height="640" alt="NEMOB 実物写真, 上から見た状態 3" loading="lazy"></a></figure><figure><a href="photos/IMG_0235.webp" data-zoom><img src="photos/IMG_0235-s.webp" width="480" height="640" alt="NEMOB 実物写真, 上から見た状態 4" loading="lazy"></a></figure><figure><a href="photos/IMG_0237.webp" data-zoom><img src="photos/IMG_0237-s.webp" width="640" height="585" alt="NEMOB 実物写真, 上から見た状態 5" loading="lazy"></a></figure><figure><a href="photos/IMG_0239.webp" data-zoom><img src="photos/IMG_0239-s.webp" width="480" height="640" alt="NEMOB 実物写真, 上から見た状態 6" loading="lazy"></a></figure><figure><a href="photos/IMG_0241.webp" data-zoom><img src="photos/IMG_0241-s.webp" width="480" height="640" alt="NEMOB 実物写真, 上から見た状態 7" loading="lazy"></a></figure></div></div>
+    </section>
+  </main>
+  <dialog class="zoom" aria-label="拡大して見る">
+    <form method="dialog"><button type="submit" aria-label="閉じる" title="閉じる">✕</button></form>
+    <img alt="">
+  </dialog>
+  <script defer src="../top-button.js?v=pos1"></script>
+  <script defer src="../language-picker.js?v=3"></script>
+  <script defer src="../zoom-viewer.js?v=1"></script>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      initPlayerLanguagePicker('ja');
+      const tabs = [...document.querySelectorAll('.contents a')];
+      const mark = () => { const cur = tabs.find(a => a.hash === location.hash) || tabs[0]; tabs.forEach(a => a === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); };
+      addEventListener('hashchange', mark); mark();
+      const dialog = document.querySelector('.zoom');
+      const big = dialog.querySelector('img');
+      const viewer = initZoomViewer(dialog, big, big);
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[data-zoom]');
+        if (!link || typeof dialog.showModal !== 'function' || event.metaKey || event.ctrlKey) return;
+        event.preventDefault();
+        big.src = link.href;
+        big.alt = link.querySelector('img').alt;
+        viewer.open();
+      });
+    });
+  </script>
+</body>
+</html>

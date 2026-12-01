@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NEMOB 播放器概览、构成与规格、实物照片">
+  <meta name="description" content="NEMOB 播放器概览、产品规格、实物照片">
   <meta name="theme-color" content="#1b2233">
   <title>NEMOB 播放器</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
@@ -52,16 +52,30 @@
     .zoom img.drag{cursor:grabbing}
     .zoom form{position:absolute;top:12px;right:12px;z-index:1;margin:0}
     .zoom button{width:44px;height:44px;padding:0;font:300 30px/44px sans-serif;color:#fff;text-shadow:0 0 6px #000;background:transparent;border:0;cursor:pointer}
-    .hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:20px 0 8px}
+    .size{display:flex;align-items:center;gap:28px;margin:18px 0 8px;padding:18px 20px;background:#f4f5f6;border-radius:12px}
+    .size-num{display:grid;gap:2px;flex:none}
+    .size-h{font-size:13px;color:var(--site-muted,#686868)}
+    .size-num strong{font-size:24px;font-weight:700;color:#222;line-height:1.2}
+    .size-num span:last-child{font-size:14px}
+    .sizecmp{width:min(100%,420px);height:auto;margin-left:auto}
+    .sizecmp text{font-family:inherit;fill:#222}
+    .sizecmp .in{font-size:26px;fill:#8a949c}
+    .sizecmp .nm{font-size:24px;font-weight:600}
+    .sizecmp .dm{font-size:22px;fill:#686868}
+    .hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:16px 0 8px}
     .hero figure{background:#f4f5f6;border-radius:12px;padding:16px}
-    .hero img{aspect-ratio:1;object-fit:contain}
+    .hero img{aspect-ratio:746/673;object-fit:contain}
+    .dots{margin:0;padding-left:1.2em}.dots li{margin:4px 0}
     .flow{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 10px;padding:0;list-style:none;counter-reset:f}
     .flow li{counter-increment:f;display:flex;align-items:center;gap:8px;font-weight:600}
     .flow li::before{content:counter(f);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--site-mist,#e8f9f9);color:var(--site-accent,#08777a);font-size:13px}
+    .steps{margin:0;padding-left:1.4em}.steps li{margin:6px 0}.steps strong{font-weight:600;margin-right:6px}
+    .more{margin:20px 0 0;color:var(--site-muted,#686868)}
     .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:0 0 20px}
     .gallery figure{background:#f4f5f6;border-radius:10px;padding:10px}
     .gallery img{aspect-ratio:1;object-fit:contain}
     table tbody th{white-space:nowrap}
+    @media(max-width:600px){.size{flex-direction:column;align-items:flex-start;gap:14px}.sizecmp{margin:0;width:100%}}
     @media(max-width:520px){.gallery{grid-template-columns:repeat(2,1fr);gap:8px}.hero{gap:8px}.hero figure{padding:8px}table tbody th{white-space:normal}}
   </style>
   <link rel="stylesheet" href="../site.css?v=2">
@@ -83,7 +97,7 @@
       </details>
     </div>
   
-    <nav class="contents section-tabs view-menu" aria-label="目录"><a href="#overview" aria-current="location">播放器概览</a><a href="#spec">构成与规格</a><a href="#photos">实物照片</a></nav>
+    <nav class="contents section-tabs view-menu" aria-label="目录"><a href="#overview" aria-current="location">播放器概览</a><a href="#spec">产品规格</a><a href="#photos">实物照片</a></nav>
   </header>
 
   <main id="main">
@@ -91,21 +105,22 @@
     <section id="overview">
       <h2>1. 播放器概览</h2>
       <p class="def">NEMOB 是一款手掌大小的收藏型音乐播放器，放入 Piece 即可立即播放 Piece 中收录的音乐。</p>
-      <p>透过透明前盖可以直接看到 Piece 的设计，不播放时也可以作为陈列周边摆放。</p>
-      <p>采用更换 Piece 的方式，是一种可以收集专辑和系列的全新实体音乐形式。</p>
-      <div class="hero"><figure><a href="photos/IMG_0213.webp" data-zoom><img src="photos/IMG_0213-s.webp" width="480" height="640" alt="关上盖子的样子" loading="lazy"></a><figcaption>关上盖子的样子</figcaption></figure><figure><a href="photos/IMG_0224.webp" data-zoom><img src="photos/IMG_0224-s.webp" width="546" height="640" alt="打开盖子的样子" loading="lazy"></a><figcaption>打开盖子的样子</figcaption></figure></div>
-      <div class="item"><h3>使用流程</h3><ol class="flow"><li>打开盖子</li><li>放入 Piece</li><li>立即播放</li></ol><p>开机、Wi-Fi 连接和按键操作详见<a href="../guide/zh.html">使用指南</a>。</p></div>
-      <div class="item"><h3>Piece 与 NEMOZ App</h3><p>Piece 采用与 NEMO 专辑相同的 NFC 规格，也可以直接在 NEMOZ App 中登记。Piece 的种类和播放方式详见<a href="../piece/zh.html">Piece 概览</a>。</p></div>
+      <div class="size"><div class="size-num"><span class="size-h">尺寸</span><strong>65 × 52 × 22 mm</strong><span>比信用卡还小的手掌尺寸。</span></div><svg class="sizecmp" viewBox="0 0 658 300" role="img" aria-label="NEMOB 65 × 52 mm, 信用卡 85.6 × 54 mm"><rect x="1" y="12" width="340.4" height="215.9" rx="13" fill="#eef1f3" stroke="#b9c0c6" stroke-width="1.5"/><text x="171.2" y="126.0" text-anchor="middle" class="in">信用卡</text><image href="images/player-front.webp" x="390.4" y="19.8" width="260.0" height="208.1" preserveAspectRatio="xMidYMax meet"/><text x="171.2" y="261.9" text-anchor="middle" class="nm">信用卡</text><text x="171.2" y="289.9" text-anchor="middle" class="dm">85.6 × 54 mm</text><text x="520.4" y="261.9" text-anchor="middle" class="nm">NEMOB</text><text x="520.4" y="289.9" text-anchor="middle" class="dm">65 × 52 mm</text></svg></div>
+      <div class="hero"><figure><a href="images/player-closed.webp" data-zoom><img src="images/player-closed.webp" width="746" height="673" alt="关上盖子的样子" loading="lazy"></a><figcaption>关上盖子的样子</figcaption></figure><figure><a href="images/player-open.webp" data-zoom><img src="images/player-open.webp" width="746" height="673" alt="打开盖子的样子" loading="lazy"></a><figcaption>打开盖子的样子</figcaption></figure></div>
+      <div class="item"><h3>这是什么产品</h3><p>透过透明前盖可以直接看到 Piece 的设计，不播放时就是一件陈列周边。</p><p>采用更换 Piece 的方式，是一种可以收集专辑和系列的全新实体音乐形式。</p><p>Piece 也可以在 NEMOZ App 中登记，在播放器和 App 中收藏、收听同样的音乐。</p></div>
+      <div class="item"><h3>产品构成</h3><div class="scroll"><table><thead><tr><th>构成</th><th>说明</th></tr></thead><tbody><tr><th>NEMOB 主机</th><td>放入 Piece 即可播放音乐的播放器</td></tr><tr><th>专辑 Piece</th><td>收录 K-POP 艺人音乐的限定版 Piece</td></tr><tr><th>艺术 Piece</th><td>与动画、游戏、角色画师合作的收藏型 Piece</td></tr><tr><th>空白 Piece</th><td>自己放入喜欢的音乐、专属于自己的 Piece</td></tr><tr><th>可换外壳</th><td>更换主机外观的外壳</td></tr><tr><th>艺人版</th><td>采用艺人配色与标志的限定版播放器</td></tr></tbody></table></div></div>
+      <div class="item"><h3>如何销售</h3><ul class="dots"><li>购买一次主机后，可以持续收集 Piece 和外壳。</li><li>通过 NEMOZ 官方商店 NEMOZ SHOP 直接面向全球粉丝销售。</li><li>专辑 Piece 和艺人版以各艺人的限定版形式推出。</li></ul></div>
+      <div class="item"><h3>如何制造</h3><ol class="flow"><li>确定设计</li><li>制作模具</li><li>样机·品质测试</li><li>量产</li></ol><p>Piece 可以在 60 × 40 mm 范围内自由选择形状和材质（PVC、纸、亚克力、透明 PET 等），按艺人和作品制作不同的设计。</p></div>
+      <div class="item"><h3>如何推广</h3><ol class="steps"><li><strong>K-POP 专辑 Piece</strong> 在 NEMOZ SHOP 独家推出艺人限定专辑 Piece，与粉丝一起起步。</li><li><strong>亚文化 IP</strong> 与动画、游戏 IP 合作，把 Piece 本身培养成收藏品。</li><li><strong>艺术 Piece</strong> 与插画师、角色画师合作，推出收藏价值高的艺术 Piece。</li><li><strong>社区</strong> 通过设计大赛和空白 Piece 定制，扩大粉丝亲手创作的文化。</li></ol></div>
+      <p class="more">开机、Wi-Fi 连接和按键操作详见<a href="../guide/zh.html">使用指南</a>。</p>
     </section>
     <section id="spec">
-      <h2>2. 构成与规格</h2>
-      <div class="item"><h3>构成</h3><div class="scroll"><table><thead><tr><th>构成</th><th>位置</th><th>说明</th></tr></thead><tbody><tr><th>3 个按键</th><td>顶面</td><td>上一首 · 播放/暂停 · 下一首。长按播放/暂停键可开启或关闭随机播放。</td></tr><tr><th>状态 LED</th><td>顶面右侧</td><td>用颜色显示充电、下载和电池状态。</td></tr><tr><th>音量滚轮</th><td>左侧面</td><td>转动滚轮调节音量，转到底即为静音。</td></tr><tr><th>USB-C 接口</th><td>右侧面上方</td><td>连接充电线。</td></tr><tr><th>电源键</th><td>右侧面下方</td><td>开启或关闭播放器。</td></tr><tr><th>透明前盖</th><td>正面</td><td>最大可打开 35°。打开盖子放入或更换 Piece，关上后可以直接看到 Piece 的设计。</td></tr><tr><th>喇叭</th><td>背面</td><td>内置 Ø32 mm、2W 喇叭。</td></tr></tbody></table></div></div>
-      <div class="item"><h3>主要功能</h3><div class="scroll"><table><thead><tr><th>功能</th><th>说明</th></tr></thead><tbody><tr><th>放入即播放</th><td>一张 Piece 可以收录多首歌曲。重新放入同一张 Piece 会接着播放。</td></tr><tr><th>3 键操作</th><td>上一首 / 播放·暂停 / 下一首。长按开启随机播放</td></tr><tr><th>音量滚轮</th><td>用侧面滚轮调节，转到底即为静音</td></tr><tr><th>状态 LED</th><td>充电 橙色 · 充满 绿色 · 电量低 红色 · 下载 白色</td></tr><tr><th>透明前盖</th><td>可以直接看到 Piece 设计的展示型设计</td></tr><tr><th>充电·Wi-Fi</th><td>USB-C 充电 · 首次需连接一次 Wi-Fi · 无线更新</td></tr></tbody></table></div></div>
-      <div class="item"><h3>产品规格</h3><div class="scroll"><table><thead><tr><th>项目</th><th>规格</th></tr></thead><tbody><tr><th>尺寸</th><td>65.01 × 52.02 × 22.07 mm（含喇叭厚度 23.67 mm），手掌大小</td></tr><tr><th>存储空间</th><td>内置 8GB · 约 1,000 首 · 离线播放</td></tr><tr><th>电池</th><td>600 mAh 锂聚合物 · 连续播放约 4 小时 · USB-C 充电</td></tr><tr><th>喇叭</th><td>Ø32 mm · 内置 2W</td></tr><tr><th>连接</th><td>Wi-Fi 2.4GHz · 蓝牙（BLE，用于连接 NEMOZ App）</td></tr><tr><th>Piece 规格</th><td>60 × 40 mm · 厚度 0.8~1.5 mm</td></tr></tbody></table></div></div>
+      <h2>2. 产品规格</h2>
+      <div class="scroll"><table><thead><tr><th>项目</th><th>规格</th></tr></thead><tbody><tr><th>尺寸</th><td>65.01 × 52.02 × 22.07 mm（含喇叭厚度 23.67 mm）</td></tr><tr><th>存储空间</th><td>内置 8GB · 约 1,000 首 · 离线播放</td></tr><tr><th>电池</th><td>600 mAh 锂聚合物 · 连续播放约 4 小时 · USB-C 充电</td></tr><tr><th>喇叭</th><td>Ø32 mm · 内置 2W</td></tr><tr><th>连接</th><td>Wi-Fi 2.4GHz · 蓝牙（BLE，用于连接 NEMOZ App）</td></tr><tr><th>前盖</th><td>透明盖 · 最大打开 35°</td></tr><tr><th>Piece 规格</th><td>60 × 40 mm · 厚度 0.8~1.5 mm</td></tr></tbody></table></div>
+      <p class="more">各部分的位置和操作方法详见<a href="../guide/zh.html#controls">使用指南</a>。</p>
     </section>
     <section id="photos">
       <h2>3. 实物照片</h2>
-      <p class="def">完成涂装的 NEMOB 实物照片。点击照片可以放大查看。</p>
       <div class="item"><h3>关上盖子的样子</h3><div class="gallery"><figure><a href="photos/IMG_0211.webp" data-zoom><img src="photos/IMG_0211-s.webp" width="640" height="581" alt="NEMOB 实物照片, 关上盖子的样子 1" loading="lazy"></a></figure><figure><a href="photos/IMG_0212.webp" data-zoom><img src="photos/IMG_0212-s.webp" width="640" height="577" alt="NEMOB 实物照片, 关上盖子的样子 2" loading="lazy"></a></figure><figure><a href="photos/IMG_0213.webp" data-zoom><img src="photos/IMG_0213-s.webp" width="480" height="640" alt="NEMOB 实物照片, 关上盖子的样子 3" loading="lazy"></a></figure><figure><a href="photos/IMG_0214.webp" data-zoom><img src="photos/IMG_0214-s.webp" width="480" height="640" alt="NEMOB 实物照片, 关上盖子的样子 4" loading="lazy"></a></figure><figure><a href="photos/IMG_0215.webp" data-zoom><img src="photos/IMG_0215-s.webp" width="640" height="625" alt="NEMOB 实物照片, 关上盖子的样子 5" loading="lazy"></a></figure><figure><a href="photos/IMG_0216.webp" data-zoom><img src="photos/IMG_0216-s.webp" width="640" height="480" alt="NEMOB 实物照片, 关上盖子的样子 6" loading="lazy"></a></figure><figure><a href="photos/IMG_0217.webp" data-zoom><img src="photos/IMG_0217-s.webp" width="640" height="480" alt="NEMOB 实物照片, 关上盖子的样子 7" loading="lazy"></a></figure><figure><a href="photos/IMG_0218.webp" data-zoom><img src="photos/IMG_0218-s.webp" width="640" height="480" alt="NEMOB 实物照片, 关上盖子的样子 8" loading="lazy"></a></figure><figure><a href="photos/IMG_0219.webp" data-zoom><img src="photos/IMG_0219-s.webp" width="480" height="640" alt="NEMOB 实物照片, 关上盖子的样子 9" loading="lazy"></a></figure><figure><a href="photos/IMG_0220.webp" data-zoom><img src="photos/IMG_0220-s.webp" width="480" height="640" alt="NEMOB 实物照片, 关上盖子的样子 10" loading="lazy"></a></figure></div></div>
       <div class="item"><h3>打开盖子的样子</h3><div class="gallery"><figure><a href="photos/IMG_0221.webp" data-zoom><img src="photos/IMG_0221-s.webp" width="480" height="640" alt="NEMOB 实物照片, 打开盖子的样子 1" loading="lazy"></a></figure><figure><a href="photos/IMG_0222.webp" data-zoom><img src="photos/IMG_0222-s.webp" width="640" height="582" alt="NEMOB 实物照片, 打开盖子的样子 2" loading="lazy"></a></figure><figure><a href="photos/IMG_0223.webp" data-zoom><img src="photos/IMG_0223-s.webp" width="480" height="640" alt="NEMOB 实物照片, 打开盖子的样子 3" loading="lazy"></a></figure><figure><a href="photos/IMG_0224.webp" data-zoom><img src="photos/IMG_0224-s.webp" width="546" height="640" alt="NEMOB 实物照片, 打开盖子的样子 4" loading="lazy"></a></figure><figure><a href="photos/IMG_0225.webp" data-zoom><img src="photos/IMG_0225-s.webp" width="480" height="640" alt="NEMOB 实物照片, 打开盖子的样子 5" loading="lazy"></a></figure><figure><a href="photos/IMG_0226.webp" data-zoom><img src="photos/IMG_0226-s.webp" width="640" height="577" alt="NEMOB 实物照片, 打开盖子的样子 6" loading="lazy"></a></figure><figure><a href="photos/IMG_0227.webp" data-zoom><img src="photos/IMG_0227-s.webp" width="640" height="480" alt="NEMOB 实物照片, 打开盖子的样子 7" loading="lazy"></a></figure><figure><a href="photos/IMG_0228.webp" data-zoom><img src="photos/IMG_0228-s.webp" width="640" height="595" alt="NEMOB 实物照片, 打开盖子的样子 8" loading="lazy"></a></figure><figure><a href="photos/IMG_0229.webp" data-zoom><img src="photos/IMG_0229-s.webp" width="480" height="640" alt="NEMOB 实物照片, 打开盖子的样子 9" loading="lazy"></a></figure><figure><a href="photos/IMG_0230.webp" data-zoom><img src="photos/IMG_0230-s.webp" width="480" height="640" alt="NEMOB 实物照片, 打开盖子的样子 10" loading="lazy"></a></figure></div></div>
       <div class="item"><h3>从上方看的样子</h3><div class="gallery"><figure><a href="photos/IMG_0231.webp" data-zoom><img src="photos/IMG_0231-s.webp" width="640" height="480" alt="NEMOB 实物照片, 从上方看的样子 1" loading="lazy"></a></figure><figure><a href="photos/IMG_0232.webp" data-zoom><img src="photos/IMG_0232-s.webp" width="640" height="266" alt="NEMOB 实物照片, 从上方看的样子 2" loading="lazy"></a></figure><figure><a href="photos/IMG_0234.webp" data-zoom><img src="photos/IMG_0234-s.webp" width="480" height="640" alt="NEMOB 实物照片, 从上方看的样子 3" loading="lazy"></a></figure><figure><a href="photos/IMG_0235.webp" data-zoom><img src="photos/IMG_0235-s.webp" width="480" height="640" alt="NEMOB 实物照片, 从上方看的样子 4" loading="lazy"></a></figure><figure><a href="photos/IMG_0237.webp" data-zoom><img src="photos/IMG_0237-s.webp" width="640" height="585" alt="NEMOB 实物照片, 从上方看的样子 5" loading="lazy"></a></figure><figure><a href="photos/IMG_0239.webp" data-zoom><img src="photos/IMG_0239-s.webp" width="480" height="640" alt="NEMOB 实物照片, 从上方看的样子 6" loading="lazy"></a></figure><figure><a href="photos/IMG_0241.webp" data-zoom><img src="photos/IMG_0241-s.webp" width="480" height="640" alt="NEMOB 实物照片, 从上方看的样子 7" loading="lazy"></a></figure></div></div>

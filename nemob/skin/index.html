@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="player-header.css?v=nav11">
+<link rel="stylesheet" href="player-header.css?v=nav13">
 <style>
 /* Layout: 3D viewer left, mold list + controls right; stacks on phone.
    Color: mint and rose distinguish the main mold sets from the clear parts. */
@@ -301,13 +301,13 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
 }
 </style>
 
-  <link rel="stylesheet" href="site.css?v=4">
-<style>.standalone .home-link,.standalone .player-nav,.standalone .sub-nav{display:none!important}.sa-brand{display:none}.standalone .sa-brand{display:flex;align-items:baseline;gap:10px;min-height:36px;align-items:center;white-space:nowrap}.standalone .sa-brand strong{font-size:15px;font-weight:800;letter-spacing:.02em;color:#222}.standalone .sa-brand span{font-size:13px;font-weight:600;color:#555;padding-inline-start:10px;border-inline-start:1px solid #d5d9de}html:not([lang=ko]) .sa-ko,html:not([lang=ja]) .sa-ja,html:not([lang=zh]) .sa-zh{display:none!important}.standalone .language-picker{margin-inline-start:auto!important}</style>
+  <link rel="stylesheet" href="site.css?v=7">
+<style>.standalone .home-link,.standalone .player-nav,.standalone .sub-nav{display:none!important}.sa-brand{display:none}.standalone .sa-brand{display:flex;align-items:baseline;gap:10px;min-height:36px;align-items:center;white-space:nowrap}.sa-home{text-decoration:none}.standalone .sa-brand strong{font-size:15px;font-weight:800;letter-spacing:.02em;color:#222}.standalone .sa-brand span{font-size:13px;font-weight:600;color:#555;padding-inline-start:10px;border-inline-start:1px solid #d5d9de}html:not([lang=ko]) .sa-ko,html:not([lang=ja]) .sa-ja,html:not([lang=zh]) .sa-zh{display:none!important}.standalone .language-picker{margin-inline-start:auto!important}</style>
 </head>
 <body class="standalone">
   <header class="site-head">
     <div class="player-header"><div class="page-heading"><a class="home-link" href="/nemob/" data-kt="home" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><nav class="player-nav" aria-label="NEMOB 메뉴"><a data-nav="player" href="./player/">플레이어</a><a class="guide-link" href="./guide/"><span lang="ko">사용법</span> <span lang="zh-Hans" class="nav-zh">使用指南</span></a><a class="design-link" href="./design/"><span lang="ko">디자인</span> <span lang="zh-Hans" class="nav-zh">设计</span></a><a href="./piece/">피스</a><a href="./beatblue/">오리지널 IP</a></nav></div>
-    <div class="sa-brand"><strong>NEMOB</strong><span class="sa-ko">스킨</span><span class="sa-ja">スキン</span><span class="sa-zh">外壳</span></div><nav class="sub-nav" aria-label="개발 문서"><a href="./api/" target="_blank" rel="noopener"><span lang="ko">개발 규정</span> <span lang="zh-Hans" class="nav-zh">开发规范</span></a><a href="/nemob/skin/" aria-current="page"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav>
+    <div class="sa-brand"><a class="sa-home" href="/nemob/"><strong>NEMOB</strong></a><span class="sa-ko">스킨</span><span class="sa-ja">スキン</span><span class="sa-zh">外壳</span></div><nav class="sub-nav" aria-label="개발 문서"><a href="./api/" target="_blank" rel="noopener"><span lang="ko">개발 규정</span> <span lang="zh-Hans" class="nav-zh">开发规范</span><span class="sr-only">(새 창)</span></a><a href="/nemob/skin/" aria-current="page"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav>
       <details class="language-picker">
       <summary aria-label="Language">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -369,7 +369,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
           <button class="sheet-close" type="button" data-kt="closePanel" aria-label="팝업 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
         <div class="sub" id="artw">
-            <div class="seg" id="dsg" role="group" aria-label="스킨 디자인 / 换肤款式 / スキンデザイン"><button type="button" data-d="0" data-k="dz0" aria-pressed="true">기본형</button><button type="button" data-d="1" data-k="dz1" aria-pressed="false">데이지(아티스트 버전)</button></div>
+            <div class="seg" id="dsg" role="group" aria-label="스킨 디자인 / 外壳款式 / スキンデザイン"><button type="button" data-d="0" data-k="dz0" aria-pressed="true">기본형</button><button type="button" data-d="1" data-k="dz1" aria-pressed="false">데이지(아티스트 버전)</button></div>
             <div class="sw9" id="sw9"></div>
           </div>
         <div class="dim">
@@ -406,7 +406,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
           <div class="sub chips" id="p2"></div>
         </section>
         <section class="mold" style="--c:var(--m3)">
-          <button class="mh" id="c3" type="button" aria-pressed="true"><span class="n">3</span><h3><span data-k="m3">투명 도어</span></h3><span class="sw"></span></button>
+          <button class="mh" id="c3" type="button" aria-pressed="true"><span class="n">3</span><h3><span data-k="m3">투명 전면 커버</span></h3><span class="sw"></span></button>
           <div class="sub chips" id="p3"></div>
         </section>
         <section class="mold lite" style="--c:var(--m4)">
@@ -420,7 +420,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
   </div>
 </div>
 
-<script src="language-picker.js?v=3"></script>
+<script src="language-picker.js?v=5"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -430,11 +430,11 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
     '0':{n:'전면 커버',z:'前盖',j:'前面カバー',m:1,off:[0,0,0]},
     '1':{n:'후면 커버',z:'后盖',j:'背面カバー',m:1,off:[0,0,62]},
     '1o':{n:'후면 커버',z:'后盖',j:'背面カバー',m:1,off:[0,0,62]},
-    '16':{n:'스킨',z:'Skin Parts(换肤件)',j:'スキン',m:5,off:[26,0,0]},
-    '13':{n:'스피커 후면 커버',z:'喇叭后盖',j:'スピーカー背面カバー',m:2,off:[-4,0,32]},
+    '16':{n:'스킨',z:'外壳',j:'スキン',m:5,off:[26,0,0]},
+    '13':{n:'스피커 후면 커버',z:'扬声器后盖',j:'スピーカー背面カバー',m:2,off:[-4,0,32]},
     '3':{n:'3버튼 연결 부품',z:'3按键连接件',j:'3ボタン連結パーツ',m:2,to:[76,-18,10]},
     '4':{n:'LED 투명 소형 캡',z:'LED 透明小帽',j:'LED透明小型キャップ',m:4,to:[76,10,10]},
-    '2':{n:'투명 도어',z:'透明门',j:'透明ドア',m:3,off:[0,0,-42]},
+    '2':{n:'투명 전면 커버',z:'透明前盖',j:'透明前面カバー',m:3,off:[0,0,-42]},
     '15':{n:'측면 단버튼',z:'侧面单按键',j:'側面単ボタン',m:2,to:[76,30,10]}
   };
   var COL={1:0xa5c9be,2:0xdda9b4,3:0x9aa3b2,4:0xf4f6fa,5:0x14a8c4};
@@ -445,15 +445,15 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
   var MJ={1:'金型 ①',2:'金型 ②',3:'金型 ③',4:'金型 ④',5:'スキン'};
   var I18N={
     title:['NEMOB 스킨','NEMOB 外壳','NEMOB スキン'],
-    skinPanel:['스킨','换肤','スキン'],skinTitle:['교체형 스킨','可换外壳','交換式スキン'],
+    skinPanel:['스킨','外壳','スキン'],skinTitle:['교체형 스킨','可换外壳','交換式スキン'],
     moldTitle:['금형 세트','模具套组','金型セット'],allMolds:['전체 세트','全部套组','全セット'],
     asm:['합쳐진 모양','组装状态','組み立てた状態'],sep:['분리된 모양','分解状态','分解した状態'],
     ex:['분해','分解','分解'],exT:['분해 정도','分解程度','分解の度合い'],
     reset:['각도 초기화','重置角度','角度をリセット'],resetall:['초기화','全部重置','リセット'],spin:['자동 회전','自动旋转','自動回転'],
-    home:['홈','首页','ホーム'],fold:['접기 / 펼치기','折叠 / 展开','折りたたむ / 広げる'],closeSkin:['스킨 옵션 닫기','关闭换肤选项','スキンオプションを閉じる'],closePanel:['팝업 닫기','关闭面板','パネルを閉じる'],
-    m1:['커버 세트','外盖套组','カバーセット'],m2:['스피커 후면 + 버튼','喇叭后盖 + 按键','スピーカー背面 + ボタン'],m3:['투명 도어','透明门','透明ドア'],m4:['LED 투명 캡','LED 透明帽','LED透明キャップ'],
+    home:['홈','首页','ホーム'],fold:['접기 / 펼치기','折叠 / 展开','折りたたむ / 広げる'],closeSkin:['스킨 옵션 닫기','关闭外壳选项','スキンオプションを閉じる'],closePanel:['팝업 닫기','关闭面板','パネルを閉じる'],
+    m1:['커버 세트','外盖套组','カバーセット'],m2:['스피커 후면 + 버튼','扬声器后盖 + 按键','スピーカー背面 + ボタン'],m3:['투명 전면 커버','透明前盖','透明前面カバア'],m4:['LED 투명 캡','LED 透明帽','LED透明キャップ'],
     mo:['원안','原方案','原案'],ms:['수정안','修改方案','修正案'],
-    mold:['금형','模具','金型'],tt:['두께 (mm)','厚度 (mm)','厚さ (mm)'],dTotal:['총두께','总厚度','総厚'],dBody:['본체','主体','本体'],dSkin:['스킨','换肤件','スキン'],dU:['상단 기준 단면','顶部参考截面','上端基準の断面'],dFront:['전면 벽','前侧壁','前面の壁'],dRear:['후면 벽','后侧壁','背面の壁'],dN:['* 총두께는 예상 수치예요.','* 总厚度为估算值。','* 総厚は予想値です。'],dz0:['기본형','基础款','ベーシック'],dz1:['데이지(아티스트 버전)','雏菊（艺人版）','デイジー（アーティスト版）'],artistNote:['아티스트 전용 스킨을 따로 만들어 아티스트 에디션으로 선보일 예정이에요. 지금 보이는 디자인은 예시예요.','后续计划单独制作艺人专用的换肤件模具，并推出艺人版。当前设计为初步方案。','アーティスト専用スキンを別途制作し、アーティストエディションとして発表する予定です。現在表示されているデザインは例です。'],vp:['완제품','成品','完成品'],vm:['금형별 분해','按模具分解','金型別に分解'],sk1:['스킨 분리 · 결합부 보기','拆下换肤件 · 查看卡扣','スキンを外す · 結合部を見る'],sk0:['스킨 다시 끼우기','装回换肤件','スキンを付け直す'],snapFit:['스킨 양끝을 표시된 본체 홈에 맞추면 딸깍 고정돼요.','将换肤件两端对准标出的卡槽，即可卡紧。','スキンの両端を表示された本体の溝に合わせると、カチッと固定されます。'],snapSlide:['스킨을 잡고 드래그하면 옮길 수 있어요.','拖动换肤件即可移动。','スキンをつかんでドラッグすると移動できます。'],cm:['금형 색','模具配色','金型の色'],cr:['완제품 색','成品配色','完成品の色'],fs:['전체 화면','全屏','全画面'],
+    mold:['금형','模具','金型'],tt:['두께 (mm)','厚度 (mm)','厚さ (mm)'],dTotal:['총두께','总厚度','総厚'],dBody:['본체','主体','本体'],dSkin:['스킨','外壳','スキン'],dU:['상단 기준 단면','顶部参考截面','上端基準の断面'],dFront:['전면 벽','前侧壁','前面の壁'],dRear:['후면 벽','后侧壁','背面の壁'],dN:['* 총두께는 예상 수치예요.','* 总厚度为估算值。','* 総厚は予想値です。'],dz0:['기본형','基础款','ベーシック'],dz1:['데이지(아티스트 버전)','雏菊（艺人版）','デイジー（アーティスト版）'],artistNote:['아티스트 전용 스킨을 따로 만들어 아티스트 에디션으로 선보일 예정이에요. 지금 보이는 디자인은 예시예요.','后续将单独制作艺人专用外壳，作为艺人版推出。当前显示的设计仅为示例。','アーティスト専用スキンを別途制作し、アーティストエディションとして発表する予定です。現在表示されているデザインは例です。'],vp:['완제품','成品','完成品'],vm:['금형별 분해','按模具分解','金型別に分解'],sk1:['스킨 분리 · 결합부 보기','拆下外壳 · 查看卡扣','スキンを外す · 結合部を見る'],sk0:['스킨 다시 끼우기','装回外壳','スキンを付け直す'],snapFit:['스킨 양끝을 표시된 본체 홈에 맞추면 딸깍 고정돼요.','将外壳两端对准标出的卡槽，即可卡紧。','スキンの両端を表示された本体の溝に合わせると、カチッと固定されます。'],snapSlide:['스킨을 잡고 드래그하면 옮길 수 있어요.','拖动外壳即可移动。','スキンをつかんでドラッグすると移動できます。'],cm:['금형 색','模具配色','金型の色'],cr:['완제품 색','成品配色','完成品の色'],fs:['전체 화면','全屏','全画面'],
     err:['3D 데이터를 불러오지 못했어요','无法加载 3D 数据','3Dデータを読み込めませんでした']
   };
   var LANGS=['ko','zh','ja'],lang=0;(function(){var nl=navigator.language||'',q=new URLSearchParams(location.search).get('lang'),sv=null;try{sv=localStorage.getItem('nemo-lang')}catch(e){}if(LANGS.indexOf(q)>=0){sv=q;try{localStorage.setItem('nemo-lang',q)}catch(e){}}lang=LANGS.indexOf(sv);if(lang<0)lang=/^ja/i.test(nl)?2:/^zh/i.test(nl)?1:0})();
@@ -1124,6 +1124,6 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
 })();
 </script>
 
-  <script defer src="./top-button.js?v=pos1"></script>
+  <script defer src="./top-button.js?v=rv1"></script>
 </body>
 </html>

@@ -23,8 +23,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #148a78; outline-off
 img { display: block; max-width: 100%; }
 p, h1, h2, h3, figure, ol, dl, dd { margin: 0; }
 .shell { width: min(960px, calc(100% - 64px)); margin-inline: auto; }
-.skip { position: fixed; top: 12px; left: 12px; z-index: 3; background: var(--white); padding: 8px 12px; transform: translateY(-180%); }
-.skip:focus { transform: translateY(0); }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 9; background: var(--white); padding: 6px 10px; }
+.skip:focus { left: 8px; }
 .hero { margin-top: var(--player-intro-space); }
 .demo-views { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
 .demo-views[hidden], .demo-skin[hidden] { display: none; }
@@ -62,6 +62,7 @@ p, h1, h2, h3, figure, ol, dl, dd { margin: 0; }
 .demo-views button:focus-visible, .demo-skin button:focus-visible, .demo-actions button:focus-visible, .demo-step-actions button:focus-visible, .back-to-top:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .demo-stage { display: grid; place-items: center; position: relative; width: 100%; height: clamp(260px, 39vw, 360px); padding: 0; border: 0; background: transparent; overflow: clip; cursor: pointer; touch-action: pan-y; }
 .demo-stage.has-model { cursor: grab; touch-action: none; }
+@media (pointer: coarse) { .demo-stage.has-model { touch-action: pan-y; } .demo-fullscreen[open] .demo-stage.has-model { touch-action: none; } }
 .demo-stage { user-select: none; -webkit-tap-highlight-color: transparent; }
 .demo-stage:disabled { cursor: default; }
 .demo-stage:focus-visible { outline-offset: -3px; }
@@ -427,3 +428,4 @@ html[data-artist-fullscreen] .artist-player-view iframe { flex: 1; min-height: 0
 .faq-grid{display:grid;grid-template-columns:1fr;gap:0 32px;align-items:start;border-top:0}
 .faq-grid .faq-group{font-size:15px;font-weight:700;color:#222;margin:20px 0 0;padding-bottom:10px;border-bottom:2px solid #222}
 @media(max-width:720px){.faq-grid{grid-template-columns:1fr}}
+dt .hold{font-size:12px;font-weight:500;color:#777}

@@ -37,3 +37,14 @@ main section > h2:first-child { font-size: 22px; font-weight: 600; line-height: 
 main > h1.page-title + section, main > h1.page-title + p.lead + section { border-top: 0 !important; padding-top: 0 !important; margin-top: 0 !important; }
 main > h1.page-title + p.lead { margin: 0 0 20px !important; }
 @media (max-width: 600px) { main table td, main table th { overflow-wrap: anywhere; } }
+.section-tabs.has-more{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+main [id], #main, .guide-section, .usage-steps > li { scroll-margin-top: 0 !important; }
+main :is(p, li, td, dd) a:not([class]) { color: #08777a; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+main :is(p, li, td, dd) a:not([class]):hover { color: #055d60; }
+@media (max-width: 730px) { main { padding-bottom: 88px !important; } }
+@media (max-width: 730px) {
+  main, .page-intro { width: calc(100% - 32px) !important; }
+  .site-head .player-header { padding-inline: 16px !important; }
+}
+html { scroll-padding-top: var(--tabs-offset, 112px); }
+@media (max-width: 730px) { .shell { width: calc(100% - 32px) !important; } }

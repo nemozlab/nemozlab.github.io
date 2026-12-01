@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1b2233">
   <title>NEMOB ピース</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../player-header.css?v=nav12">
+  <link rel="stylesheet" href="../player-header.css?v=nav13">
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/piece/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/piece/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/piece/zh.html">
@@ -53,17 +53,17 @@
     .zoom form{position:absolute;top:12px;right:12px;z-index:1;margin:0}
     .zoom button{width:44px;height:44px;padding:0;font:300 30px/44px sans-serif;color:#fff;text-shadow:0 0 6px #000;background:transparent;border:0;cursor:pointer}
   </style>
-  <link rel="stylesheet" href="../site.css?v=5">
+  <link rel="stylesheet" href="../site.css?v=7">
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
   <header class="site-head">
     <div class="player-header">
       <div class="page-heading">
-        <a class="home-link" href="../guide/ja.html" aria-label="ホーム" title="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+        <a class="home-link" href="../player/ja.html" aria-label="ホーム" title="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="../player/ja.html">プレーヤー</a><a class="guide-link" href="../guide/ja.html">使い方</a><a class="design-link" href="../design/ja.html">デザイン</a><a href="./ja.html" aria-current="page">ピース</a><a href="../beatblue/ja.html">オリジナルIP</a></nav>
       </div>
-      <nav class="sub-nav" aria-label="開発資料"><a href="../api/ja.html" target="_blank" rel="noopener">開発規定</a><a href="../skin/?lang=ja" target="_blank" rel="noopener">スキン</a></nav>
+      <nav class="sub-nav" aria-label="開発資料"><a href="../api/ja.html" target="_blank" rel="noopener">開発規定<span class="sr-only">(新しいウィンドウ)</span></a><a href="../skin/?lang=ja" target="_blank" rel="noopener">スキン<span class="sr-only">(新しいウィンドウ)</span></a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -88,8 +88,8 @@
       <p>アルバムピースは1枚にアルバム1枚が、シリーズピースは1枚に1曲が紐づきます。シリーズピースは複数枚を集めてひとつのシリーズを完成させます。</p>
       <div class="scroll"><table class="cmp"><thead><tr><th></th><th>アルバムピース</th><th>シリーズピース</th></tr></thead><tbody>
       <tr><th>紐づく音楽</th><td>アルバム1枚</td><td>1曲</td></tr>
-      <tr><th>シリーズ</th><td>-</td><td>ガチャ型シリーズ</td></tr>
-      <tr><th>ダウンロード</th><td>オーディオが保存されていない場合、Wi-Fiに接続した状態でピースを認識したときに、そのアルバムの収録曲をすべてダウンロードします。</td><td>プレーヤーがWi-Fiに接続されると、ガチャ型シリーズのオーディオをすべて先にダウンロードします。</td></tr>
+      <tr><th>シリーズ</th><td>アルバム型シリーズ</td><td>ガチャ型シリーズ</td></tr>
+      <tr><th>ダウンロード</th><td>オーディオが保存されていない場合、Wi-Fiに接続した状態でピースを認識したときに、そのアルバムが属するシリーズのオーディオをすべてダウンロードします。</td><td>プレーヤーがWi-Fiに接続されると、ガチャ型シリーズのオーディオをすべて先にダウンロードします。</td></tr>
       <tr><th>再生</th><td>アルバムの全収録曲を聴けます。前へ・次へボタンで曲を切り替え、最後の曲が終わると再生が止まります。</td><td>ピースに紐づいた1曲だけが再生されます。曲が終わると最初から繰り返し再生されます。</td></tr>
       <tr><th>例</th><td>A2O SOUL · SUPERSTARのピース1枚で、アルバムの全収録曲を聴けます。</td><td>20曲のシリーズなら、ピース20枚を集めて1曲ずつ聴きます。</td></tr>
       </tbody></table></div>
@@ -138,8 +138,8 @@
     <form method="dialog"><button type="submit" aria-label="閉じる" title="閉じる">✕</button></form>
     <img alt="">
   </dialog>
-  <script defer src="../top-button.js?v=pos1"></script>
-  <script defer src="../language-picker.js?v=4"></script>
+  <script defer src="../top-button.js?v=rv1"></script>
+  <script defer src="../language-picker.js?v=5"></script>
   <script defer src="../zoom-viewer.js?v=2"></script>
   <script>
     addEventListener('DOMContentLoaded', () => {

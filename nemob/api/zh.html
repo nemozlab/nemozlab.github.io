@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/api/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/api/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/api/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=nav12">
+  <link rel="stylesheet" href="../player-header.css?v=nav13">
   <style>
     :root{--fg:#444;--muted:#666;--line:#ddd;--paper:#fff;--nav-bg:#f3f5f9;--nav-fg:#1b2233;--nav-muted:#5d667a;--nav-line:#d9deea;color-scheme:light}
     *{box-sizing:border-box}
@@ -35,17 +35,17 @@
   <script>
     document.documentElement.dataset.navLang = 'zh';
   </script>
-  <link rel="stylesheet" href="../site.css?v=5">
-<style>.standalone .home-link,.standalone .player-nav,.standalone .sub-nav{display:none!important}.sa-brand{display:none}.standalone .sa-brand{display:flex;align-items:baseline;gap:10px;min-height:36px;align-items:center;white-space:nowrap}.standalone .sa-brand strong{font-size:15px;font-weight:800;letter-spacing:.02em;color:#222}.standalone .sa-brand span{font-size:13px;font-weight:600;color:#555;padding-inline-start:10px;border-inline-start:1px solid #d5d9de}html:not([lang=ko]) .sa-ko,html:not([lang=ja]) .sa-ja,html:not([lang=zh]) .sa-zh{display:none!important}.standalone .language-picker{margin-inline-start:auto!important}@media (max-width:600px){main table td,main table th{word-break:normal;overflow-wrap:normal}main table td code{overflow-wrap:anywhere;word-break:break-all}main table td:first-child{white-space:normal;min-width:5em}}.sub{margin-top:28px}.sub h3{margin:0 0 10px}</style>
+  <link rel="stylesheet" href="../site.css?v=7">
+<style>.standalone .home-link,.standalone .player-nav,.standalone .sub-nav{display:none!important}.sa-brand{display:none}.standalone .sa-brand{display:flex;align-items:baseline;gap:10px;min-height:36px;align-items:center;white-space:nowrap}.sa-home{text-decoration:none}.standalone .sa-brand strong{font-size:15px;font-weight:800;letter-spacing:.02em;color:#222}.standalone .sa-brand span{font-size:13px;font-weight:600;color:#555;padding-inline-start:10px;border-inline-start:1px solid #d5d9de}html:not([lang=ko]) .sa-ko,html:not([lang=ja]) .sa-ja,html:not([lang=zh]) .sa-zh{display:none!important}.standalone .language-picker{margin-inline-start:auto!important}@media (max-width:600px){main table td,main table th{word-break:normal;overflow-wrap:normal}main table td code{overflow-wrap:anywhere;word-break:break-all}main table td:first-child{white-space:normal;min-width:5em}}.sub{margin-top:28px}.sub h3{margin:0 0 10px}</style>
 </head>
 <body class="standalone">
   <header class="site-head">
     <div class="player-header">
       <div class="page-heading">
-        <a class="home-link" href="../guide/zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+        <a class="home-link" href="../player/zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="播放器菜单"><a data-nav="player" href="../player/zh.html">播放器</a><a class="guide-link" href="../guide/zh.html">使用指南</a><a class="design-link" href="../design/zh.html">设计</a><a href="../piece/zh.html">Piece</a><a href="../beatblue/zh.html">原创 IP</a></nav>
       </div>
-      <div class="sa-brand"><strong>NEMOB</strong><span>开发规范</span></div><nav class="sub-nav" aria-label="开发文档"><a href="./zh.html" aria-current="page">开发规范</a><a href="../skin/?lang=zh" target="_blank" rel="noopener">外壳</a></nav>
+      <div class="sa-brand"><a class="sa-home" href="/nemob/"><strong>NEMOB</strong></a><span>开发规范</span></div><nav class="sub-nav" aria-label="开发文档"><a href="./zh.html" aria-current="page">开发规范</a><a href="../skin/?lang=zh" target="_blank" rel="noopener">外壳<span class="sr-only">(新窗口)</span></a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -116,8 +116,8 @@
     </section>
 
   </main>
-  <script defer src="../top-button.js?v=pos1"></script>
-  <script defer src="../language-picker.js?v=4"></script>
+  <script defer src="../top-button.js?v=rv1"></script>
+  <script defer src="../language-picker.js?v=5"></script>
   <script>
     addEventListener('DOMContentLoaded', () => {
       const nav = document.querySelector('.player-nav');

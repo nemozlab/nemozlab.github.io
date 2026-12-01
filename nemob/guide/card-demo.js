@@ -319,16 +319,18 @@
     show();
   }
 
+  const coarse = matchMedia('(pointer: coarse)');
+  function openFullscreenIfDesktop() { if (!coarse.matches) openFullscreen(); }
   function advanceFromInteraction() {
     if (transitioning) return;
-    openFullscreen();
+    openFullscreenIfDesktop();
     advance();
   }
 
   function togglePlayback() {
     if (audio.paused || audio.ended) {
       if (!canPlay()) return;
-      openFullscreen();
+      openFullscreenIfDesktop();
       play();
     } else {
       pausePlayback();
@@ -338,7 +340,7 @@
 
   function changeTrack(direction) {
     if (!canPlay()) return;
-    openFullscreen();
+    openFullscreenIfDesktop();
     pausePlayback();
     trackIndex = (trackIndex + direction + tracks.length) % tracks.length;
     const track = tracks[trackIndex];

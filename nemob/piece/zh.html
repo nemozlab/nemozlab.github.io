@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1b2233">
   <title>NEMOB Piece</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../player-header.css?v=nav12">
+  <link rel="stylesheet" href="../player-header.css?v=nav13">
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/piece/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/piece/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/piece/zh.html">
@@ -53,17 +53,17 @@
     .zoom form{position:absolute;top:12px;right:12px;z-index:1;margin:0}
     .zoom button{width:44px;height:44px;padding:0;font:300 30px/44px sans-serif;color:#fff;text-shadow:0 0 6px #000;background:transparent;border:0;cursor:pointer}
   </style>
-  <link rel="stylesheet" href="../site.css?v=5">
+  <link rel="stylesheet" href="../site.css?v=7">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="site-head">
     <div class="player-header">
       <div class="page-heading">
-        <a class="home-link" href="../guide/zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+        <a class="home-link" href="../player/zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="播放器菜单"><a data-nav="player" href="../player/zh.html">播放器</a><a class="guide-link" href="../guide/zh.html">使用指南</a><a class="design-link" href="../design/zh.html">设计</a><a href="./zh.html" aria-current="page">Piece</a><a href="../beatblue/zh.html">原创 IP</a></nav>
       </div>
-      <nav class="sub-nav" aria-label="开发文档"><a href="../api/zh.html" target="_blank" rel="noopener">开发规范</a><a href="../skin/?lang=zh" target="_blank" rel="noopener">外壳</a></nav>
+      <nav class="sub-nav" aria-label="开发文档"><a href="../api/zh.html" target="_blank" rel="noopener">开发规范<span class="sr-only">(新窗口)</span></a><a href="../skin/?lang=zh" target="_blank" rel="noopener">外壳<span class="sr-only">(新窗口)</span></a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -88,8 +88,8 @@
       <p>一张专辑 Piece 对应一张专辑，一张系列 Piece 对应一首歌。系列 Piece 需要收集多张，组成一个完整的系列。</p>
       <div class="scroll"><table class="cmp"><thead><tr><th></th><th>专辑 Piece</th><th>系列 Piece</th></tr></thead><tbody>
       <tr><th>对应音乐</th><td>一张专辑</td><td>一首歌</td></tr>
-      <tr><th>系列</th><td>-</td><td>扭蛋型系列</td></tr>
-      <tr><th>下载</th><td>如果音频尚未保存，在连接 Wi-Fi 的状态下识别 Piece 时，会下载该专辑的全部收录曲目。</td><td>播放器连接 Wi-Fi 后，会提前下载扭蛋型系列的全部音频。</td></tr>
+      <tr><th>系列</th><td>专辑型系列</td><td>扭蛋型系列</td></tr>
+      <tr><th>下载</th><td>如果音频尚未保存，在连接 Wi-Fi 的状态下识别 Piece 时，会下载该专辑所属系列的全部音频。</td><td>播放器连接 Wi-Fi 后，会提前下载扭蛋型系列的全部音频。</td></tr>
       <tr><th>播放</th><td>可以收听专辑的全部曲目。用上一首、下一首按键切换曲目，最后一首播放结束后停止。</td><td>只播放 Piece 对应的一首歌。歌曲结束后从头循环播放。</td></tr>
       <tr><th>示例</th><td>一张 A2O SOUL · SUPERSTAR Piece 即可收听专辑全部曲目。</td><td>20 首歌的系列需要收集 20 张 Piece，每张收听一首。</td></tr>
       </tbody></table></div>
@@ -138,8 +138,8 @@
     <form method="dialog"><button type="submit" aria-label="关闭" title="关闭">✕</button></form>
     <img alt="">
   </dialog>
-  <script defer src="../top-button.js?v=pos1"></script>
-  <script defer src="../language-picker.js?v=4"></script>
+  <script defer src="../top-button.js?v=rv1"></script>
+  <script defer src="../language-picker.js?v=5"></script>
   <script defer src="../zoom-viewer.js?v=2"></script>
   <script>
     addEventListener('DOMContentLoaded', () => {

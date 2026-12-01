@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/guide/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/guide/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/guide/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=nav12">
-  <link rel="stylesheet" href="guide.css?v=skip1">
+  <link rel="stylesheet" href="../player-header.css?v=nav13">
+  <link rel="stylesheet" href="guide.css?v=rv2">
   <script>
     document.documentElement.dataset.navLang = 'zh';
 
@@ -31,17 +31,17 @@
       document.title = 'NEMOB 设计';
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=5">
+  <link rel="stylesheet" href="../site.css?v=7">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="site-head">
     <div class="player-header">
       <div class="page-heading">
-        <a class="home-link" href="zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+        <a class="home-link" href="../player/zh.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="播放器菜单"><a data-nav="player" href="../player/zh.html">播放器</a><a class="guide-link" href="./zh.html" aria-current="page">使用指南</a><a class="design-link" href="../design/zh.html">设计</a><a href="../piece/zh.html">Piece</a><a href="../beatblue/zh.html">原创 IP</a></nav>
       </div>
-      <nav class="sub-nav" aria-label="开发文档"><a href="../api/zh.html" target="_blank" rel="noopener">开发规范</a><a href="../skin/?lang=zh" target="_blank" rel="noopener">外壳</a></nav>
+      <nav class="sub-nav" aria-label="开发文档"><a href="../api/zh.html" target="_blank" rel="noopener">开发规范<span class="sr-only">(新窗口)</span></a><a href="../skin/?lang=zh" target="_blank" rel="noopener">外壳<span class="sr-only">(新窗口)</span></a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -89,7 +89,7 @@
         <button type="button" data-view="home" data-yaw="45" aria-label="默认角度，右前方45度" aria-pressed="true">默认</button>
         <button type="button" data-view="right" data-yaw="90" aria-pressed="false">右侧</button>
         <button type="button" data-view="back-right" data-yaw="135" aria-pressed="false">右后方</button>
-        <button type="button" data-view="back" data-yaw="180" aria-pressed="false" aria-label="背面喇叭">背面</button>
+        <button type="button" data-view="back" data-yaw="180" aria-pressed="false" aria-label="背面扬声器">背面</button>
         <button type="button" data-view="back-left" data-yaw="225" aria-pressed="false">左后方</button>
         <button type="button" data-view="left" data-yaw="270" aria-pressed="false">左侧</button>
         <button type="button" data-view="front-left" data-yaw="315" aria-pressed="false">左前方</button>
@@ -153,7 +153,7 @@
           <button type="button" class="demo-reset" id="demo-fullscreen-close" autofocus>关闭</button>
         </header>
       </dialog>
-      <p id="design-unavailable" role="status" hidden>当前环境无法显示 3D 印刷设计。</p>
+      <p id="design-unavailable" role="status" hidden>当前环境无法显示 3D 设计预览。</p>
       <audio id="demo-audio" data-src="audio/card-demo.mp3?v=sonata-remix" preload="none"></audio>
     </section>
 
@@ -208,12 +208,12 @@
         <div class="faq-col">
         <h3 class="faq-group">Piece 与播放</h3>
         <details> <summary>放入 Piece 后音乐没有马上播放。</summary> <p>请确认 Piece 已放入 Piece 槽位、盖子已完全关上、音量滚轮不在静音位置。白色 LED 闪烁表示正在下载音频。听到 Wi-Fi 连接提示时，请检查连接状态。</p> </details>
-        <details> <summary>专辑 Piece 能播放几首歌？</summary> <p>与一张专辑对应的 Piece。放入 Piece 并关上盖子，即可收听该专辑的全部曲目。 下载和播放方式详见<a href="../piece/zh.html#overview">Piece 概览</a>。</p> </details>
+        <details> <summary>专辑 Piece 能播放几首歌？</summary> <p>可以收听该专辑的全部曲目。专辑 Piece 与一张专辑对应，放入 Piece 并关上盖子即可播放。下载和播放方式详见<a href="../piece/zh.html#overview">Piece 概览</a>。</p> </details>
         <details> <summary>系列 Piece 如何下载和播放？</summary> <p>把同一主题的音乐以一张 Piece 一首歌的方式收集起来的 Piece。放入 Piece 会播放对应的一首歌，歌曲结束后从头循环播放。 下载和播放方式详见<a href="../piece/zh.html#overview">Piece 概览</a>。</p> </details>
         <details><summary>打开盖子会怎样？</summary><p>前盖最大可打开 35°。播放中打开盖子，音乐会停止。</p></details>
         <details><summary>取出或更换 Piece 会怎样？</summary><p>取出 Piece 后播放停止。重新放入同一张 Piece 会继续播放，放入其他 Piece 则从头播放。</p></details>
         <details><summary>在第一首或最后一首时按键会怎样？</summary><p>在第一首时按上一首键会跳到最后一首，在最后一首时按下一首键会跳到第一首。专辑 Piece 在最后一首播放结束后停止播放。</p></details>
-        <details id="shuffle"> <summary>开启/关闭随机播放</summary> <p>长按顶部中间的播放/暂停键（2 号）3 秒，伴随提示音开启随机播放。可以打乱顺序收听收录多首歌曲的专辑 Piece。想按顺序收听时，再次长按同一按键 3 秒。</p> </details>
+        <details id="shuffle"> <summary>开启/关闭随机播放</summary> <p>长按顶部中间的播放/暂停键（2 号）3 秒，伴随音效开启随机播放。可以打乱顺序收听收录多首歌曲的专辑 Piece。想按顺序收听时，再次长按同一按键 3 秒。</p> </details>
         </div>
         <div class="faq-col">
         <h3 class="faq-group">电源与重置</h3>
@@ -264,7 +264,7 @@
         <dl class="top-labels">
           <div><dt><span class="button-number" aria-hidden="true">1</span>上一首</dt><dd>切换到上一首。</dd></div>
           <div><dt><span class="button-number" aria-hidden="true">2</span>播放/暂停</dt><dd>短按播放或暂停。</dd></div>
-          <div><dt><span class="button-number" aria-hidden="true">2</span>随机播放</dt><dd>长按 3 秒即可开启或关闭随机播放。</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">2</span>随机播放 <small class="hold">（长按 2）</small></dt><dd>长按 3 秒即可开启或关闭随机播放。</dd></div>
           <div><dt><span class="button-number" aria-hidden="true">3</span>下一首</dt><dd>切换到下一首。</dd></div>
           <div><dt><span class="button-number" aria-hidden="true">4</span>状态 LED</dt><dd><a href="#status">查看 LED 各颜色的含义</a></dd></div>
           <div><dt><span class="button-number" aria-hidden="true">5</span>音量滚轮</dt><dd>转动滚轮调节音量。调到最小即为静音。</dd></div>
@@ -315,7 +315,7 @@
     </section>
     <section id="sounds" class="guide-section" aria-labelledby="sounds-heading">
       <div class="section-head">
-        <h2 id="sounds-heading">4. 语音提示与提示音</h2>
+        <h2 id="sounds-heading">4. 语音提示与音效</h2>
         <p>可以试听播放器发出的语音提示和提示音。</p>
       </div>
       <ol class="sound-list">
@@ -356,10 +356,10 @@
     </div>
   </dialog>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-  <script defer src="../language-picker.js?v=4"></script>
+  <script defer src="../language-picker.js?v=5"></script>
   <script defer src="../zoom-viewer.js?v=2"></script>
   <script defer src="guide.js?v=zoom1"></script>
-  <script defer src="card-demo.js?v=real1"></script>
-  <script defer src="../top-button.js?v=pos1"></script>
+  <script defer src="card-demo.js?v=touch1"></script>
+  <script defer src="../top-button.js?v=rv1"></script>
 </body>
 </html>

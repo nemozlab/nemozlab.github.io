@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/guide/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/guide/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/guide/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=nav12">
-  <link rel="stylesheet" href="guide.css?v=skip1">
+  <link rel="stylesheet" href="../player-header.css?v=nav13">
+  <link rel="stylesheet" href="guide.css?v=rv2">
   <script>
     try {
       const preferredLanguage = localStorage.getItem('nemo-lang') || (/^ja/i.test(navigator.language) ? 'ja' : /^zh/i.test(navigator.language) ? 'zh' : 'ko');
@@ -34,7 +34,7 @@
       document.title = 'NEMOB 디자인';
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=5">
+  <link rel="stylesheet" href="../site.css?v=7">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -44,7 +44,7 @@
         <a class="home-link" href="/nemob/" aria-label="홈" title="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="NEMOB 메뉴"><a data-nav="player" href="../player/">플레이어</a><a class="guide-link" href="./" aria-current="page"><span lang="ko">사용법</span> <span lang="zh-Hans" class="nav-zh">使用指南</span></a><a class="design-link" href="../design/"><span lang="ko">디자인</span> <span lang="zh-Hans" class="nav-zh">设计</span></a><a href="../piece/">피스</a><a href="../beatblue/">오리지널 IP</a></nav>
       </div>
-      <nav class="sub-nav" aria-label="개발 문서"><a href="../api/" target="_blank" rel="noopener"><span lang="ko">개발 규정</span> <span lang="zh-Hans" class="nav-zh">开发规范</span></a><a href="../skin/?lang=ko" target="_blank" rel="noopener"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav>
+      <nav class="sub-nav" aria-label="개발 문서"><a href="../api/" target="_blank" rel="noopener"><span lang="ko">개발 규정</span> <span lang="zh-Hans" class="nav-zh">开发规范</span><span class="sr-only">(새 창)</span></a><a href="../skin/?lang=ko" target="_blank" rel="noopener"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span><span class="sr-only">(새 창)</span></a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -156,7 +156,7 @@
           <button type="button" class="demo-reset" id="demo-fullscreen-close" autofocus>닫기</button>
         </header>
       </dialog>
-      <p id="design-unavailable" role="status" hidden>이 환경에서는 3D 인쇄 디자인을 표시할 수 없어요.</p>
+      <p id="design-unavailable" role="status" hidden>이 환경에서는 3D 디자인 미리보기를 표시할 수 없습니다.</p>
       <audio id="demo-audio" data-src="audio/card-demo.mp3?v=sonata-remix" preload="none"></audio>
     </section>
 
@@ -211,7 +211,7 @@
         <div class="faq-col">
         <h3 class="faq-group">피스·재생</h3>
         <details> <summary>피스를 넣었는데 음악이 바로 나오지 않아요.</summary> <p>피스가 피스 거치부에 들어갔는지, 커버가 완전히 닫혔는지, 볼륨 휠이 무음 위치에 있는지 확인하세요. 흰색 LED가 깜빡이면 오디오를 다운로드하는 중이에요. Wi-Fi 연결 안내가 들리면 연결 상태를 확인하세요.</p> </details>
-        <details> <summary>앨범 피스는 곡이 몇 개 재생되나요?</summary> <p>앨범 한 장에 연결된 피스예요. 피스를 넣고 커버를 닫으면 그 앨범의 수록곡을 모두 들을 수 있어요. 다운로드와 재생 방식은 <a href="../piece/#overview">피스 개요</a>에서 자세히 볼 수 있어요.</p> </details>
+        <details> <summary>앨범 피스는 곡이 몇 개 재생되나요?</summary> <p>그 앨범의 수록곡을 모두 들을 수 있어요. 앨범 피스는 앨범 한 장에 연결된 피스로, 피스를 넣고 커버를 닫으면 재생돼요. 다운로드와 재생 방식은 <a href="../piece/#overview">피스 개요</a>에서 자세히 볼 수 있어요.</p> </details>
         <details> <summary>시리즈 피스는 어떻게 다운로드하고 재생하나요?</summary> <p>하나의 주제로 엮은 음악을 피스 한 장에 한 곡씩 모으는 피스예요. 피스를 넣으면 연결된 한 곡이 재생되고, 곡이 끝나면 처음부터 반복 재생돼요. 다운로드와 재생 방식은 <a href="../piece/#overview">피스 개요</a>에서 자세히 볼 수 있어요.</p> </details>
         <details><summary>커버를 열면 어떻게 되나요?</summary><p>전면 커버는 35°까지 열려요. 재생 중 커버를 열면 음악이 멈춰요.</p></details>
         <details><summary>피스를 빼거나 바꾸면 어떻게 되나요?</summary><p>피스를 빼면 재생이 멈춰요. 같은 피스를 다시 넣으면 이어서 재생되고, 다른 피스를 넣으면 처음부터 재생돼요.</p></details>
@@ -267,7 +267,7 @@
         <dl class="top-labels">
           <div><dt><span class="button-number" aria-hidden="true">1</span>이전</dt><dd>이전 곡으로 이동해요.</dd></div>
           <div><dt><span class="button-number" aria-hidden="true">2</span>재생·일시정지</dt><dd>짧게 눌러 재생하거나 멈춰요.</dd></div>
-          <div><dt><span class="button-number" aria-hidden="true">2</span>랜덤 재생</dt><dd>3초간 길게 누르면 랜덤 재생이 켜지거나 꺼져요.</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">2</span>랜덤 재생 <small class="hold">(2번 길게)</small></dt><dd>3초간 길게 누르면 랜덤 재생이 켜지거나 꺼져요.</dd></div>
           <div><dt><span class="button-number" aria-hidden="true">3</span>다음</dt><dd>다음 곡으로 이동해요.</dd></div>
           <div><dt><span class="button-number" aria-hidden="true">4</span>상태 LED</dt><dd><a href="#status">LED 색상별 의미 보기</a></dd></div>
           <div><dt><span class="button-number" aria-hidden="true">5</span>볼륨 휠</dt><dd>휠을 돌려 음량을 조절하세요. 가장 작게 돌리면 무음이에요.</dd></div>
@@ -291,7 +291,7 @@
           <tr><th scope="row"><i class="led red led-fast" aria-hidden="true"></i>빨강 빠른 점멸</th><td>배터리 15% 이하</td><td><div class="led-sounds"><div><audio controls preload="none" src="audio/03_sfx_low_battery.mp3" aria-label="배터리 부족 듣기"></audio></div></div></td></tr>
           <tr><th scope="row"><i class="led blue led-slow" aria-hidden="true"></i>파랑 느린 점멸 (초당 1회)</th><td>앱 연결 또는 Wi-Fi 설정 중</td><td><div class="led-sounds"><div><span>Wi-Fi 설정 시작</span><audio controls preload="none" src="audio/04_voice_wifi_setup_enter.mp3" aria-label="Wi-Fi 설정 시작 듣기"></audio></div></div></td></tr>
           <tr><th scope="row"><i class="led yellow"></i>노랑 점멸</th><td>Wi-Fi 미연결</td><td><div class="led-sounds"><div><span>오디오 다운로드에 연결이 필요할 때</span><audio controls preload="none" src="audio/09_voice_wifi_connect_request.mp3" aria-label="오디오 다운로드에 연결이 필요할 때 듣기"></audio></div></div></td></tr>
-          <tr><th scope="row"><i class="led white"></i>흰색 깜빡임</th><td>오디오 다운로드 중</td><td><div class="led-sounds"><div><span>3초 경과 후 안내</span><audio controls preload="none" src="audio/10_voice_downloading_1.mp3" aria-label="3초 경과 후 안내 듣기"></audio></div><div><span>30초 경과 후 안내</span><audio controls preload="none" src="audio/11_voice_downloading_2.mp3" aria-label="30초 경과 후 안내 듣기"></audio></div></div></td></tr>
+          <tr><th scope="row"><i class="led white"></i>흰색 점멸</th><td>오디오 다운로드 중</td><td><div class="led-sounds"><div><span>3초 경과 후 안내</span><audio controls preload="none" src="audio/10_voice_downloading_1.mp3" aria-label="3초 경과 후 안내 듣기"></audio></div><div><span>30초 경과 후 안내</span><audio controls preload="none" src="audio/11_voice_downloading_2.mp3" aria-label="30초 경과 후 안내 듣기"></audio></div></div></td></tr>
           <tr><th scope="row"><i class="led orange"></i>주황</th><td>USB-C 충전 중</td><td>-</td></tr>
           <tr><th scope="row"><i class="led green"></i>초록</th><td>충전 완료</td><td>-</td></tr>
         </tbody>
@@ -314,7 +314,7 @@
           ledObserver.observe(ledTable);
         }
       </script>
-      <p class="fine-print">상태가 겹치면 저전력(빨강), 앱 연결·Wi-Fi 설정(파랑), Wi-Fi 미연결(노랑), 오디오 다운로드 중(흰색) 순으로 우선 표시돼요.</p>
+      <p class="fine-print">상태가 겹치면 배터리 부족(빨강), 앱 연결·Wi-Fi 설정(파랑), Wi-Fi 미연결(노랑), 오디오 다운로드 중(흰색) 순으로 우선 표시돼요.</p>
     </section>
     <section id="sounds" class="guide-section" aria-labelledby="sounds-heading">
       <div class="section-head">
@@ -359,10 +359,10 @@
     </div>
   </dialog>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-  <script defer src="../language-picker.js?v=4"></script>
+  <script defer src="../language-picker.js?v=5"></script>
   <script defer src="../zoom-viewer.js?v=2"></script>
   <script defer src="guide.js?v=zoom1"></script>
-  <script defer src="card-demo.js?v=real1"></script>
-  <script defer src="../top-button.js?v=pos1"></script>
+  <script defer src="card-demo.js?v=touch1"></script>
+  <script defer src="../top-button.js?v=rv1"></script>
 </body>
 </html>

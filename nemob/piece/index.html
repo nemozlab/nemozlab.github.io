@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1b2233">
   <title>NEMOB 피스</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../player-header.css?v=nav12">
+  <link rel="stylesheet" href="../player-header.css?v=nav13">
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/piece/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/piece/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/piece/zh.html">
@@ -59,7 +59,7 @@
       if (preferredLanguage === 'ja' || preferredLanguage === 'zh') location.replace(preferredLanguage + '.html' + location.search + location.hash);
     } catch {}
   </script>
-  <link rel="stylesheet" href="../site.css?v=5">
+  <link rel="stylesheet" href="../site.css?v=7">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -69,7 +69,7 @@
         <a class="home-link" href="/nemob/" aria-label="홈" title="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="NEMOB 메뉴"><a data-nav="player" href="../player/">플레이어</a><a class="guide-link" href="../guide/">사용법</a><a class="design-link" href="../design/">디자인</a><a href="./" aria-current="page">피스</a><a href="../beatblue/">오리지널 IP</a></nav>
       </div>
-      <nav class="sub-nav" aria-label="개발 문서"><a href="../api/" target="_blank" rel="noopener">개발 규정</a><a href="../skin/?lang=ko" target="_blank" rel="noopener">스킨</a></nav>
+      <nav class="sub-nav" aria-label="개발 문서"><a href="../api/" target="_blank" rel="noopener">개발 규정<span class="sr-only">(새 창)</span></a><a href="../skin/?lang=ko" target="_blank" rel="noopener">스킨<span class="sr-only">(새 창)</span></a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -94,8 +94,8 @@
       <p>앨범 피스는 한 장에 앨범 한 장이, 시리즈 피스는 한 장에 한 곡이 연결됩니다. 시리즈 피스는 여러 장을 모아 하나의 시리즈를 완성합니다.</p>
       <div class="scroll"><table class="cmp"><thead><tr><th></th><th>앨범 피스</th><th>시리즈 피스</th></tr></thead><tbody>
       <tr><th>연결된 음악</th><td>앨범 한 장</td><td>한 곡</td></tr>
-      <tr><th>시리즈</th><td>-</td><td>가차형 시리즈</td></tr>
-      <tr><th>다운로드</th><td>오디오가 저장되어 있지 않으면, Wi-Fi에 연결된 상태에서 피스를 인식할 때 그 앨범의 수록곡을 모두 내려받습니다.</td><td>플레이어가 Wi-Fi에 연결되면 가차형 시리즈 오디오를 모두 미리 내려받습니다.</td></tr>
+      <tr><th>시리즈</th><td>앨범형 시리즈</td><td>가차형 시리즈</td></tr>
+      <tr><th>다운로드</th><td>오디오가 저장되어 있지 않으면, Wi-Fi에 연결된 상태에서 피스를 인식할 때 그 앨범이 속한 시리즈의 오디오를 모두 내려받습니다.</td><td>플레이어가 Wi-Fi에 연결되면 가차형 시리즈 오디오를 모두 미리 내려받습니다.</td></tr>
       <tr><th>재생</th><td>앨범의 수록곡을 모두 들을 수 있습니다. 이전·다음 버튼으로 곡을 바꾸고, 마지막 곡이 끝나면 재생이 멈춥니다.</td><td>피스에 연결된 한 곡만 재생됩니다. 곡이 끝나면 처음부터 다시 반복 재생됩니다.</td></tr>
       <tr><th>예시</th><td>A2O SOUL · SUPERSTAR 피스 한 장으로 앨범 수록곡을 모두 듣습니다.</td><td>20곡 시리즈라면 피스 20장을 모아 한 곡씩 듣습니다.</td></tr>
       </tbody></table></div>
@@ -144,8 +144,8 @@
     <form method="dialog"><button type="submit" aria-label="닫기" title="닫기">✕</button></form>
     <img alt="">
   </dialog>
-  <script defer src="../top-button.js?v=pos1"></script>
-  <script defer src="../language-picker.js?v=4"></script>
+  <script defer src="../top-button.js?v=rv1"></script>
+  <script defer src="../language-picker.js?v=5"></script>
   <script defer src="../zoom-viewer.js?v=2"></script>
   <script>
     addEventListener('DOMContentLoaded', () => {

@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/guide/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/guide/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/guide/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=nav12">
-  <link rel="stylesheet" href="guide.css?v=skip1">
+  <link rel="stylesheet" href="../player-header.css?v=nav13">
+  <link rel="stylesheet" href="guide.css?v=rv2">
   <script>
     document.documentElement.dataset.navLang = 'ja';
 
@@ -31,17 +31,17 @@
       document.title = 'NEMOB デザイン';
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=5">
+  <link rel="stylesheet" href="../site.css?v=7">
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
   <header class="site-head">
     <div class="player-header">
       <div class="page-heading">
-        <a class="home-link" href="ja.html" aria-label="ホーム" title="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+        <a class="home-link" href="../player/ja.html" aria-label="ホーム" title="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
         <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="../player/ja.html">プレーヤー</a><a class="guide-link" href="./ja.html" aria-current="page">使い方</a><a class="design-link" href="../design/ja.html">デザイン</a><a href="../piece/ja.html">ピース</a><a href="../beatblue/ja.html">オリジナルIP</a></nav>
       </div>
-      <nav class="sub-nav" aria-label="開発資料"><a href="../api/ja.html" target="_blank" rel="noopener">開発規定</a><a href="../skin/?lang=ja" target="_blank" rel="noopener">スキン</a></nav>
+      <nav class="sub-nav" aria-label="開発資料"><a href="../api/ja.html" target="_blank" rel="noopener">開発規定<span class="sr-only">(新しいウィンドウ)</span></a><a href="../skin/?lang=ja" target="_blank" rel="noopener">スキン<span class="sr-only">(新しいウィンドウ)</span></a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -153,7 +153,7 @@
           <button type="button" class="demo-reset" id="demo-fullscreen-close" autofocus>閉じる</button>
         </header>
       </dialog>
-      <p id="design-unavailable" role="status" hidden>この環境では3D印刷デザインを表示できません。</p>
+      <p id="design-unavailable" role="status" hidden>この環境では3Dデザインのプレビューを表示できません。</p>
       <audio id="demo-audio" data-src="audio/card-demo.mp3?v=sonata-remix" preload="none"></audio>
     </section>
 
@@ -208,7 +208,7 @@
         <div class="faq-col">
         <h3 class="faq-group">ピース・再生</h3>
         <details> <summary>ピースを入れたのに、すぐに音楽が流れません。</summary> <p>ピースがピースホルダーに入っているか、カバーが完全に閉じているか、ボリュームホイールがミュートの位置になっていないかを確認してください。白いLEDが点滅していれば、オーディオをダウンロード中です。Wi-Fi接続の案内が聞こえたら、接続状態を確認してください。</p> </details>
-        <details> <summary>アルバムピースでは何曲再生されますか？</summary> <p>アルバム1枚に紐づいたピースです。ピースを入れてカバーを閉じると、そのアルバムの全収録曲を聴けます。 ダウンロードと再生の仕組みは<a href="../piece/ja.html#overview">ピース概要</a>で詳しく説明しています。</p> </details>
+        <details> <summary>アルバムピースでは何曲再生されますか？</summary> <p>そのアルバムの全収録曲を聴けます。アルバムピースはアルバム1枚に紐づいたピースで、ピースを入れてカバーを閉じると再生されます。ダウンロードと再生の仕組みは<a href="../piece/ja.html#overview">ピース概要</a>で詳しく説明しています。</p> </details>
         <details> <summary>シリーズピースはどのようにダウンロード・再生しますか？</summary> <p>ひとつのテーマでまとめた音楽を、ピース1枚につき1曲ずつ集めるピースです。ピースを入れると紐づいた1曲が再生され、曲が終わると最初から繰り返し再生されます。 ダウンロードと再生の仕組みは<a href="../piece/ja.html#overview">ピース概要</a>で詳しく説明しています。</p> </details>
         <details><summary>カバーを開けるとどうなりますか？</summary><p>前面カバーは35°まで開きます。再生中にカバーを開けると音楽が止まります。</p></details>
         <details><summary>ピースを抜いたり入れ替えたりするとどうなりますか？</summary><p>ピースを抜くと再生が止まります。同じピースを入れ直すと続きから再生され、別のピースを入れると最初から再生されます。</p></details>
@@ -264,7 +264,7 @@
         <dl class="top-labels">
           <div><dt><span class="button-number" aria-hidden="true">1</span>前へ</dt><dd>前の曲に移動します。</dd></div>
           <div><dt><span class="button-number" aria-hidden="true">2</span>再生・一時停止</dt><dd>短く押すと再生・停止します。</dd></div>
-          <div><dt><span class="button-number" aria-hidden="true">2</span>シャッフル再生</dt><dd>3秒間長押しすると、シャッフル再生がオン・オフになります。</dd></div>
+          <div><dt><span class="button-number" aria-hidden="true">2</span>シャッフル再生 <small class="hold">（2番を長押し）</small></dt><dd>3秒間長押しすると、シャッフル再生がオン・オフになります。</dd></div>
           <div><dt><span class="button-number" aria-hidden="true">3</span>次へ</dt><dd>次の曲に移動します。</dd></div>
           <div><dt><span class="button-number" aria-hidden="true">4</span>ステータスLED</dt><dd><a href="#status">LEDの色ごとの意味を見る</a></dd></div>
           <div><dt><span class="button-number" aria-hidden="true">5</span>ボリュームホイール</dt><dd>ホイールを回して音量を調整します。いちばん小さくするとミュートになります。</dd></div>
@@ -356,10 +356,10 @@
     </div>
   </dialog>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-  <script defer src="../language-picker.js?v=4"></script>
+  <script defer src="../language-picker.js?v=5"></script>
   <script defer src="../zoom-viewer.js?v=2"></script>
   <script defer src="guide.js?v=zoom1"></script>
-  <script defer src="card-demo.js?v=real1"></script>
-  <script defer src="../top-button.js?v=pos1"></script>
+  <script defer src="card-demo.js?v=touch1"></script>
+  <script defer src="../top-button.js?v=rv1"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NEMOB 플레이어 개요, 구성과 사양, 실물 사진">
+  <meta name="description" content="NEMOB 플레이어 개요, 제품 사양, 실물 사진">
   <meta name="theme-color" content="#1b2233">
   <title>NEMOB 플레이어</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
@@ -52,16 +52,30 @@
     .zoom img.drag{cursor:grabbing}
     .zoom form{position:absolute;top:12px;right:12px;z-index:1;margin:0}
     .zoom button{width:44px;height:44px;padding:0;font:300 30px/44px sans-serif;color:#fff;text-shadow:0 0 6px #000;background:transparent;border:0;cursor:pointer}
-    .hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:20px 0 8px}
+    .size{display:flex;align-items:center;gap:28px;margin:18px 0 8px;padding:18px 20px;background:#f4f5f6;border-radius:12px}
+    .size-num{display:grid;gap:2px;flex:none}
+    .size-h{font-size:13px;color:var(--site-muted,#686868)}
+    .size-num strong{font-size:24px;font-weight:700;color:#222;line-height:1.2}
+    .size-num span:last-child{font-size:14px}
+    .sizecmp{width:min(100%,420px);height:auto;margin-left:auto}
+    .sizecmp text{font-family:inherit;fill:#222}
+    .sizecmp .in{font-size:26px;fill:#8a949c}
+    .sizecmp .nm{font-size:24px;font-weight:600}
+    .sizecmp .dm{font-size:22px;fill:#686868}
+    .hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:16px 0 8px}
     .hero figure{background:#f4f5f6;border-radius:12px;padding:16px}
-    .hero img{aspect-ratio:1;object-fit:contain}
+    .hero img{aspect-ratio:746/673;object-fit:contain}
+    .dots{margin:0;padding-left:1.2em}.dots li{margin:4px 0}
     .flow{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 10px;padding:0;list-style:none;counter-reset:f}
     .flow li{counter-increment:f;display:flex;align-items:center;gap:8px;font-weight:600}
     .flow li::before{content:counter(f);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--site-mist,#e8f9f9);color:var(--site-accent,#08777a);font-size:13px}
+    .steps{margin:0;padding-left:1.4em}.steps li{margin:6px 0}.steps strong{font-weight:600;margin-right:6px}
+    .more{margin:20px 0 0;color:var(--site-muted,#686868)}
     .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:0 0 20px}
     .gallery figure{background:#f4f5f6;border-radius:10px;padding:10px}
     .gallery img{aspect-ratio:1;object-fit:contain}
     table tbody th{white-space:nowrap}
+    @media(max-width:600px){.size{flex-direction:column;align-items:flex-start;gap:14px}.sizecmp{margin:0;width:100%}}
     @media(max-width:520px){.gallery{grid-template-columns:repeat(2,1fr);gap:8px}.hero{gap:8px}.hero figure{padding:8px}table tbody th{white-space:normal}}
   </style>
   <script>
@@ -89,7 +103,7 @@
       </details>
     </div>
   
-    <nav class="contents section-tabs view-menu" aria-label="목차"><a href="#overview" aria-current="location">플레이어 개요</a><a href="#spec">구성과 사양</a><a href="#photos">실물 사진</a></nav>
+    <nav class="contents section-tabs view-menu" aria-label="목차"><a href="#overview" aria-current="location">플레이어 개요</a><a href="#spec">제품 사양</a><a href="#photos">실물 사진</a></nav>
   </header>
 
   <main id="main">
@@ -97,21 +111,22 @@
     <section id="overview">
       <h2>1. 플레이어 개요</h2>
       <p class="def">NEMOB는 피스를 넣으면 피스에 담긴 음악을 바로 재생하는 손바닥 크기의 콜렉터블 뮤직 플레이어예요.</p>
-      <p>투명 전면 커버로 피스 디자인이 그대로 보여서, 재생하지 않을 때는 진열 굿즈로 쓸 수 있어요.</p>
-      <p>피스를 바꿔 끼우는 방식이라 앨범과 시리즈를 모을 수 있는 새로운 피지컬 음반 포맷이에요.</p>
-      <div class="hero"><figure><a href="photos/IMG_0213.webp" data-zoom><img src="photos/IMG_0213-s.webp" width="480" height="640" alt="커버를 닫은 모습" loading="lazy"></a><figcaption>커버를 닫은 모습</figcaption></figure><figure><a href="photos/IMG_0224.webp" data-zoom><img src="photos/IMG_0224-s.webp" width="546" height="640" alt="커버를 연 모습" loading="lazy"></a><figcaption>커버를 연 모습</figcaption></figure></div>
-      <div class="item"><h3>사용 흐름</h3><ol class="flow"><li>커버 열기</li><li>피스 넣기</li><li>바로 재생</li></ol><p>전원 켜기, Wi-Fi 연결, 버튼 조작은 <a href="../guide/">사용법</a>에서 자세히 볼 수 있어요.</p></div>
-      <div class="item"><h3>피스와 NEMOZ 앱</h3><p>피스는 네모앨범과 같은 NFC 규격이라 NEMOZ 앱에도 바로 등록할 수 있어요. 피스 종류와 재생 방식은 <a href="../piece/">피스 개요</a>에서 볼 수 있어요.</p></div>
+      <div class="size"><div class="size-num"><span class="size-h">크기</span><strong>65 × 52 × 22 mm</strong><span>신용카드보다 작은 손바닥 크기예요.</span></div><svg class="sizecmp" viewBox="0 0 658 300" role="img" aria-label="NEMOB 65 × 52 mm, 신용카드 85.6 × 54 mm"><rect x="1" y="12" width="340.4" height="215.9" rx="13" fill="#eef1f3" stroke="#b9c0c6" stroke-width="1.5"/><text x="171.2" y="126.0" text-anchor="middle" class="in">신용카드</text><image href="images/player-front.webp" x="390.4" y="19.8" width="260.0" height="208.1" preserveAspectRatio="xMidYMax meet"/><text x="171.2" y="261.9" text-anchor="middle" class="nm">신용카드</text><text x="171.2" y="289.9" text-anchor="middle" class="dm">85.6 × 54 mm</text><text x="520.4" y="261.9" text-anchor="middle" class="nm">NEMOB</text><text x="520.4" y="289.9" text-anchor="middle" class="dm">65 × 52 mm</text></svg></div>
+      <div class="hero"><figure><a href="images/player-closed.webp" data-zoom><img src="images/player-closed.webp" width="746" height="673" alt="커버를 닫은 모습" loading="lazy"></a><figcaption>커버를 닫은 모습</figcaption></figure><figure><a href="images/player-open.webp" data-zoom><img src="images/player-open.webp" width="746" height="673" alt="커버를 연 모습" loading="lazy"></a><figcaption>커버를 연 모습</figcaption></figure></div>
+      <div class="item"><h3>어떤 제품인가요</h3><p>투명 전면 커버로 피스 디자인이 그대로 보여서, 재생하지 않을 때는 진열 굿즈가 돼요.</p><p>피스를 바꿔 끼우는 방식이라 앨범과 시리즈를 모을 수 있는 새로운 피지컬 음반 포맷이에요.</p><p>피스는 NEMOZ 앱에도 등록할 수 있어 플레이어와 앱에서 같은 음악을 소장하고 들을 수 있어요.</p></div>
+      <div class="item"><h3>제품 구성</h3><div class="scroll"><table><thead><tr><th>구성</th><th>설명</th></tr></thead><tbody><tr><th>NEMOB 본체</th><td>피스를 넣으면 음악이 재생되는 플레이어</td></tr><tr><th>앨범 피스</th><td>K-POP 아티스트의 음악을 담은 한정판 피스</td></tr><tr><th>아트 피스</th><td>애니메이션, 게임, 캐릭터 작가와 협업한 수집용 피스</td></tr><tr><th>공피스</th><td>원하는 음악을 직접 담아 만드는 나만의 피스</td></tr><tr><th>교체형 스킨</th><td>본체 외관을 바꿔 꾸미는 스킨</td></tr><tr><th>아티스트 에디션</th><td>아티스트의 컬러와 로고를 입힌 한정판 플레이어</td></tr></tbody></table></div></div>
+      <div class="item"><h3>어떻게 판매하나요</h3><ul class="dots"><li>본체를 한 번 구매하면, 피스와 스킨을 계속 모으며 즐기는 구조예요.</li><li>네모즈 공식 스토어 네모즈샵에서 전 세계 팬에게 직접 판매해요.</li><li>앨범 피스와 아티스트 에디션은 아티스트별 한정판으로 출시해요.</li></ul></div>
+      <div class="item"><h3>어떻게 만드나요</h3><ol class="flow"><li>설계 확정</li><li>금형 제작</li><li>시제품·품질 테스트</li><li>양산</li></ol><p>피스는 60 × 40 mm 안에서 모양과 소재(PVC, 종이, 아크릴, 투명 PET 등)를 자유롭게 만들 수 있어, 아티스트와 작품마다 다른 디자인으로 제작해요.</p></div>
+      <div class="item"><h3>어떻게 알리나요</h3><ol class="steps"><li><strong>K-POP 앨범 피스</strong> 아티스트 한정판 앨범 피스를 네모즈샵에서 단독 출시해 팬덤과 함께 시작해요.</li><li><strong>서브컬처 IP</strong> 애니메이션·게임 IP와 협업해 피스 자체를 수집품으로 키워요.</li><li><strong>아트 피스</strong> 일러스트레이터·캐릭터 작가와 함께 소장 가치가 높은 아트 피스를 선보여요.</li><li><strong>커뮤니티</strong> 디자인 공모전과 공피스 커스텀으로 팬이 직접 만드는 문화를 넓혀요.</li></ol></div>
+      <p class="more">전원, Wi-Fi 연결, 버튼 조작은 <a href="../guide/">사용법</a>에서 볼 수 있어요.</p>
     </section>
     <section id="spec">
-      <h2>2. 구성과 사양</h2>
-      <div class="item"><h3>구성</h3><div class="scroll"><table><thead><tr><th>구성</th><th>위치</th><th>설명</th></tr></thead><tbody><tr><th>버튼 3개</th><td>윗면</td><td>이전 · 재생/일시정지 · 다음. 재생/일시정지 버튼을 길게 누르면 랜덤 재생이 켜지거나 꺼져요.</td></tr><tr><th>상태 LED</th><td>윗면 오른쪽</td><td>충전, 다운로드, 배터리 상태를 색으로 알려 줘요.</td></tr><tr><th>볼륨 휠</th><td>왼쪽 측면</td><td>휠을 돌려 음량을 조절해요. 끝까지 내리면 음소거돼요.</td></tr><tr><th>USB-C 포트</th><td>오른쪽 측면 위</td><td>충전 케이블을 연결해요.</td></tr><tr><th>전원 버튼</th><td>오른쪽 측면 아래</td><td>플레이어를 켜고 꺼요.</td></tr><tr><th>투명 전면 커버</th><td>앞면</td><td>35°까지 열려요. 커버를 열고 피스를 넣거나 바꿔요. 닫으면 피스 디자인이 그대로 보여요.</td></tr><tr><th>스피커</th><td>뒷면</td><td>Ø32 mm, 2W 스피커가 들어 있어요.</td></tr></tbody></table></div></div>
-      <div class="item"><h3>주요 기능</h3><div class="scroll"><table><thead><tr><th>기능</th><th>설명</th></tr></thead><tbody><tr><th>넣으면 재생</th><td>피스 한 장에 여러 곡을 담을 수 있어요. 같은 피스를 다시 넣으면 이어서 재생돼요.</td></tr><tr><th>3버튼 조작</th><td>이전 / 재생·일시정지 / 다음. 길게 누르면 랜덤 재생</td></tr><tr><th>볼륨 휠</th><td>측면 휠로 조절, 끝까지 내리면 음소거</td></tr><tr><th>상태 LED</th><td>충전 주황 · 완충 초록 · 배터리 부족 빨강 · 다운로드 흰색</td></tr><tr><th>투명 전면 커버</th><td>피스 디자인이 그대로 보이는 디스플레이형</td></tr><tr><th>충전·Wi-Fi</th><td>USB-C 충전 · 처음 한 번 Wi-Fi 연결 · 무선 업데이트</td></tr></tbody></table></div></div>
-      <div class="item"><h3>제품 사양</h3><div class="scroll"><table><thead><tr><th>항목</th><th>사양</th></tr></thead><tbody><tr><th>크기</th><td>65.01 × 52.02 × 22.07 mm (스피커 포함 두께 23.67 mm), 손바닥 크기</td></tr><tr><th>저장 공간</th><td>8GB 내장 · 약 1,000곡 · 오프라인 재생</td></tr><tr><th>배터리</th><td>600 mAh 리튬폴리머 · 연속 재생 약 4시간 · USB-C 충전</td></tr><tr><th>스피커</th><td>Ø32 mm · 2W 내장</td></tr><tr><th>연결</th><td>Wi-Fi 2.4GHz · 블루투스(BLE, NEMOZ 앱 연결용)</td></tr><tr><th>피스 규격</th><td>60 × 40 mm · 두께 0.8~1.5 mm</td></tr></tbody></table></div></div>
+      <h2>2. 제품 사양</h2>
+      <div class="scroll"><table><thead><tr><th>항목</th><th>사양</th></tr></thead><tbody><tr><th>크기</th><td>65.01 × 52.02 × 22.07 mm (스피커 포함 두께 23.67 mm)</td></tr><tr><th>저장 공간</th><td>8GB 내장 · 약 1,000곡 · 오프라인 재생</td></tr><tr><th>배터리</th><td>600 mAh 리튬폴리머 · 연속 재생 약 4시간 · USB-C 충전</td></tr><tr><th>스피커</th><td>Ø32 mm · 2W 내장</td></tr><tr><th>연결</th><td>Wi-Fi 2.4GHz · 블루투스(BLE, NEMOZ 앱 연결용)</td></tr><tr><th>전면 커버</th><td>투명 커버 · 35° 열림</td></tr><tr><th>피스 규격</th><td>60 × 40 mm · 두께 0.8~1.5 mm</td></tr></tbody></table></div>
+      <p class="more">각 부분의 위치와 조작 방법은 <a href="../guide/#controls">사용법</a>에서 볼 수 있어요.</p>
     </section>
     <section id="photos">
       <h2>3. 실물 사진</h2>
-      <p class="def">도색을 마친 NEMOB 실물 사진이에요. 사진을 누르면 크게 볼 수 있어요.</p>
       <div class="item"><h3>커버를 닫은 모습</h3><div class="gallery"><figure><a href="photos/IMG_0211.webp" data-zoom><img src="photos/IMG_0211-s.webp" width="640" height="581" alt="NEMOB 실물 사진, 커버를 닫은 모습 1" loading="lazy"></a></figure><figure><a href="photos/IMG_0212.webp" data-zoom><img src="photos/IMG_0212-s.webp" width="640" height="577" alt="NEMOB 실물 사진, 커버를 닫은 모습 2" loading="lazy"></a></figure><figure><a href="photos/IMG_0213.webp" data-zoom><img src="photos/IMG_0213-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 커버를 닫은 모습 3" loading="lazy"></a></figure><figure><a href="photos/IMG_0214.webp" data-zoom><img src="photos/IMG_0214-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 커버를 닫은 모습 4" loading="lazy"></a></figure><figure><a href="photos/IMG_0215.webp" data-zoom><img src="photos/IMG_0215-s.webp" width="640" height="625" alt="NEMOB 실물 사진, 커버를 닫은 모습 5" loading="lazy"></a></figure><figure><a href="photos/IMG_0216.webp" data-zoom><img src="photos/IMG_0216-s.webp" width="640" height="480" alt="NEMOB 실물 사진, 커버를 닫은 모습 6" loading="lazy"></a></figure><figure><a href="photos/IMG_0217.webp" data-zoom><img src="photos/IMG_0217-s.webp" width="640" height="480" alt="NEMOB 실물 사진, 커버를 닫은 모습 7" loading="lazy"></a></figure><figure><a href="photos/IMG_0218.webp" data-zoom><img src="photos/IMG_0218-s.webp" width="640" height="480" alt="NEMOB 실물 사진, 커버를 닫은 모습 8" loading="lazy"></a></figure><figure><a href="photos/IMG_0219.webp" data-zoom><img src="photos/IMG_0219-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 커버를 닫은 모습 9" loading="lazy"></a></figure><figure><a href="photos/IMG_0220.webp" data-zoom><img src="photos/IMG_0220-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 커버를 닫은 모습 10" loading="lazy"></a></figure></div></div>
       <div class="item"><h3>커버를 연 모습</h3><div class="gallery"><figure><a href="photos/IMG_0221.webp" data-zoom><img src="photos/IMG_0221-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 커버를 연 모습 1" loading="lazy"></a></figure><figure><a href="photos/IMG_0222.webp" data-zoom><img src="photos/IMG_0222-s.webp" width="640" height="582" alt="NEMOB 실물 사진, 커버를 연 모습 2" loading="lazy"></a></figure><figure><a href="photos/IMG_0223.webp" data-zoom><img src="photos/IMG_0223-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 커버를 연 모습 3" loading="lazy"></a></figure><figure><a href="photos/IMG_0224.webp" data-zoom><img src="photos/IMG_0224-s.webp" width="546" height="640" alt="NEMOB 실물 사진, 커버를 연 모습 4" loading="lazy"></a></figure><figure><a href="photos/IMG_0225.webp" data-zoom><img src="photos/IMG_0225-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 커버를 연 모습 5" loading="lazy"></a></figure><figure><a href="photos/IMG_0226.webp" data-zoom><img src="photos/IMG_0226-s.webp" width="640" height="577" alt="NEMOB 실물 사진, 커버를 연 모습 6" loading="lazy"></a></figure><figure><a href="photos/IMG_0227.webp" data-zoom><img src="photos/IMG_0227-s.webp" width="640" height="480" alt="NEMOB 실물 사진, 커버를 연 모습 7" loading="lazy"></a></figure><figure><a href="photos/IMG_0228.webp" data-zoom><img src="photos/IMG_0228-s.webp" width="640" height="595" alt="NEMOB 실물 사진, 커버를 연 모습 8" loading="lazy"></a></figure><figure><a href="photos/IMG_0229.webp" data-zoom><img src="photos/IMG_0229-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 커버를 연 모습 9" loading="lazy"></a></figure><figure><a href="photos/IMG_0230.webp" data-zoom><img src="photos/IMG_0230-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 커버를 연 모습 10" loading="lazy"></a></figure></div></div>
       <div class="item"><h3>위에서 본 모습</h3><div class="gallery"><figure><a href="photos/IMG_0231.webp" data-zoom><img src="photos/IMG_0231-s.webp" width="640" height="480" alt="NEMOB 실물 사진, 위에서 본 모습 1" loading="lazy"></a></figure><figure><a href="photos/IMG_0232.webp" data-zoom><img src="photos/IMG_0232-s.webp" width="640" height="266" alt="NEMOB 실물 사진, 위에서 본 모습 2" loading="lazy"></a></figure><figure><a href="photos/IMG_0234.webp" data-zoom><img src="photos/IMG_0234-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 위에서 본 모습 3" loading="lazy"></a></figure><figure><a href="photos/IMG_0235.webp" data-zoom><img src="photos/IMG_0235-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 위에서 본 모습 4" loading="lazy"></a></figure><figure><a href="photos/IMG_0237.webp" data-zoom><img src="photos/IMG_0237-s.webp" width="640" height="585" alt="NEMOB 실물 사진, 위에서 본 모습 5" loading="lazy"></a></figure><figure><a href="photos/IMG_0239.webp" data-zoom><img src="photos/IMG_0239-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 위에서 본 모습 6" loading="lazy"></a></figure><figure><a href="photos/IMG_0241.webp" data-zoom><img src="photos/IMG_0241-s.webp" width="480" height="640" alt="NEMOB 실물 사진, 위에서 본 모습 7" loading="lazy"></a></figure></div></div>

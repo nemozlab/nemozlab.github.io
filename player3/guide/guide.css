@@ -278,19 +278,16 @@ html:has(.demo-fullscreen[open]) { overflow: hidden; }
   .demo-fullscreen .demo-instruction[data-error] { grid-column: 2; grid-row: 2; align-self: end; }
 }
 
-.photo-dialog{width:min(100% - 32px,620px);max-height:calc(100dvh - 32px);padding:16px 20px 20px;border:0;border-radius:12px;color:var(--ink);background:var(--white)}
-.photo-dialog::backdrop{background:#151a1db3}
-.photo-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.photo-dialog-head h2{font-size:16px;font-weight:600}
-.photo-dialog-head button{font:600 14px Pretendard,system-ui,sans-serif;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);cursor:pointer}
-.photo-dialog-visual{display:grid;place-items:center;background:#eef1f3;border-radius:8px;padding:12px}
-.photo-dialog-visual img{width:auto;height:auto;max-height:min(62dvh,540px)}
-.photo-dialog-visual[data-power] img{height:min(50dvh,380px)}
-.photo-dialog-visual[data-power] .power-caption { position: absolute; left: 80%; top: 49%; transform: translateY(-50%); }
-.photo-dialog-visual[data-power] .dialog-photo-frame { margin-right: 70px; }
-.dialog-photo-frame{position:relative;max-width:100%}
-.photo-dialog-visual[data-cover] .dialog-photo-frame{width:min(100%,calc(62dvh * 1.09),589px)}
-.photo-dialog-visual[data-cover] img{width:100%;max-height:none}
+.photo-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000e;overflow:hidden;touch-action:none}
+.photo-dialog::backdrop{background:#000e}
+.photo-dialog-head h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.photo-dialog-head form{position:absolute;top:12px;right:12px;z-index:1;margin:0}
+.photo-dialog-head button{width:44px;height:44px;padding:0;font:300 30px/44px sans-serif;color:#fff;text-shadow:0 0 6px #000;background:transparent;border:0;cursor:pointer}
+.photo-dialog-visual{position:absolute;inset:0}
+.dialog-photo-frame{position:absolute;left:50%;top:50%;transform-origin:center;cursor:grab;user-select:none}
+.dialog-photo-frame.drag{cursor:grabbing}
+.dialog-photo-frame img{display:block;max-width:none;max-height:none;height:auto;border-radius:8px;-webkit-user-drag:none}
+.photo-dialog-visual[data-power] .power-caption{position:absolute;left:calc(100% + 12px);top:49%;transform:translateY(-50%);font-size:18px;color:#5fd3a6}
 .cover-photo{gap:5px;align-content:center}
 .cover-frame{display:block;position:relative;width:min(100%,155px)}
 .cover-frame img{width:100%;height:auto}

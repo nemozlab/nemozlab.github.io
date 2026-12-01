@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/guide/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/guide/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/guide/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=nav7">
+  <link rel="stylesheet" href="../player-header.css?v=nav10">
   <link rel="stylesheet" href="guide.css?v=faq1">
   <script>
     document.documentElement.dataset.navLang = 'ja';
@@ -31,7 +31,7 @@
       document.title = 'NEMOB デザイン';
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=3">
+  <link rel="stylesheet" href="../site.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
@@ -39,8 +39,9 @@
     <div class="player-header">
       <div class="page-heading">
         <a class="home-link" href="ja.html" aria-label="ホーム" title="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
-        <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="../player/ja.html">プレーヤー</a><a class="guide-link" href="./ja.html" aria-current="page">使い方</a><a href="../api/ja.html">API仕様</a><a class="design-link" href="../design/ja.html">デザイン</a><a href="../piece/ja.html">ピース</a><a href="../beatblue/ja.html">オリジナルIP</a><a href="../skin/?lang=ja">スキン</a></nav>
+        <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="../player/ja.html">プレーヤー</a><a class="guide-link" href="./ja.html" aria-current="page">使い方</a><a class="design-link" href="../design/ja.html">デザイン</a><a href="../piece/ja.html">ピース</a><a href="../beatblue/ja.html">オリジナルIP</a></nav>
       </div>
+      <nav class="sub-nav" aria-label="開発資料"><a href="../api/ja.html">API仕様</a><a href="../skin/?lang=ja">スキン</a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -214,14 +215,14 @@
         <details id="shuffle"> <summary>シャッフル再生のオン・オフ</summary> <p>上面中央の再生・一時停止ボタン（2番）を3秒間押すと、効果音とともにシャッフル再生がオンになります。複数曲が収録されたアルバムピースの曲を、順番を入れ替えて聴けます。順番どおりに聴きたいときは、同じボタンをもう一度3秒間押してください。</p> </details>
         </div>
         <div class="faq-col">
-        <h3 class="faq-group">アプリ登録</h3>
-        <details> <summary>スマートフォンにタッチするのと、プレーヤーに入れるのはどう違いますか？</summary> <p>スマートフォンにタッチすると、NEMOZアプリにピースを登録できます。NEMOBで音楽を聴くには、同じピースをプレーヤーに入れてカバーを閉じてください。音源がプレーヤーに保存されれば、スマートフォンがなくても聴けます。プレーヤーで再生できるのは、シリーズに含まれるアルバムだけです。</p> </details>
-        <details> <summary>スマートフォンにタッチしてもNEMOZのリンクが表示されません。</summary> <p>スマートフォンのロックを解除し、NFCをオンにする設定がある機種ではオンになっているか確認してください。カードケースや厚手のケースを外し、ピースをスマートフォンの背面に数秒間当ててみてください。それでもリンクが表示されない場合は、ピースのNFCの状態についてカスタマーセンターにお問い合わせください。</p> </details>
-        </div>
-        <div class="faq-col">
         <h3 class="faq-group">電源・初期化</h3>
         <details><summary>電源が自動で切れる条件は何ですか？</summary><p>再生が止まったまま5分経過するか、ピースを抜いてから5分経過すると電源が切れます。2つの条件のうち、先に満たされた方が適用されます。</p></details>
         <details> <summary>プレーヤーを初期化する</summary> <p>プレーヤーの電源を切った後、上面の前へボタンと次へボタン（1番と3番）を同時に押したまま電源を入れます。初期化が終わると終了音が鳴り、プレーヤーの電源が切れます。</p> </details>
+        </div>
+        <div class="faq-col">
+        <h3 class="faq-group">アプリ登録</h3>
+        <details> <summary>スマートフォンにタッチするのと、プレーヤーに入れるのはどう違いますか？</summary> <p>スマートフォンにタッチすると、NEMOZアプリにピースを登録できます。NEMOBで音楽を聴くには、同じピースをプレーヤーに入れてカバーを閉じてください。音源がプレーヤーに保存されれば、スマートフォンがなくても聴けます。プレーヤーで再生できるのは、シリーズに含まれるアルバムだけです。</p> </details>
+        <details> <summary>スマートフォンにタッチしてもNEMOZのリンクが表示されません。</summary> <p>スマートフォンのロックを解除し、NFCをオンにする設定がある機種ではオンになっているか確認してください。カードケースや厚手のケースを外し、ピースをスマートフォンの背面に数秒間当ててみてください。それでもリンクが表示されない場合は、ピースのNFCの状態についてカスタマーセンターにお問い合わせください。</p> </details>
         </div>
       </div>
     </section>
@@ -286,8 +287,8 @@
           <tr><th scope="row"><i class="led blue led-slow" aria-hidden="true"></i>青・ゆっくり点滅（1秒に1回）</th><td>アプリ接続中またはWi-Fi設定中</td><td><div class="led-sounds"><div><span>Wi-Fi設定開始</span><audio controls preload="none" src="audio/04_voice_wifi_setup_enter.mp3" aria-label="Wi-Fi設定開始を聴く"></audio></div></div></td></tr>
           <tr><th scope="row"><i class="led yellow"></i>黄・点滅</th><td>Wi-Fi未接続</td><td><div class="led-sounds"><div><span>音源のダウンロードに接続が必要なとき</span><audio controls preload="none" src="audio/09_voice_wifi_connect_request.mp3" aria-label="音源のダウンロードに接続が必要なときの案内を聴く"></audio></div></div></td></tr>
           <tr><th scope="row"><i class="led white"></i>白・点滅</th><td>音源をダウンロード中</td><td><div class="led-sounds"><div><span>3秒経過後の案内</span><audio controls preload="none" src="audio/10_voice_downloading_1.mp3" aria-label="3秒経過後の案内を聴く"></audio></div><div><span>30秒経過後の案内</span><audio controls preload="none" src="audio/11_voice_downloading_2.mp3" aria-label="30秒経過後の案内を聴く"></audio></div></div></td></tr>
-          <tr><th scope="row"><i class="led orange"></i>オレンジ</th><td>USB-Cで充電中</td><td>—</td></tr>
-          <tr><th scope="row"><i class="led green"></i>緑</th><td>充電完了</td><td>—</td></tr>
+          <tr><th scope="row"><i class="led orange"></i>オレンジ</th><td>USB-Cで充電中</td><td>-</td></tr>
+          <tr><th scope="row"><i class="led green"></i>緑</th><td>充電完了</td><td>-</td></tr>
         </tbody>
       </table>
       <button type="button" id="led-preview">LEDの点滅をもう一度見る</button>

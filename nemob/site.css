@@ -36,3 +36,4 @@ main > section:first-of-type > h2:first-child, main > h1.page-title + section > 
 main section > h2:first-child { font-size: 22px; font-weight: 600; line-height: 1.35; }
 main > h1.page-title + section, main > h1.page-title + p.lead + section { border-top: 0 !important; padding-top: 0 !important; margin-top: 0 !important; }
 main > h1.page-title + p.lead { margin: 0 0 20px !important; }
+@media (max-width: 600px) { main table td, main table th { overflow-wrap: anywhere; } }

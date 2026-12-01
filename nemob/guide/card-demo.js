@@ -117,6 +117,10 @@
   const trackControls = document.querySelectorAll('[data-track-direction]');
   const tracks = a2oMode ? [
     {src: 'audio/a2o-superstar-demo.mp3', label: 'A2O SOUL · SUPERSTAR · ' + l10n('30초', '30秒', '30秒')},
+    {src: 'audio/a2o-dancing-in-the-dark-demo.mp3', label: 'A2O SOUL · Dancing in the Dark · ' + l10n('30초', '30秒', '30秒')},
+    {src: 'audio/a2o-while-were-young-demo.mp3', label: 'A2O SOUL · While We’re Young · ' + l10n('30초', '30秒', '30秒')},
+    {src: 'audio/a2o-very-first-love-demo.mp3', label: 'A2O SOUL · ' + l10n('Very First Love (첫사랑)', 'Very First Love', 'Very First Love') + ' · ' + l10n('30초', '30秒', '30秒')},
+    {src: 'audio/a2o-moonlight-shadow-demo.mp3', label: 'A2O SOUL · Moonlight Shadow · ' + l10n('30초', '30秒', '30秒')},
   ] : [
     {src: audio.dataset.src, label: trackLabel.textContent},
     {src: 'audio/yongyong-panorama-demo.mp3', label: '용용 · 소녀의 파노라마 (feat. 기욱 (ONEWE)) · ' + l10n('30초', '30秒', '30秒')},
@@ -124,7 +128,10 @@
     {src: 'audio/yongyong-orange-sunny-angel-demo.mp3', label: '용용 · 오렌지 태양을 삼킨 천사 · ' + l10n('30초', '30秒', '30秒')},
     {src: 'audio/yongyong-rainy-night-demo.mp3', label: '용용 · 밤비 : Rainy night · ' + l10n('30초', '30秒', '30秒')},
   ];
-  if (tracks.length) audio.src = tracks[0].src;
+  if (tracks.length) {
+    audio.src = tracks[0].src;
+    trackLabel.textContent = tracks[0].label;
+  }
   let trackIndex = 0;
   const viewMenu = document.querySelector('.demo-views');
   const viewButtons = [...viewMenu.querySelectorAll('[data-view]')];

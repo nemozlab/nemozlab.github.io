@@ -27,21 +27,22 @@
     .def{font-weight:600;margin:0 0 4px}
     section>p{margin:0 0 4px}
     .item{margin:24px 0 8px}
-    .pair{--m:min(220px,30vw);display:flex;align-items:flex-end;gap:16px;margin:0 0 16px}
-    .pair figure{flex:none;width:calc(var(--m) * .79)}
+    .pair{--m:min(220px,27vw);display:flex;align-items:flex-end;gap:16px;margin:0 0 16px}
+    .pair figure{flex:none;width:var(--m)}
     .pair figure.mounted{width:var(--m)}
-    .pair figure:not(.mounted) img{margin-bottom:calc(var(--m) * .23)}
+    .pair figure:not(.mounted) img{margin-bottom:calc(var(--m) * .18)}
     figure{margin:0}
     figure a{display:block;cursor:zoom-in}
     figure img{display:block;width:100%;height:auto}
     .mounted img{width:100%}
     figcaption{font-size:14px;color:var(--muted);margin-top:6px}
     @media(max-width:520px){.pair{gap:6px}figcaption{font-size:11px}}
-    .zoom{border:0;padding:0;background:transparent;max-width:min(1100px,96vw);max-height:94vh}
-    .zoom::backdrop{background:#000c}
-    .zoom img{display:block;max-width:100%;max-height:86vh;width:auto;height:auto;margin:0 auto;border-radius:8px}
-    .zoom form{text-align:right;margin:0 0 8px}
-    .zoom button{font:inherit;font-size:14px;color:#fff;background:#1b2233;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+    .zoom{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#000e;overflow:hidden;touch-action:none}
+    .zoom::backdrop{background:#000e}
+    .zoom img{position:absolute;left:50%;top:50%;max-width:none;max-height:none;height:auto;border-radius:8px;transform-origin:center;cursor:grab;user-select:none;-webkit-user-drag:none}
+    .zoom img.drag{cursor:grabbing}
+    .zoom form{position:absolute;top:12px;right:12px;z-index:1;margin:0}
+    .zoom button{width:44px;height:44px;padding:0;font:300 30px/44px sans-serif;color:#fff;text-shadow:0 0 6px #000;background:transparent;border:0;cursor:pointer}
   </style>
   <script>
     try {
@@ -92,11 +93,12 @@
     </section>
   </main>
   <dialog class="zoom" aria-label="크게 보기">
-    <form method="dialog"><button type="submit">닫기</button></form>
+    <form method="dialog"><button type="submit" aria-label="닫기" title="닫기">✕</button></form>
     <img alt="">
   </dialog>
   <script defer src="../top-button.js?v=lang3"></script>
   <script defer src="../language-picker.js?v=3"></script>
+  <script defer src="../zoom-viewer.js?v=1"></script>
   <script>
     addEventListener('DOMContentLoaded', () => {
       initPlayerLanguagePicker('ko');
@@ -105,15 +107,15 @@
       addEventListener('hashchange', mark); mark();
       const dialog = document.querySelector('.zoom');
       const big = dialog.querySelector('img');
+      const viewer = initZoomViewer(dialog, big, big);
       document.addEventListener('click', event => {
         const link = event.target.closest('a[data-zoom]');
         if (!link || typeof dialog.showModal !== 'function' || event.metaKey || event.ctrlKey) return;
         event.preventDefault();
         big.src = link.href;
         big.alt = link.querySelector('img').alt;
-        dialog.showModal();
+        viewer.open();
       });
-      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     });
   </script>
 </body>

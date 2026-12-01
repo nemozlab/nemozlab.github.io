@@ -15,6 +15,7 @@ if (typeof photoDialog?.showModal === 'function') {
   const visual = photoDialog.querySelector('.photo-dialog-visual');
   const powerCaption = visual.querySelector('.power-caption');
   const caption = photoDialog.querySelector('#photo-caption');
+  const viewer = initZoomViewer(photoDialog, visual.querySelector('.dialog-photo-frame'), photo);
   document.addEventListener('click', event => {
     const trigger = event.target.closest('a[data-zoom]');
     if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -28,7 +29,7 @@ if (typeof photoDialog?.showModal === 'function') {
     visual.toggleAttribute('data-power', isPower);
     visual.toggleAttribute('data-cover', isCover);
     powerCaption.hidden = !isPower;
-    photoDialog.showModal();
+    viewer.open();
   });
 }
 

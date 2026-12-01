@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/player3/guide/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/player3/guide/zh.html">
   <link rel="stylesheet" href="../player-header.css?v=lang3">
-  <link rel="stylesheet" href="guide.css?v=a2o-cassette-piece">
+  <link rel="stylesheet" href="guide.css?v=zoom1">
   <script>
     try {
       const preferredLanguage = localStorage.getItem('nemo-lang') || (/^ja/i.test(navigator.language) ? 'ja' : /^zh/i.test(navigator.language) ? 'zh' : 'ko');
@@ -378,7 +378,7 @@
   <dialog class="photo-dialog" aria-labelledby="photo-caption">
     <div class="photo-dialog-head">
       <h2 id="photo-caption"></h2>
-      <form method="dialog"><button type="submit" aria-label="사진 닫기">닫기</button></form>
+      <form method="dialog"><button type="submit" aria-label="사진 닫기" title="닫기">✕</button></form>
     </div>
     <div class="photo-dialog-visual">
       <div class="dialog-photo-frame">
@@ -389,7 +389,8 @@
   </dialog>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script defer src="../language-picker.js?v=3"></script>
-  <script defer src="guide.js?v=lang3"></script>
+  <script defer src="../zoom-viewer.js?v=1"></script>
+  <script defer src="guide.js?v=zoom1"></script>
   <script defer src="card-demo.js?v=lang3"></script>
   <script defer src="../top-button.js?v=lang3"></script>
 </body>

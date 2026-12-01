@@ -39,3 +39,15 @@ function initPlayerLanguagePicker(initialLanguage, onChange) {
     trigger.focus();
   });
 }
+
+(function () {
+  function mark() {
+    document.querySelectorAll('.section-tabs').forEach(function (t) {
+      var more = t.scrollWidth > t.clientWidth + 2 && t.scrollLeft + t.clientWidth < t.scrollWidth - 2;
+      t.classList.toggle('has-more', more);
+    });
+  }
+  addEventListener('load', mark);
+  addEventListener('resize', mark);
+  document.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('section-tabs')) mark(); }, true);
+})();

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="player-header.css?v=title-unify">
+<link rel="stylesheet" href="player-header.css?v=lang3">
 <style>
 /* Layout: 3D viewer left, mold list + controls right; stacks on phone.
    Color: mint and rose distinguish the main mold sets from the clear parts. */
@@ -31,6 +31,7 @@
   --m5-bg:#10303a; --m1-bg:#19312f; --m2-bg:#362735; --m3-bg:#272c37; --m4-bg:#2a1b36; color-scheme:dark}
 *{box-sizing:border-box}
 :root[lang="zh"]{--font:'Noto Sans SC','Noto Sans KR','PingFang SC','Microsoft YaHei',system-ui,sans-serif}
+:root[lang="ja"]{--font:'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo','Noto Sans KR',system-ui,sans-serif}
 #lzh{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
 #lko{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
 body{background:var(--panel);color:var(--fg);font-family:var(--font);margin:0;
@@ -312,13 +313,14 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
       <div class="language-options">
         <button type="button" data-language="ko" lang="ko" aria-pressed="true">한국어</button>
         <button type="button" data-language="zh" lang="zh-Hans" aria-pressed="false">简体中文</button>
+        <button type="button" data-language="ja" lang="ja" aria-pressed="false">日本語</button>
       </div>
     </details>
     </div>
   </header>
   <div class="page-intro">
     <h1 class="page-title" data-k="title">nemoB 스킨</h1>
-    <nav class="section-tabs view-menu" aria-label="뷰어 메뉴 / 查看菜单">
+    <nav class="section-tabs view-menu" aria-label="뷰어 메뉴 / 查看菜单 / ビューアメニュー">
             <button type="button" id="vp" aria-current="page"><span data-k="vp">완제품</span></button>
             <button type="button" id="vm"><span data-k="vm">금형별 분해</span></button>
           </nav>
@@ -363,7 +365,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
           <button class="sheet-close" type="button" data-kt="closePanel" aria-label="팝업 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
         <div class="sub" id="artw">
-            <div class="seg" id="dsg" role="group" aria-label="스킨 디자인 / 换肤款式"><button type="button" data-d="0" data-k="dz0" aria-pressed="true">기본형</button><button type="button" data-d="1" data-k="dz1" aria-pressed="false">데이지(아티스트 버전)</button></div>
+            <div class="seg" id="dsg" role="group" aria-label="스킨 디자인 / 换肤款式 / スキンデザイン"><button type="button" data-d="0" data-k="dz0" aria-pressed="true">기본형</button><button type="button" data-d="1" data-k="dz1" aria-pressed="false">데이지(아티스트 버전)</button></div>
             <div class="sw9" id="sw9"></div>
           </div>
         <div class="dim">
@@ -414,43 +416,44 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
   </div>
 </div>
 
-<script src="language-picker.js?v=1"></script>
+<script src="language-picker.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (function(){
   var DEF={
-    '0o':{n:'전면 커버 (원안)',z:'前盖(原方案)',m:1,off:[0,0,0]},
-    '0':{n:'전면 커버',z:'前盖',m:1,off:[0,0,0]},
-    '1':{n:'후면 커버',z:'后盖',m:1,off:[0,0,62]},
-    '1o':{n:'후면 커버',z:'后盖',m:1,off:[0,0,62]},
-    '16':{n:'스킨',z:'Skin Parts(换肤件)',m:5,off:[26,0,0]},
-    '13':{n:'스피커 후면 커버',z:'喇叭后盖',m:2,off:[-4,0,32]},
-    '3':{n:'3버튼 연결 부품',z:'3按键连接件',m:2,to:[76,-18,10]},
-    '4':{n:'LED 투명 소형 캡',z:'LED 透明小帽',m:4,to:[76,10,10]},
-    '2':{n:'투명 도어',z:'透明门',m:3,off:[0,0,-42]},
-    '15':{n:'측면 단버튼',z:'侧面单按键',m:2,to:[76,30,10]}
+    '0o':{n:'전면 커버 (원안)',z:'前盖(原方案)',j:'前面カバー（原案）',m:1,off:[0,0,0]},
+    '0':{n:'전면 커버',z:'前盖',j:'前面カバー',m:1,off:[0,0,0]},
+    '1':{n:'후면 커버',z:'后盖',j:'背面カバー',m:1,off:[0,0,62]},
+    '1o':{n:'후면 커버',z:'后盖',j:'背面カバー',m:1,off:[0,0,62]},
+    '16':{n:'스킨',z:'Skin Parts(换肤件)',j:'スキン',m:5,off:[26,0,0]},
+    '13':{n:'스피커 후면 커버',z:'喇叭后盖',j:'スピーカー背面カバー',m:2,off:[-4,0,32]},
+    '3':{n:'3버튼 연결 부품',z:'3按键连接件',j:'3ボタン連結パーツ',m:2,to:[76,-18,10]},
+    '4':{n:'LED 투명 소형 캡',z:'LED 透明小帽',j:'LED透明小型キャップ',m:4,to:[76,10,10]},
+    '2':{n:'투명 도어',z:'透明门',j:'透明ドア',m:3,off:[0,0,-42]},
+    '15':{n:'측면 단버튼',z:'侧面单按键',j:'側面単ボタン',m:2,to:[76,30,10]}
   };
   var COL={1:0xa5c9be,2:0xdda9b4,3:0x9aa3b2,4:0xf4f6fa,5:0x14a8c4};
   var art=false,skinU=null,real=false,skOut=0,skBusy=false,SK=36;
   var PCOL={1:0xcdcdd0,2:0xcdcdd0,3:0xb4bac6,4:0xf4f6fa,5:0xcdcdd0};
   var MNAME={1:'금형 ①',2:'금형 ②',3:'금형 ③',4:'금형 ④',5:'스킨'};
   var MZ={1:'模具 ①',2:'模具 ②',3:'模具 ③',4:'模具 ④',5:'Skin Parts'};
+  var MJ={1:'金型 ①',2:'金型 ②',3:'金型 ③',4:'金型 ④',5:'スキン'};
   var I18N={
-    title:['nemoB 스킨','nemoB 外壳'],
-    skinPanel:['스킨','换肤'],skinTitle:['교체형 스킨','可换外壳'],
-    moldTitle:['금형 세트','模具套组'],allMolds:['전체 세트','全部套组'],
-    asm:['합쳐진 모양','组装状态'],sep:['분리된 모양','分解状态'],
-    ex:['분해','分解'],exT:['분해 정도','分解程度'],
-    reset:['각도 초기화','重置角度'],resetall:['초기화','全部重置'],spin:['자동 회전','自动旋转'],
-    home:['홈','首页'],fold:['접기 / 펼치기','折叠 / 展开'],closeSkin:['스킨 옵션 닫기','关闭换肤选项'],closePanel:['팝업 닫기','关闭面板'],
-    m1:['커버 세트','外盖套组'],m2:['스피커 후면 + 버튼','喇叭后盖 + 按键'],m3:['투명 도어','透明门'],m4:['LED 투명 캡','LED 透明帽'],
-    mo:['원안','原方案'],ms:['수정안','修改方案'],
-    mold:['금형','模具'],tt:['두께 (mm)','厚度 (mm)'],dTotal:['총두께','总厚度'],dBody:['본체','主体'],dSkin:['스킨','换肤件'],dU:['상단 기준 단면','顶部参考截面'],dFront:['전면 벽','前侧壁'],dRear:['후면 벽','后侧壁'],dN:['* 총두께는 예상 수치예요.','* 总厚度为估算值。'],dz0:['기본형','基础款'],dz1:['데이지(아티스트 버전)','雏菊（艺人版）'],artistNote:['아티스트 전용 스킨을 따로 만들어 아티스트 에디션으로 선보일 예정이에요. 지금 보이는 디자인은 예시예요.','后续计划单独制作艺人专用的换肤件模具，并推出艺人版。当前设计为初步方案。'],vp:['완제품','成品'],vm:['금형별 분해','按模具分解'],sk1:['스킨 분리 · 결합부 보기','拆下换肤件 · 查看卡扣'],sk0:['스킨 다시 끼우기','装回换肤件'],snapFit:['스킨 양끝을 표시된 본체 홈에 맞추면 딸깍 고정돼요.','将换肤件两端对准标出的卡槽，即可卡紧。'],snapSlide:['스킨을 잡고 드래그하면 옮길 수 있어요.','拖动换肤件即可移动。'],cm:['금형 색','模具配色'],cr:['완제품 색','成品配色'],fs:['전체 화면','全屏'],
-    err:['3D 데이터를 불러오지 못했어요','无法加载 3D 数据']
+    title:['nemoB 스킨','nemoB 外壳','nemoB スキン'],
+    skinPanel:['스킨','换肤','スキン'],skinTitle:['교체형 스킨','可换外壳','交換式スキン'],
+    moldTitle:['금형 세트','模具套组','金型セット'],allMolds:['전체 세트','全部套组','全セット'],
+    asm:['합쳐진 모양','组装状态','組み立てた状態'],sep:['분리된 모양','分解状态','分解した状態'],
+    ex:['분해','分解','分解'],exT:['분해 정도','分解程度','分解の度合い'],
+    reset:['각도 초기화','重置角度','角度をリセット'],resetall:['초기화','全部重置','リセット'],spin:['자동 회전','自动旋转','自動回転'],
+    home:['홈','首页','ホーム'],fold:['접기 / 펼치기','折叠 / 展开','折りたたむ / 広げる'],closeSkin:['스킨 옵션 닫기','关闭换肤选项','スキンオプションを閉じる'],closePanel:['팝업 닫기','关闭面板','パネルを閉じる'],
+    m1:['커버 세트','外盖套组','カバーセット'],m2:['스피커 후면 + 버튼','喇叭后盖 + 按键','スピーカー背面 + ボタン'],m3:['투명 도어','透明门','透明ドア'],m4:['LED 투명 캡','LED 透明帽','LED透明キャップ'],
+    mo:['원안','原方案','原案'],ms:['수정안','修改方案','修正案'],
+    mold:['금형','模具','金型'],tt:['두께 (mm)','厚度 (mm)','厚さ (mm)'],dTotal:['총두께','总厚度','総厚'],dBody:['본체','主体','本体'],dSkin:['스킨','换肤件','スキン'],dU:['상단 기준 단면','顶部参考截面','上端基準の断面'],dFront:['전면 벽','前侧壁','前面の壁'],dRear:['후면 벽','后侧壁','背面の壁'],dN:['* 총두께는 예상 수치예요.','* 总厚度为估算值。','* 総厚は予想値です。'],dz0:['기본형','基础款','ベーシック'],dz1:['데이지(아티스트 버전)','雏菊（艺人版）','デイジー（アーティスト版）'],artistNote:['아티스트 전용 스킨을 따로 만들어 아티스트 에디션으로 선보일 예정이에요. 지금 보이는 디자인은 예시예요.','后续计划单独制作艺人专用的换肤件模具，并推出艺人版。当前设计为初步方案。','アーティスト専用スキンを別途制作し、アーティストエディションとして発表する予定です。現在表示されているデザインは例です。'],vp:['완제품','成品','完成品'],vm:['금형별 분해','按模具分解','金型別に分解'],sk1:['스킨 분리 · 결합부 보기','拆下换肤件 · 查看卡扣','スキンを外す · 結合部を見る'],sk0:['스킨 다시 끼우기','装回换肤件','スキンを付け直す'],snapFit:['스킨 양끝을 표시된 본체 홈에 맞추면 딸깍 고정돼요.','将换肤件两端对准标出的卡槽，即可卡紧。','スキンの両端を表示された本体の溝に合わせると、カチッと固定されます。'],snapSlide:['스킨을 잡고 드래그하면 옮길 수 있어요.','拖动换肤件即可移动。','スキンをつかんでドラッグすると移動できます。'],cm:['금형 색','模具配色','金型の色'],cr:['완제품 색','成品配色','完成品の色'],fs:['전체 화면','全屏','全画面'],
+    err:['3D 데이터를 불러오지 못했어요','无法加载 3D 数据','3Dデータを読み込めませんでした']
   };
-  var lang=0;try{var sv=localStorage.getItem('nemo-lang');lang=sv==='zh'?1:sv==='ko'?0:(/^zh/i.test(navigator.language||'')?1:0)}catch(e){lang=/^zh/i.test(navigator.language||'')?1:0}
-  function T(k){return I18N[k][lang]}
+  var LANGS=['ko','zh','ja'],lang=0;(function(){var nl=navigator.language||'',q=new URLSearchParams(location.search).get('lang'),sv=null;try{sv=localStorage.getItem('nemo-lang')}catch(e){}if(LANGS.indexOf(q)>=0){sv=q;try{localStorage.setItem('nemo-lang',q)}catch(e){}}lang=LANGS.indexOf(sv);if(lang<0)lang=/^ja/i.test(nl)?2:/^zh/i.test(nl)?1:0})();
+  function T(k){return I18N[k][lang]||I18N[k][0]}
   var cv=document.getElementById('cv');
   var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
@@ -476,9 +479,9 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
 
   function b64(s,T){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)}
   function colorFor(id){var d=DEF[id];return COL[d.m]}
-  function nm(id){return lang?DEF[id].z:DEF[id].n}
-  function cn(id){return id==='0o'?(lang?'前盖':'전면 커버'):nm(id)}
-  function label(id){var d=DEF[id];return (lang?MZ:MNAME)[d.m]+' · '+nm(id)}
+  function nm(id){return lang===2?DEF[id].j:lang?DEF[id].z:DEF[id].n}
+  function cn(id){return id==='0o'?['전면 커버','前盖','前面カバー'][lang]:nm(id)}
+  function label(id){var d=DEF[id];return [MNAME,MZ,MJ][lang][d.m]+' · '+nm(id)}
   function vOK(id){
     var coverMode=view==='p'?'split':mode;
     return id==='0o'||id==='1o'?coverMode==='orig':(id==='0'||id==='1'||id==='16')?coverMode==='split':true;
@@ -722,7 +725,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
   document.getElementById('vp').addEventListener('click',function(){setView('p');updateShareAddress()});
   document.getElementById('vm').addEventListener('click',function(){setView('m');updateShareAddress()});
 
-  var SKC=[[0x16161a,'블랙 / 黑'],[0xff8a1f,'오렌지 / 橙'],[0x00b7b3,'지디 민트 / GD 薄荷色'],[0xa6e04a,'라이트그린 / 浅绿'],[0x32752b,'초록 / 绿色'],[0x3cc0f0,'스카이블루 / 天蓝'],[0x1f4fd6,'코발트블루 / 钴蓝'],[0xff5fa8,'핑크 / 粉'],[0x8a4ff0,'바이올렛 / 紫'],[0xf2f2ef,'화이트 / 白'],[0x4fd8c4,'네모즈 민트 / 尼莫兹薄荷']];
+  var SKC=[[0x16161a,'블랙 / 黑 / ブラック'],[0xff8a1f,'오렌지 / 橙 / オレンジ'],[0x00b7b3,'지디 민트 / GD 薄荷色 / GDミント'],[0xa6e04a,'라이트그린 / 浅绿 / ライトグリーン'],[0x32752b,'초록 / 绿色 / グリーン'],[0x3cc0f0,'스카이블루 / 天蓝 / スカイブルー'],[0x1f4fd6,'코발트블루 / 钴蓝 / コバルトブルー'],[0xff5fa8,'핑크 / 粉 / ピンク'],[0x8a4ff0,'바이올렛 / 紫 / バイオレット'],[0xf2f2ef,'화이트 / 白 / ホワイト'],[0x4fd8c4,'네모즈 민트 / 尼莫兹薄荷 / NEMOZミント']];
   var skinIdx=-1;
   var daisyG=null, daisyWordmark=null;
   var DAISY_GREEN=0x559e21;
@@ -928,7 +931,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
 
   function buildSwatches(){
     var box=document.getElementById('sw9');
-    var b=document.createElement('button');b.type='button';b.className='swb plain';b.setAttribute('data-i','-1');b.title='기본 / 默认';box.appendChild(b);
+    var b=document.createElement('button');b.type='button';b.className='swb plain';b.setAttribute('data-i','-1');b.title='기본 / 默认 / ベーシック';box.appendChild(b);
     SKC.forEach(function(c,i){var d=document.createElement('button');d.type='button';d.className='swb';d.style.background='#'+('000000'+c[0].toString(16)).slice(-6);d.setAttribute('data-i',String(i));d.title=c[1];d.setAttribute('aria-label',c[1]);box.appendChild(d)});
     box.addEventListener('click',function(ev){var t=ev.target.closest('.swb');if(t)setSkin(parseInt(t.getAttribute('data-i'),10))});
   }
@@ -1089,15 +1092,23 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
   });
 
   function applyLang(){
-    document.documentElement.lang=lang?'zh':'ko';
+    document.documentElement.lang=['ko','zh','ja'][lang];document.documentElement.dataset.navLang=LANGS[lang];renderNav();
     document.title=T('title');
     [].forEach.call(document.querySelectorAll('[data-k]'),function(e){e.textContent=T(e.getAttribute('data-k'))});
     [].forEach.call(document.querySelectorAll('[data-kt]'),function(e){var t=T(e.getAttribute('data-kt'));e.title=t;e.setAttribute('aria-label',t)});
     Object.keys(pbtn).forEach(function(id){pbtn[id].textContent=cn(id)});
     hint.innerHTML=selected?'<b>'+label(selected)+'</b>':'';
   }
-  function setLang(v){lang=v;try{localStorage.setItem('nemo-lang',v?'zh':'ko')}catch(e){}applyLang()}
-  initPlayerLanguagePicker(lang ? 'zh' : 'ko', language => setLang(language === 'zh' ? 1 : 0));
+  function renderNav(){
+    var k=LANGS[lang],f={ko:'',zh:'zh.html',ja:'ja.html'}[k],t={ko:['사용법','API 규칙','디자인','스킨','피스'],zh:['使用指南','API 规则','设计','外壳','Piece'],ja:['使い方','API仕様','デザイン','スキン','ピース']}[k];
+    var h=['guide/'+f,'api/'+f,'guide/'+f+'?view=design','skin/?lang='+k,'piece/'+f],cls=['guide-link','','design-link','',''];
+    var nav=document.querySelector('.player-nav');nav.textContent='';
+    t.forEach(function(x,i){var a=document.createElement('a');a.href=h[i];a.textContent=x;if(cls[i])a.className=cls[i];if(i===3)a.setAttribute('aria-current','page');nav.appendChild(a)});
+    nav.setAttribute('aria-label',{ko:'nemoB 메뉴',zh:'播放器菜单',ja:'nemoB メニュー'}[k]);
+    document.querySelector('.home-link').href='guide/'+f;
+  }
+  function setLang(v){lang=v;try{localStorage.setItem('nemo-lang',LANGS[v])}catch(e){}applyLang()}
+  initPlayerLanguagePicker(LANGS[lang], language => setLang(Math.max(0, LANGS.indexOf(language))));
   applyLang();
   var de=document.documentElement,fsBtn=document.getElementById('fs');
   function inFs(){return document.fullscreenElement||document.webkitFullscreenElement}
@@ -1109,6 +1120,6 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
 })();
 </script>
 
-  <script defer src="./top-button.js?v=1"></script>
+  <script defer src="./top-button.js?v=lang3"></script>
 </body>
 </html>

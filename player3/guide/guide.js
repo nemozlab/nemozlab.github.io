@@ -42,7 +42,7 @@ for (const preview of soundPreviews) {
 }
 
 const playerNavigation = document.querySelector('.player-nav');
-initPlayerLanguagePicker(document.documentElement.dataset.navLang === 'zh' ? 'zh' : 'ko', language => {
+initPlayerLanguagePicker(document.documentElement.dataset.navLang || 'ko', language => {
   document.documentElement.dataset.navLang = language;
   playerNavigation.setAttribute('aria-label', language === 'zh' ? '播放器菜单' : 'nemoB 메뉴');
   try { localStorage.setItem('nemo-lang', language); } catch {}

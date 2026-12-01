@@ -1,3 +1,6 @@
+const PLAYER_LANGUAGE_CODES = {ko: 'KO', zh: 'ZH', ja: 'JA'};
+
+
 function initPlayerLanguagePicker(initialLanguage, onChange) {
   const picker = document.querySelector('.language-picker');
   const trigger = picker.querySelector('summary');
@@ -5,7 +8,7 @@ function initPlayerLanguagePicker(initialLanguage, onChange) {
   const options = picker.querySelectorAll('[data-language]');
 
   function select(language) {
-    code.textContent = language === 'zh' ? 'ZH' : 'KO';
+    code.textContent = PLAYER_LANGUAGE_CODES[language] || 'KO';
     for (const option of options) {
       option.setAttribute('aria-pressed', String(option.dataset.language === language));
     }
@@ -15,7 +18,13 @@ function initPlayerLanguagePicker(initialLanguage, onChange) {
   for (const option of options) {
     option.addEventListener('click', () => {
       const language = option.dataset.language;
-      onChange(language);
+      if (option.dataset.href) {
+        try { localStorage.setItem('nemo-lang', language); } catch {}
+        location.href = option.dataset.href + location.search + location.hash;
+        return;
+      }
+      if (onChange) onChange(language);
+      try { localStorage.setItem('nemo-lang', language); } catch {}
       select(language);
       picker.open = false;
       trigger.focus();

@@ -1,4 +1,6 @@
 (() => {
+  const uiLang = (document.documentElement.lang || 'ko').slice(0, 2);
+  const l10n = (ko, ja, zh) => uiLang === 'ja' ? ja : uiLang === 'zh' ? zh : ko;
   const designMode = document.documentElement.classList.contains('player-design');
   const variant = document.documentElement.dataset.design;
   const artist = document.documentElement.dataset.artist;
@@ -7,7 +9,7 @@
   const generalOptions = [...document.querySelectorAll('.general-options a')];
   const editionOptions = generalOptions.filter(option => option.hasAttribute('data-palette'));
   if (designMode) {
-    document.querySelector('#title').textContent = 'nemoB 디자인';
+    document.querySelector('#title').textContent = l10n('nemoB 디자인', 'nemoB デザイン', 'nemoB 设计');
     document.querySelector('.player-nav .guide-link').removeAttribute('aria-current');
     document.querySelector('.player-nav .design-link').setAttribute('aria-current', 'page');
     const group = variant === 'artist' ? 'artist' : 'general';
@@ -59,7 +61,7 @@
 
     heading.querySelector('strong').textContent = label;
     view.setAttribute('aria-label', label);
-    frame.title = label + (artist === 'teenieping' ? ' 이미지 뷰어' : ' 3D 플레이어');
+    frame.title = label + (artist === 'teenieping' ? l10n(' 이미지 뷰어', ' 画像ビューア', ' 图片查看器') : l10n(' 3D 플레이어', ' 3D プレーヤー', ' 3D 播放器'));
     close.addEventListener('click', () => setFullscreen(false));
     document.addEventListener('keydown', event => {
       if (active() && event.key === 'Escape') setFullscreen(false);
@@ -73,7 +75,7 @@
       if (event.data === 'nemoz-artist-close') setFullscreen(false);
     });
     view.hidden = false;
-    frame.src = artist === 'teenieping' ? './teenieping/?v=shadow-free' : './g-dragon/?v=shadow-free';
+    frame.src = (artist === 'teenieping' ? './teenieping/?v=shadow-free' : './g-dragon/?v=shadow-free') + '#' + uiLang;
   }
 
   const stage = document.querySelector('#demo-stage');
@@ -94,10 +96,10 @@
   const trackControls = document.querySelectorAll('[data-track-direction]');
   const tracks = a2oMode ? [] : [
     {src: audio.dataset.src, label: trackLabel.textContent},
-    {src: 'audio/yongyong-panorama-demo.mp3', label: '용용 · 소녀의 파노라마 (feat. 기욱 (ONEWE)) · 30초'},
-    {src: 'audio/yongyong-monday-demo.mp3', label: '용용 · 월요병 · 30초'},
-    {src: 'audio/yongyong-orange-sunny-angel-demo.mp3', label: '용용 · 오렌지 태양을 삼킨 천사 · 30초'},
-    {src: 'audio/yongyong-rainy-night-demo.mp3', label: '용용 · 밤비 : Rainy night · 30초'},
+    {src: 'audio/yongyong-panorama-demo.mp3', label: '용용 · 소녀의 파노라마 (feat. 기욱 (ONEWE)) · ' + l10n('30초', '30秒', '30秒')},
+    {src: 'audio/yongyong-monday-demo.mp3', label: '용용 · 월요병 · ' + l10n('30초', '30秒', '30秒')},
+    {src: 'audio/yongyong-orange-sunny-angel-demo.mp3', label: '용용 · 오렌지 태양을 삼킨 천사 · ' + l10n('30초', '30秒', '30秒')},
+    {src: 'audio/yongyong-rainy-night-demo.mp3', label: '용용 · 밤비 : Rainy night · ' + l10n('30초', '30秒', '30秒')},
   ];
   if (tracks.length) audio.src = tracks[0].src;
   let trackIndex = 0;
@@ -142,10 +144,10 @@
   let pinchDistance;
   let dragged = false;
   const steps = [
-    ['투명 전면 커버를 열어보세요.', '커버 열기'],
-    ['열린 커버에서 앨범 피스를 위로 빼보세요.', '피스 빼기'],
-    ['앨범 피스를 커버 안쪽 거치부에 넣어보세요.', '피스 넣기'],
-    [a2oMode ? '투명 전면 커버를 닫아보세요.' : '커버를 닫으면 앨범이 재생돼요.', '커버 닫기'],
+    [l10n('투명 전면 커버를 열어보세요.', '透明の前面カバーを開けてみましょう。', '请打开透明前盖。'), l10n('커버 열기', 'カバーを開ける', '打开盖子')],
+    [l10n('열린 커버에서 앨범 피스를 위로 빼보세요.', '開いたカバーからアルバムピースを上に引き抜いてみましょう。', '从打开的盖子中向上取出专辑 Piece。'), l10n('피스 빼기', 'ピースを抜く', '取出 Piece')],
+    [l10n('앨범 피스를 커버 안쪽 거치부에 넣어보세요.', 'アルバムピースをカバー内側のホルダーに入れてみましょう。', '将专辑 Piece 放入盖子内侧的槽位。'), l10n('피스 넣기', 'ピースを入れる', '放入 Piece')],
+    [a2oMode ? l10n('투명 전면 커버를 닫아보세요.', '透明の前面カバーを閉じてみましょう。', '请关上透明前盖。') : l10n('커버를 닫으면 앨범이 재생돼요.', 'カバーを閉じるとアルバムが再生されます。', '关上盖子即可播放专辑。'), l10n('커버 닫기', 'カバーを閉じる', '关上盖子')],
   ];
   let step = 0;
   let drawModel;
@@ -227,10 +229,10 @@
   function show() {
     const playing = !audio.paused && !audio.ended;
     const complete = step === steps.length;
-    const [message, action] = steps[step] || ['커버가 닫혔어요.', '커버 다시 열기'];
-    instruction.textContent = playbackError ? '앨범을 재생할 수 없어요.' : message;
+    const [message, action] = steps[step] || [l10n('커버가 닫혔어요.', 'カバーが閉じました。', '盖子已关上。'), l10n('커버 다시 열기', 'カバーをもう一度開ける', '再次打开盖子')];
+    instruction.textContent = playbackError ? l10n('앨범을 재생할 수 없어요.', 'アルバムを再生できません。', '无法播放专辑。') : message;
     playback.toggleAttribute('data-playing', playing);
-    playback.title = playing ? '일시정지' : '앨범 재생';
+    playback.title = playing ? l10n('일시정지', '一時停止', '暂停') : l10n('앨범 재생', 'アルバムを再生', '播放专辑');
     playback.setAttribute('aria-label', playback.title);
     syncControls();
     instruction.toggleAttribute('data-error', playbackError);
@@ -238,7 +240,7 @@
       stepLabel.textContent = `${step + 1}. ${action}`;
       next.setAttribute('aria-label', stepLabel.textContent);
     }
-    stage.setAttribute('aria-label', a2oMode ? 'nemoB 디자인 3D 모델' : action);
+    stage.setAttribute('aria-label', a2oMode ? l10n('nemoB 디자인 3D 모델', 'nemoB デザイン 3Dモデル', 'nemoB 设计 3D 模型') : action);
     stage.dataset.step = step;
     if (!drawModel && !designMode) {
       const image = step === 2 ? 'cad-demo-open-empty.webp?v=rounded-card' :
@@ -1052,7 +1054,7 @@
     function setSkinDetached(value) {
       skinDetached = value;
       skinToggle.setAttribute('aria-pressed', String(value));
-      skinToggle.textContent = value ? '스킨 끼우기' : '스킨 분리';
+      skinToggle.textContent = value ? l10n('스킨 끼우기', 'スキンを付ける', '装上外壳') : l10n('스킨 분리', 'スキンを外す', '拆下外壳');
 
     }
     function setSkinColor(selected) {

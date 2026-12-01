@@ -1685,27 +1685,7 @@
             'C 547 36 575 20 615 23 C 664 22 702 33 721 51 C 705 73 670 81 632 78 ' +
             'C 593 73 566 89 523 84 C 480 81 448 70 416 76 C 365 86 316 80 279 71 Z'));
 
-          // Set the wordmark and its cloud in from the molded corner.
-          ink.save();
-          ink.translate(26, 0);
-          const cloud = new Path2D(
-            'M 36 29 C 43 17 58 13 74 17 C 87 7 105 7 121 16 ' +
-            'C 135 9 155 11 167 21 C 184 18 198 24 204 36 ' +
-            'C 221 39 228 49 223 64 C 220 77 205 82 191 80 ' +
-            'C 179 89 160 90 146 84 C 132 92 110 93 95 85 ' +
-            'C 79 91 61 90 48 82 C 32 84 18 75 15 62 C 12 49 20 34 36 29 Z'
-          );
-          const cloudInk = ink.createLinearGradient(0, 10, 0, 91);
-          cloudInk.addColorStop(0, '#fffaf0');
-          cloudInk.addColorStop(.64, '#fffaf0');
-          cloudInk.addColorStop(1, '#d8e9f0');
-          ink.fillStyle = cloudInk;
-          ink.fill(cloud);
-          ink.strokeStyle = '#343237';
-          ink.lineWidth = 3.8;
-          ink.lineJoin = 'round';
-          ink.stroke(cloud);
-          ink.restore();
+          // The wordmark sits directly on the yellow body, set in from the molded corner.
 
           const {width, height} = frontPrint.image;
           const logoWidth = 213;

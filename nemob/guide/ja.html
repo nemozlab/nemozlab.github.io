@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/guide/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/guide/zh.html">
   <link rel="stylesheet" href="../player-header.css?v=nav10">
-  <link rel="stylesheet" href="guide.css?v=faq2">
+  <link rel="stylesheet" href="guide.css?v=led3">
   <script>
     document.documentElement.dataset.navLang = 'ja';
 
@@ -280,7 +280,7 @@
         <p>上面右側のLEDの色と点滅で状態を確認できます。</p>
       </div>
       <table class="led-table">
-        <thead><tr><th scope="col">LED表示</th><th scope="col">プレーヤーの状態</th><th scope="col">案内音</th></tr></thead>
+        <thead><tr><th scope="col"><span class="led-th">LED表示<button type="button" id="led-preview" class="led-switch" role="switch" aria-checked="false" aria-label="LEDの点滅を表示"><span class="led-switch-track" aria-hidden="true"></span><span class="led-switch-text">OFF</span></button></span></th><th scope="col">プレーヤーの状態</th><th scope="col">案内音</th></tr></thead>
         <tbody>
           <tr><th scope="row"><i class="led green led-fast led-four" aria-hidden="true"></i>緑・速い点滅4回</th><td>電源オン</td><td><div class="led-sounds"><div><audio controls preload="none" src="audio/01_sfx_power_on.mp3" aria-label="電源オンを聴く"></audio></div></div></td></tr>
           <tr><th scope="row"><i class="led red led-fast led-four" aria-hidden="true"></i>赤・速い点滅4回</th><td>電源オフ</td><td><div class="led-sounds"><div><audio controls preload="none" src="audio/02_sfx_power_off.mp3" aria-label="電源オフを聴く"></audio></div></div></td></tr>
@@ -292,21 +292,19 @@
           <tr><th scope="row"><i class="led green"></i>緑</th><td>充電完了</td><td>-</td></tr>
         </tbody>
       </table>
-      <button type="button" id="led-preview">LEDの点滅をもう一度見る</button>
       <script>
         const ledPreview = document.querySelector('#led-preview');
         const ledTable = document.querySelector('.led-table');
-        function previewLedPatterns() {
-          ledTable.classList.remove('led-preview-active');
-          requestAnimationFrame(() => requestAnimationFrame(() => {
-            ledTable.classList.add('led-preview-active');
-          }));
+        function setLedLoop(on) {
+          ledTable.classList.toggle('led-loop', on);
+          ledPreview.setAttribute('aria-checked', String(on));
+          ledPreview.querySelector('.led-switch-text').textContent = on ? 'ON' : 'OFF';
         }
-        ledPreview.addEventListener('click', previewLedPatterns);
+        ledPreview.addEventListener('click', () => setLedLoop(ledPreview.getAttribute('aria-checked') !== 'true'));
         if ('IntersectionObserver' in window) {
           const ledObserver = new IntersectionObserver((entries, observer) => {
             if (!entries[0].isIntersecting) return;
-            previewLedPatterns();
+            setLedLoop(true);
             observer.disconnect();
           });
           ledObserver.observe(ledTable);

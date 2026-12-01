@@ -1,0 +1,98 @@
+# NEMO 90종 60x40mm 피스 시안 (원본: 1536x1024px PNG, 650dpi). WebP 품질 92, 같은 픽셀 크기
+# 상대경로	아티스트 - 앨범 (컨택트 시트로 눈으로 확인)
+nemo90/01_우표_초기3종/01_01_60x40mm.webp	Solar - COLOURS
+nemo90/01_우표_초기3종/01_02_60x40mm.webp	전소미 - GAME PLAN
+nemo90/01_우표_초기3종/01_03_60x40mm.webp	DAY6 - Band Aid
+nemo90/02_우표_가로형3종/02_01_60x40mm.webp	Solar - COLOURS
+nemo90/02_우표_가로형3종/02_02_60x40mm.webp	전소미 - GAME PLAN
+nemo90/02_우표_가로형3종/02_03_60x40mm.webp	DAY6 - Band Aid
+nemo90/03_우표_디자인3종/03_01_60x40mm.webp	Solar - COLOURS
+nemo90/03_우표_디자인3종/03_02_60x40mm.webp	전소미 - GAME PLAN
+nemo90/03_우표_디자인3종/03_03_60x40mm.webp	DAY6 - Band Aid
+nemo90/04_우표_GD_온유_izna/04_01_60x40mm.webp	G-DRAGON - Übermensch
+nemo90/04_우표_GD_온유_izna/04_02_60x40mm.webp	온유 - CONNECTION
+nemo90/04_우표_GD_온유_izna/04_03_60x40mm.webp	izna - Not Just Pretty
+nemo90/05_izna_형태비교6종/05_01_60x40mm.webp	izna - Not Just Pretty
+nemo90/05_izna_형태비교6종/05_02_60x40mm.webp	izna - Not Just Pretty
+nemo90/05_izna_형태비교6종/05_03_60x40mm.webp	izna - Not Just Pretty
+nemo90/05_izna_형태비교6종/05_04_60x40mm.webp	izna - Not Just Pretty
+nemo90/05_izna_형태비교6종/05_05_60x40mm.webp	izna - Not Just Pretty
+nemo90/05_izna_형태비교6종/05_06_60x40mm.webp	izna - Not Just Pretty
+nemo90/06_izna_형태비교_치수표기/06_01_60x40mm.webp	izna - Not Just Pretty
+nemo90/06_izna_형태비교_치수표기/06_02_60x40mm.webp	izna - Not Just Pretty
+nemo90/06_izna_형태비교_치수표기/06_03_60x40mm.webp	izna - Not Just Pretty
+nemo90/06_izna_형태비교_치수표기/06_04_60x40mm.webp	izna - Not Just Pretty
+nemo90/06_izna_형태비교_치수표기/06_05_60x40mm.webp	izna - Not Just Pretty
+nemo90/06_izna_형태비교_치수표기/06_06_60x40mm.webp	izna - Not Just Pretty
+nemo90/07_여러아티스트_형태비교6종/07_01_60x40mm.webp	G-DRAGON - Übermensch
+nemo90/07_여러아티스트_형태비교6종/07_02_60x40mm.webp	Solar - COLOURS
+nemo90/07_여러아티스트_형태비교6종/07_03_60x40mm.webp	DAY6 - Band Aid
+nemo90/07_여러아티스트_형태비교6종/07_04_60x40mm.webp	izna - Not Just Pretty
+nemo90/07_여러아티스트_형태비교6종/07_05_60x40mm.webp	온유 - CONNECTION
+nemo90/07_여러아티스트_형태비교6종/07_06_60x40mm.webp	전소미 - GAME PLAN
+nemo90/08_카세트_VHS_미니디스크_필름8종/08_01_60x40mm.webp	DAY6 - Band Aid
+nemo90/08_카세트_VHS_미니디스크_필름8종/08_02_60x40mm.webp	전소미 - GAME PLAN
+nemo90/08_카세트_VHS_미니디스크_필름8종/08_03_60x40mm.webp	Solar - COLOURS
+nemo90/08_카세트_VHS_미니디스크_필름8종/08_04_60x40mm.webp	G-DRAGON - Übermensch
+nemo90/08_카세트_VHS_미니디스크_필름8종/08_05_60x40mm.webp	izna - Not Just Pretty
+nemo90/08_카세트_VHS_미니디스크_필름8종/08_06_60x40mm.webp	DAY6 - Band Aid
+nemo90/08_카세트_VHS_미니디스크_필름8종/08_07_60x40mm.webp	G-DRAGON - Übermensch
+nemo90/08_카세트_VHS_미니디스크_필름8종/08_08_60x40mm.webp	Solar - COLOURS
+nemo90/09_카세트_VHS_게임팩_필름6종/09_01_60x40mm.webp	Stray Kids - ATE
+nemo90/09_카세트_VHS_게임팩_필름6종/09_02_60x40mm.webp	Red Velvet - Cosmic
+nemo90/09_카세트_VHS_게임팩_필름6종/09_03_60x40mm.webp	ZEROBASEONE - Cinema Paradise
+nemo90/09_카세트_VHS_게임팩_필름6종/09_04_60x40mm.webp	IVE - SECRET
+nemo90/09_카세트_VHS_게임팩_필름6종/09_05_60x40mm.webp	DRAGON PONY - POP UP
+nemo90/09_카세트_VHS_게임팩_필름6종/09_06_60x40mm.webp	ZEROBASEONE - Cinema Paradise
+nemo90/10_게임팩6종/10_01_60x40mm.webp	DRAGON PONY - POP UP
+nemo90/10_게임팩6종/10_02_60x40mm.webp	IVE - SECRET
+nemo90/10_게임팩6종/10_03_60x40mm.webp	Stray Kids - ATE
+nemo90/10_게임팩6종/10_04_60x40mm.webp	Red Velvet - Cosmic
+nemo90/10_게임팩6종/10_05_60x40mm.webp	ZEROBASEONE - Cinema Paradise
+nemo90/10_게임팩6종/10_06_60x40mm.webp	DRAGON PONY - POP UP
+nemo90/11_퍼즐6종/11_01_60x40mm.webp	DAY6 - Band Aid
+nemo90/11_퍼즐6종/11_02_60x40mm.webp	Solar - COLOURS
+nemo90/11_퍼즐6종/11_03_60x40mm.webp	IVE - SECRET
+nemo90/11_퍼즐6종/11_04_60x40mm.webp	Red Velvet - Cosmic
+nemo90/11_퍼즐6종/11_05_60x40mm.webp	G-DRAGON - Übermensch
+nemo90/11_퍼즐6종/11_06_60x40mm.webp	DAY6 - Band Aid
+nemo90/12_초상_액자6종/12_01_60x40mm.webp	Solar - COLOURS
+nemo90/12_초상_액자6종/12_02_60x40mm.webp	온유 - CONNECTION
+nemo90/12_초상_액자6종/12_03_60x40mm.webp	전소미 - GAME PLAN
+nemo90/12_초상_액자6종/12_04_60x40mm.webp	izna - Not Just Pretty
+nemo90/12_초상_액자6종/12_05_60x40mm.webp	Stray Kids - ATE
+nemo90/12_초상_액자6종/12_06_60x40mm.webp	Solar - COLOURS
+nemo90/13_TV_책_타로6종/13_01_60x40mm.webp	Solar - COLOURS
+nemo90/13_TV_책_타로6종/13_02_60x40mm.webp	전소미 - GAME PLAN
+nemo90/13_TV_책_타로6종/13_03_60x40mm.webp	온유 - CONNECTION
+nemo90/13_TV_책_타로6종/13_04_60x40mm.webp	Solar - COLOURS
+nemo90/13_TV_책_타로6종/13_05_60x40mm.webp	Red Velvet - Cosmic
+nemo90/13_TV_책_타로6종/13_06_60x40mm.webp	IVE - SECRET
+nemo90/14_책_타로8종/14_01_60x40mm.webp	온유 - CONNECTION
+nemo90/14_책_타로8종/14_02_60x40mm.webp	DRAGON PONY - POP UP
+nemo90/14_책_타로8종/14_03_60x40mm.webp	Solar - COLOURS
+nemo90/14_책_타로8종/14_04_60x40mm.webp	G-DRAGON - Übermensch
+nemo90/14_책_타로8종/14_05_60x40mm.webp	온유 - CONNECTION
+nemo90/14_책_타로8종/14_06_60x40mm.webp	Solar - COLOURS
+nemo90/14_책_타로8종/14_07_60x40mm.webp	G-DRAGON - Übermensch
+nemo90/14_책_타로8종/14_08_60x40mm.webp	IVE - SECRET
+nemo90/15_A2O_SOUL_8종/15_01_60x40mm.webp	A2O - SOUL
+nemo90/15_A2O_SOUL_8종/15_02_60x40mm.webp	A2O - SOUL
+nemo90/15_A2O_SOUL_8종/15_03_60x40mm.webp	A2O - SOUL
+nemo90/15_A2O_SOUL_8종/15_04_60x40mm.webp	A2O - SOUL
+nemo90/15_A2O_SOUL_8종/15_05_60x40mm.webp	A2O - SOUL
+nemo90/15_A2O_SOUL_8종/15_06_60x40mm.webp	A2O - SOUL
+nemo90/15_A2O_SOUL_8종/15_07_60x40mm.webp	A2O - SOUL
+nemo90/15_A2O_SOUL_8종/15_08_60x40mm.webp	A2O - SOUL
+nemo90/16_플로피디스크6종/16_01_60x40mm.webp	A2O - SOUL
+nemo90/16_플로피디스크6종/16_02_60x40mm.webp	Stray Kids - ATE
+nemo90/16_플로피디스크6종/16_03_60x40mm.webp	DRAGON PONY - POP UP
+nemo90/16_플로피디스크6종/16_04_60x40mm.webp	IVE - SECRET
+nemo90/16_플로피디스크6종/16_05_60x40mm.webp	Red Velvet - Cosmic
+nemo90/16_플로피디스크6종/16_06_60x40mm.webp	A2O - SOUL
+
+# 네모 자체 대표카드 (원본 1800x1200px PNG, 762dpi)
+rep/네모플레이어_대표카드_AFTER_THE_TONE_60x40.webp	NEMO 자체 디자인 - AFTER THE TONE
+rep/네모플레이어_대표카드_DAYLIGHT_60x40.webp	NEMO 자체 디자인 - DAYLIGHT
+rep/네모플레이어_대표카드_NIGHT_SIGNAL_60x40.webp	NEMO 자체 디자인 - NIGHT SIGNAL
+rep/네모플레이어_대표카드_REWIND_60x40.webp	NEMO 자체 디자인 - REWIND

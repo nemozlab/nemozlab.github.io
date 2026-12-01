@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/guide/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/guide/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/guide/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=nav6">
-  <link rel="stylesheet" href="guide.css?v=zoom1">
+  <link rel="stylesheet" href="../player-header.css?v=tabs1">
+  <link rel="stylesheet" href="guide.css?v=height3">
   <script>
     try {
       const preferredLanguage = localStorage.getItem('nemo-lang') || (/^ja/i.test(navigator.language) ? 'ja' : /^zh/i.test(navigator.language) ? 'zh' : 'ko');
@@ -34,6 +34,7 @@
       document.title = 'NEMOB 디자인';
     }
   </script>
+  <link rel="stylesheet" href="../site.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -51,21 +52,22 @@
         <div class="language-options"><button type="button" data-language="ko" lang="ko" aria-pressed="true">한국어</button><button type="button" data-language="zh" lang="zh-Hans" aria-pressed="false" data-href="zh.html">简体中文</button><button type="button" data-language="ja" lang="ja" aria-pressed="false" data-href="ja.html">日本語</button></div>
       </details>
     </div>
-  </header>
-
-  <main id="main" class="shell">
-    <section class="hero" aria-labelledby="title">
-      <h1 id="title" class="page-title">NEMOB 사용법</h1>
-      <nav class="contents section-tabs view-menu" aria-label="목차">
+  
+    <nav class="contents section-tabs view-menu" aria-label="목차">
         <a href="#setup" aria-current="location">사용 순서</a>
         <a href="#controls">버튼 조작</a>
         <a href="#status">LED와 충전</a>
         <a href="#sounds">안내음</a>
       </nav>
-      <nav class="design-menu section-tabs view-menu" aria-label="디자인 유형">
+    <nav class="design-menu section-tabs view-menu" aria-label="디자인 유형">
         <a href="./?view=design" data-design-link="general">일반형</a>
         <a href="./?view=design&amp;type=artist" data-design-link="artist">아티스트형</a>
       </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title" class="page-title">NEMOB 사용법</h1>
       <div class="design-options general-options" role="group" aria-label="일반형 디자인 선택">
         <a href="./?view=design">기본</a>
         <a href="./?view=design&amp;type=color&amp;edition=pop" data-palette="df3026,df3026,f8f2e9,df3026,221c1b" data-window-art="pop" data-sticker-color="ffffff">팝아트</a>
@@ -145,7 +147,7 @@
           </div>
         </div>
         <p id="demo-instruction" class="demo-instruction" aria-live="polite"></p>
-        <p class="demo-track" aria-live="polite"><span class="guide-track-label">용용 · 새벽 끝의 소나타 remix (feat. 빈첸 (VINXEN), Kimos) · 30초</span><span class="a2o-track-label">A2O SOUL · SUPERSTAR</span></p>
+        <p class="demo-track" aria-live="polite"><span class="guide-track-label">용용 · 새벽 끝의 소나타 remix (feat. 빈첸 (VINXEN), Kimos) · 30초</span><span class="a2o-track-label">A2O SOUL · SUPERSTAR · 30초</span></p>
       </div>
       <dialog class="demo-fullscreen" id="demo-fullscreen" aria-labelledby="demo-fullscreen-title">
         <header class="demo-fullscreen-head">
@@ -389,7 +391,7 @@
   <script defer src="../language-picker.js?v=3"></script>
   <script defer src="../zoom-viewer.js?v=1"></script>
   <script defer src="guide.js?v=zoom1"></script>
-  <script defer src="card-demo.js?v=height2"></script>
-  <script defer src="../top-button.js?v=lang3"></script>
+  <script defer src="card-demo.js?v=a2o1"></script>
+  <script defer src="../top-button.js?v=pos1"></script>
 </body>
 </html>

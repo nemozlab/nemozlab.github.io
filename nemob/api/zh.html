@@ -10,33 +10,32 @@
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/api/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/api/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/api/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=nav6">
+  <link rel="stylesheet" href="../player-header.css?v=tabs1">
   <style>
     :root{--fg:#444;--muted:#666;--line:#ddd;--paper:#fff;--nav-bg:#f3f5f9;--nav-fg:#1b2233;--nav-muted:#5d667a;--nav-line:#d9deea;color-scheme:light}
     *{box-sizing:border-box}
     body{margin:0;background:#fff;color:var(--fg);font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
     main{width:min(960px,calc(100% - 64px));margin:var(--player-intro-space) auto 0;padding-bottom:64px}
     @media(max-width:730px){main{width:calc(100% - 20px)}}
-    h1{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 8px}
-    .lead{margin:0 0 32px;color:var(--fg)}
+    h1{font-size:22px;font-weight:600;line-height:1.35;margin:0}
+    .lead{margin:16px 0 32px}
     section{border-top:1px solid var(--line);padding:28px 0 8px}
     h2{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 12px}
     ul,ol{margin:0 0 16px;padding-inline-start:22px}
     li{margin:4px 0}
     code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#f3f3f3;padding:1px 5px;border-radius:4px;word-break:break-all}
     table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
-    th,td{border:1px solid #ccc;padding:8px 10px;text-align:left;vertical-align:top}
-    th{background:#1b2233;color:#fff;font-weight:600}
     td:first-child{white-space:nowrap}
     .flow{list-style:none;padding:0;counter-reset:f}
     .flow li{counter-increment:f;position:relative;padding:10px 12px 10px 44px;border:1px solid #ccc;border-radius:6px;margin:0 0 8px}
-    .flow li::before{content:counter(f);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:#1b2233;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+    .flow li::before{content:counter(f);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--site-mist);color:var(--site-accent);font-size:13px;font-weight:700;display:grid;place-items:center}
     .figure{margin:8px 0 20px}
     .figure img{display:block;width:100%;height:auto}
   </style>
   <script>
     document.documentElement.dataset.navLang = 'zh';
   </script>
+  <link rel="stylesheet" href="../site.css?v=2">
 </head>
 <body>
   <header class="site-head">
@@ -53,6 +52,8 @@
         <div class="language-options"><button type="button" data-language="ko" lang="ko" aria-pressed="false" data-href="./">한국어</button><button type="button" data-language="zh" lang="zh-Hans" aria-pressed="true">简体中文</button><button type="button" data-language="ja" lang="ja" aria-pressed="false" data-href="ja.html">日本語</button></div>
       </details>
     </div>
+  
+    <nav class="contents section-tabs view-menu" aria-label="目录"><a href="#structure" aria-current="location">结构</a><a href="#playback">播放方式</a><a href="#flow">识别流程</a></nav>
   </header>
 
   <main>
@@ -100,7 +101,7 @@
     </section>
 
   </main>
-  <script defer src="../top-button.js?v=lang3"></script>
+  <script defer src="../top-button.js?v=pos1"></script>
   <script defer src="../language-picker.js?v=3"></script>
   <script>
     addEventListener('DOMContentLoaded', () => {
@@ -110,6 +111,13 @@
         nav.setAttribute('aria-label', '播放器菜单');
         try { localStorage.setItem('nemo-lang', language); } catch {}
       });
+    });
+  </script>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      const tabs = [...document.querySelectorAll('.contents a')];
+      const mark = () => { const cur = tabs.find(a => a.hash === location.hash) || tabs[0]; tabs.forEach(a => a === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); };
+      addEventListener('hashchange', mark); mark();
     });
   </script>
 </body>

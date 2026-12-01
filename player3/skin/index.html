@@ -1100,10 +1100,10 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
     hint.innerHTML=selected?'<b>'+label(selected)+'</b>':'';
   }
   function renderNav(){
-    var k=LANGS[lang],f={ko:'',zh:'zh.html',ja:'ja.html'}[k],t={ko:['사용법','API 규칙','디자인','스킨','피스'],zh:['使用指南','API 规则','设计','外壳','Piece'],ja:['使い方','API仕様','デザイン','スキン','ピース']}[k];
-    var h=['guide/'+f,'api/'+f,'guide/'+f+'?view=design','skin/?lang='+k,'piece/'+f],cls=['guide-link','','design-link','',''];
+    var k=LANGS[lang],f={ko:'',zh:'zh.html',ja:'ja.html'}[k],t={ko:['사용법','API 규칙','디자인','피스','스킨'],zh:['使用指南','API 规则','设计','Piece','外壳'],ja:['使い方','API仕様','デザイン','ピース','スキン']}[k];
+    var h=['guide/'+f,'api/'+f,'guide/'+f+'?view=design','piece/'+f,'skin/?lang='+k],cls=['guide-link','','design-link','',''];
     var nav=document.querySelector('.player-nav');nav.textContent='';
-    t.forEach(function(x,i){var a=document.createElement('a');a.href=h[i];a.textContent=x;if(cls[i])a.className=cls[i];if(i===3)a.setAttribute('aria-current','page');nav.appendChild(a)});
+    t.forEach(function(x,i){var a=document.createElement('a');a.href=h[i];a.textContent=x;if(cls[i])a.className=cls[i];if(i===4)a.setAttribute('aria-current','page');nav.appendChild(a)});
     nav.setAttribute('aria-label',{ko:'nemoB 메뉴',zh:'播放器菜单',ja:'nemoB メニュー'}[k]);
     document.querySelector('.home-link').href='guide/'+f;
   }

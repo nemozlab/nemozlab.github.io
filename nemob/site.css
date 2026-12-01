@@ -29,3 +29,11 @@ main table thead tr:last-child > * { border-bottom: 1px solid var(--site-line); 
 /* 고정 헤더(1뎁스+2뎁스) 아래로 앵커 위치 맞춤 */
 #main, main [id] { scroll-margin-top: 112px; }
 @media (max-width: 730px) { #main, main [id] { scroll-margin-top: 12px; } }
+
+/* 페이지 머리 공통 규칙: 제목 22px, 아래 구분선, 첫 섹션 제목까지 같은 간격 */
+main h1.page-title, .page-intro h1.page-title, .hero h1.page-title { font-size: 22px !important; font-weight: 600 !important; line-height: 1.35 !important; margin: 0 0 16px !important; padding: 0 0 12px !important; border-bottom: 1px solid #e3e3e3 !important; }
+main > section:first-of-type > h2:first-child, main > h1.page-title + section > h2:first-child { margin-top: 0 !important; }
+main section > h2:first-child { font-size: 22px; font-weight: 600; line-height: 1.35; }
+main > h1.page-title + section, main > h1.page-title + p.lead + section { border-top: 0 !important; padding-top: 0 !important; margin-top: 0 !important; }
+main > h1.page-title + p.lead { margin: 0 0 20px !important; }
+@media (max-width: 600px) { main table td, main table th { overflow-wrap: anywhere; } }

@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/guide/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/guide/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/guide/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=nav7">
-  <link rel="stylesheet" href="guide.css?v=height3">
+  <link rel="stylesheet" href="../player-header.css?v=nav10">
+  <link rel="stylesheet" href="guide.css?v=faq1">
   <script>
     try {
       const preferredLanguage = localStorage.getItem('nemo-lang') || (/^ja/i.test(navigator.language) ? 'ja' : /^zh/i.test(navigator.language) ? 'zh' : 'ko');
@@ -34,7 +34,7 @@
       document.title = 'NEMOB 디자인';
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=2">
+  <link rel="stylesheet" href="../site.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -42,8 +42,9 @@
     <div class="player-header">
       <div class="page-heading">
         <a class="home-link" href="/nemob/" aria-label="홈" title="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
-        <nav class="player-nav" aria-label="NEMOB 메뉴"><a data-nav="player" href="../player/">플레이어</a><a class="guide-link" href="./" aria-current="page"><span lang="ko">사용법</span> <span lang="zh-Hans" class="nav-zh">使用指南</span></a><a href="../api/"><span lang="ko">API 규칙</span> <span lang="zh-Hans" class="nav-zh">API 规则</span></a><a class="design-link" href="./?view=design"><span lang="ko">디자인</span> <span lang="zh-Hans" class="nav-zh">设计</span></a><a href="../piece/">피스</a><a href="../beatblue/">비트블루</a><a href="../skin/?lang=ko"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav>
+        <nav class="player-nav" aria-label="NEMOB 메뉴"><a data-nav="player" href="../player/">플레이어</a><a class="guide-link" href="./" aria-current="page"><span lang="ko">사용법</span> <span lang="zh-Hans" class="nav-zh">使用指南</span></a><a class="design-link" href="../design/"><span lang="ko">디자인</span> <span lang="zh-Hans" class="nav-zh">设计</span></a><a href="../piece/">피스</a><a href="../beatblue/">오리지널 IP</a></nav>
       </div>
+      <nav class="sub-nav" aria-label="개발 문서"><a href="../api/"><span lang="ko">API 규칙</span> <span lang="zh-Hans" class="nav-zh">API 规则</span></a><a href="../skin/?lang=ko"><span lang="ko">스킨</span> <span lang="zh-Hans" class="nav-zh">外壳</span></a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -156,17 +157,13 @@
         </header>
       </dialog>
       <p id="design-unavailable" role="status" hidden>이 환경에서는 3D 인쇄 디자인을 표시할 수 없어요.</p>
-      <div class="a2o-piece-preview" role="group" aria-label="A2O SOUL SUPERSTAR 피스 앞뒷면">
-        <img src="images/a2o-superstar-cassette-front.webp?v=flat-screws" width="1418" height="945" alt="A2O SOUL SUPERSTAR 피스 앞면" loading="lazy">
-        <img src="images/a2o-superstar-cassette-back.webp?v=flat-screws" width="1418" height="945" alt="A2O SOUL SUPERSTAR 피스 뒷면" loading="lazy">
-      </div>
       <audio id="demo-audio" data-src="audio/card-demo.mp3?v=sonata-remix" preload="none"></audio>
     </section>
 
 
     <section id="setup" class="guide-section" aria-labelledby="steps-heading">
       <div class="section-head">
-        <h2 id="steps-heading">사용 순서</h2>
+        <h2 id="steps-heading">1. 사용 순서</h2>
       </div>
       <ol class="usage-steps">
         <li>
@@ -174,77 +171,68 @@
             <h3>처음 한 번, Wi-Fi 연결</h3>
             <p><strong>플레이어에 Wi-Fi 연결하기</strong></p>
             <ol class="wifi-steps">
-              <li>휴대폰의 블루투스를 켜고 NEMOZ 앱을 여세요.</li>
-              <li>플레이어 오른쪽 측면의 전원 버튼을 누르세요. 처음 켜면 Wi-Fi 설정 모드가 시작되고 윗면 LED가 파란색으로 천천히 깜빡여요.</li>
-              <li>NEMOZ 앱에서 플레이어를 검색해 블루투스(BLE)로 연결하세요.</li>
-              <li>앱의 Wi-Fi 목록에서 공유기의 <strong>2.4GHz 네트워크</strong>를 선택하고 비밀번호를 입력하세요. 플레이어는 5GHz Wi-Fi를 지원하지 않아요. “Wi-Fi 설정에 성공했습니다”라는 안내가 나오면 연결이 끝나요.</li>
+              <li>휴대폰의 블루투스를 켜고 NEMOZ 앱에 로그인한 뒤 <strong>MY &gt; 네모 플레이어</strong>로 이동하세요.</li>
+              <li>플레이어 오른쪽 측면의 전원 버튼을 길게 눌러 페어링 모드로 설정하세요. 윗면 LED가 파란색으로 깜빡여요.</li>
+              <li>앱에서 <strong>네모 플레이어 찾기</strong>를 누르세요.</li>
+              <li>검색된 목록에서 연결할 플레이어를 선택하고 <strong>다음</strong>을 누르세요. 휴대폰에 페어링 요청 알림이 뜨면 승인하세요.</li>
+              <li>연결할 Wi-Fi를 선택하고, 비밀번호가 필요한 네트워크라면 비밀번호를 입력한 뒤 <strong>확인</strong>을 누르세요.</li>
+              <li>“네모 플레이어가 연결되었습니다.”가 표시되면 연결이 끝나요.</li>
             </ol>
-            <p>앨범 피스나 시리즈 피스를 휴대폰에 태그해 등록할 때도 같은 NEMOZ 앱을 사용해요.</p>
           </div>
-          <a class="step-photo power-photo" href="../player/photos/IMG_0214.webp" data-zoom="side" aria-label="오른쪽 전원 버튼 위치 확대">
-            <img src="../player/photos/IMG_0214-s.webp" alt="오른쪽 측면 아래의 전원 버튼" loading="lazy">
-            <span class="power-caption"><span aria-hidden="true">←</span> 전원 버튼</span>
-          </a>
+          <a class="step-photo" href="images/step-1-power.webp" data-zoom aria-label="오른쪽 전원 버튼 위치 확대"><img src="images/step-1-power.webp" width="1000" height="902" alt="오른쪽 측면 아래의 전원 버튼" loading="lazy"></a>
         </li>
         <li id="play">
-          <div class="step-copy"><h3>전면 커버 열기</h3><p>앞쪽의 투명 커버를 앞으로 여세요. 커버는 35°까지 열려요.</p></div>
-          <a class="step-photo cover-photo" href="../player/photos/IMG_0224.webp" data-zoom="cover" aria-label="투명 전면 커버를 앞으로 연 상태 확대">
-            <span class="cover-frame"><img src="../player/photos/IMG_0224-s.webp" alt="투명 전면 커버를 앞으로 연 상태" loading="lazy"></span>
-            <span class="cover-caption">투명 전면 커버</span>
-          </a>
+          <div class="step-copy"><h3>전면 커버 열기</h3><p>앞쪽의 투명 커버를 앞으로 여세요.</p></div>
+          <a class="step-photo" href="images/step-2-open.webp" data-zoom aria-label="투명 전면 커버를 앞으로 연 상태 확대"><img src="images/step-2-open.webp" width="1000" height="902" alt="투명 전면 커버를 앞으로 연 상태" loading="lazy"></a>
         </li>
         <li>
           <div class="step-copy">
-            <h3>앨범 피스·시리즈 피스로 등록하고 듣기</h3>
-            <p>같은 앨범 피스나 시리즈 피스를 NEMOZ 앱에 등록하고 NEMOB에서도 재생할 수 있어요. 플레이어에서는 시리즈에 들어간 앨범만 재생돼요.</p>
-            <ul class="wifi-steps">
-              <li><strong>앱에 등록하기</strong> · 피스를 휴대폰에 태그하면 NEMOZ 연결 링크가 떠요. 링크를 열어 앱에서 등록하세요.</li>
-              <li><strong>플레이어에서 재생하기</strong> · 같은 피스를 열린 커버 안쪽의 피스 거치부에 넣으세요.</li>
-            </ul>
+            <h3>피스 넣기</h3><p>열린 커버 안쪽의 피스 거치부에 피스를 넣으세요.</p>
           </div>
-          <a class="step-photo card-photo" href="../player/photos/IMG_0223.webp" data-zoom aria-label="플레이어 커버 안쪽 거치부에 피스를 넣는 모습 확대"><img src="../player/photos/IMG_0223-s.webp" alt="플레이어 커버 안쪽 거치부에 피스를 넣는 모습" loading="lazy"></a>
+          <a class="step-photo" href="images/step-3-piece.webp" data-zoom aria-label="플레이어 커버 안쪽 거치부에 피스를 넣는 모습 확대"><img src="images/step-3-piece.webp" width="1000" height="902" alt="플레이어 커버 안쪽 거치부에 피스를 넣는 모습" loading="lazy"></a>
         </li>
         <li>
-          <div class="step-copy"><h3>커버 닫고 음악 재생</h3><p>피스를 넣고 커버를 완전히 닫으면 저장된 음원이 자동으로 재생돼요. 커버를 열면 음악이 멈춰요. 처음 듣는 피스는 Wi-Fi로 음원을 내려받아요.</p></div>
-          <a class="step-photo" href="../player/photos/IMG_0213.webp" data-zoom aria-label="피스를 넣고 전면 커버를 닫은 플레이어 확대"><img src="../player/photos/IMG_0213-s.webp" alt="피스를 넣고 전면 커버를 닫은 플레이어" loading="lazy"></a>
+          <div class="step-copy"><h3>커버 닫고 음악 재생</h3><p>피스를 넣고 커버를 완전히 닫으면 저장된 음원이 자동으로 재생돼요.</p></div>
+          <a class="step-photo" href="images/step-4-closed.webp" data-zoom aria-label="피스를 넣고 전면 커버를 닫은 플레이어 확대"><img src="images/step-4-closed.webp" width="1000" height="902" alt="피스를 넣고 전면 커버를 닫은 플레이어" loading="lazy"></a>
         </li>
         <li>
           <div class="step-copy"><h3>버튼과 볼륨 휠로 조작</h3><p>윗면 버튼으로 곡을 바꾸거나 재생을 멈출 수 있어요. 왼쪽 휠을 돌리면 음량이 조절돼요.</p><a href="#controls">버튼 위치 자세히 보기</a></div>
-          <a class="step-photo buttons-photo" href="../player/photos/IMG_0232.webp" data-zoom aria-label="왼쪽부터 이전, 재생·일시정지, 다음 버튼과 상태 LED 확대"><img src="../player/photos/IMG_0232-s.webp" alt="왼쪽부터 이전, 재생·일시정지, 다음 버튼과 상태 LED" loading="lazy"></a>
+          <a class="step-photo" href="images/step-5-buttons.webp" data-zoom aria-label="왼쪽부터 이전, 재생·일시정지, 다음 버튼과 상태 LED 확대"><img src="images/step-5-buttons.webp" width="1000" height="902" alt="왼쪽부터 이전, 재생·일시정지, 다음 버튼과 상태 LED" loading="lazy"></a>
         </li>
       </ol>
-      <div class="questions">
-        <details>
-          <summary>휴대폰에 태그하는 것과 플레이어에 넣는 건 어떻게 달라요?</summary>
-          <p>휴대폰에 태그하면 NEMOZ 앱에 피스를 등록할 수 있어요. NEMOB에서 음악을 들으려면 같은 피스를 플레이어에 넣고 커버를 닫으세요. 음원이 플레이어에 저장되면 휴대폰 없이도 들을 수 있어요.</p>
-        </details>
-        <details>
-          <summary>휴대폰에 태그했는데 NEMOZ 링크가 안 떠요.</summary>
-          <p>휴대폰의 잠금을 풀고, NFC를 켜는 설정이 있는 기기라면 켜져 있는지 확인하세요. 카드 지갑이나 두꺼운 케이스를 빼고 피스를 휴대폰 뒷면에 몇 초간 대보세요. 계속 링크가 뜨지 않으면 피스의 NFC 상태를 고객센터에 문의해 주세요.</p>
-        </details>
-        <details>
-          <summary>Wi-Fi 변경 및 연결 실패 시 다시 설정하기</summary>
-          <p>처음 연결할 때와 같이 오른쪽 측면의 전원 버튼을 사용해요. 전원 버튼을 3초간 누르면 Wi-Fi 설정 모드로 들어가요.</p>
-          <p>파란 LED가 깜빡이면 NEMOZ 앱에서 플레이어에 연결한 뒤 2.4GHz Wi-Fi를 선택하고 비밀번호를 입력하세요. 5분 안에 설정을 마치지 못하면 설정 모드가 종료되고 실패 안내가 나와요.</p>
-        </details>
-        <details>
-          <summary>인터넷 없이도 들을 수 있나요?</summary>
-          <p>음원이 플레이어에 저장되어 있으면 Wi-Fi가 없어도 들을 수 있어요. 음원이 아직 저장되지 않았다면 플레이어를 Wi-Fi에 연결하세요. 다운로드가 시작되는 시점은 피스 유형에 따라 달라요.</p>
-        </details>
-        <details>
-          <summary>앨범 피스는 곡이 몇 개 재생되나요?</summary>
-          <p>앨범 한 장에 연결된 피스예요. 피스를 넣고 커버를 닫으면 그 앨범의 수록곡을 모두 들을 수 있어요. 다운로드와 재생 방식은 <a href="../piece/#overview">피스 개요</a>에서 자세히 볼 수 있어요.</p>
-        </details>
-        <details>
-          <summary>시리즈 피스는 어떻게 다운로드하고 재생하나요?</summary>
-          <p>하나의 주제로 엮은 음악을 피스 한 장에 한 곡씩 모으는 피스예요. 피스를 넣으면 연결된 한 곡이 재생되고, 곡이 끝나면 처음부터 반복 재생돼요. 다운로드와 재생 방식은 <a href="../piece/#overview">피스 개요</a>에서 자세히 볼 수 있어요.</p>
-        </details>
+      <div class="questions faq-grid">
+        <div class="faq-col">
+        <h3 class="faq-group">연결·Wi-Fi</h3>
+        <details><summary>어떤 Wi-Fi에 연결할 수 있나요?</summary><p>2.4GHz Wi-Fi만 지원해요. 5GHz 네트워크는 목록에 보여도 연결되지 않아요. 공유기가 두 대역을 함께 쓰면 2.4GHz 네트워크를 선택하세요.</p></details>
+        <details><summary>앱에서 플레이어가 검색되지 않아요.</summary><p>플레이어가 페어링 모드인지 확인하세요. 전원 버튼을 길게 눌러 윗면 LED가 파란색으로 깜빡이면 앱에서 <strong>다시 찾기</strong>를 누르세요.</p></details>
+        <details> <summary>Wi-Fi 변경 및 연결 실패 시 다시 설정하기</summary> <p>처음 연결할 때와 같이 오른쪽 측면의 전원 버튼을 사용해요. 전원 버튼을 3초간 누르면 Wi-Fi 설정 모드로 들어가요.</p> <p>파란 LED가 깜빡이면 처음 연결할 때와 같은 순서로 NEMOZ 앱의 <strong>MY &gt; 네모 플레이어</strong>에서 다시 연결하세요. 5분 안에 설정을 마치지 못하면 설정 모드가 종료되고 실패 안내가 나와요.</p> </details>
+        <details> <summary>인터넷 없이도 들을 수 있나요?</summary> <p>음원이 플레이어에 저장되어 있으면 Wi-Fi가 없어도 들을 수 있어요. 음원이 아직 저장되지 않았다면 플레이어를 Wi-Fi에 연결하세요. 다운로드가 시작되는 시점은 피스 유형에 따라 달라요. Wi-Fi는 처음 설정할 때, 음원을 내려받을 때, 무선 업데이트를 받을 때 필요해요.</p> </details>
+        </div>
+        <div class="faq-col">
+        <h3 class="faq-group">피스·재생</h3>
+        <details> <summary>앨범 피스는 곡이 몇 개 재생되나요?</summary> <p>앨범 한 장에 연결된 피스예요. 피스를 넣고 커버를 닫으면 그 앨범의 수록곡을 모두 들을 수 있어요. 다운로드와 재생 방식은 <a href="../piece/#overview">피스 개요</a>에서 자세히 볼 수 있어요.</p> </details>
+        <details> <summary>시리즈 피스는 어떻게 다운로드하고 재생하나요?</summary> <p>하나의 주제로 엮은 음악을 피스 한 장에 한 곡씩 모으는 피스예요. 피스를 넣으면 연결된 한 곡이 재생되고, 곡이 끝나면 처음부터 반복 재생돼요. 다운로드와 재생 방식은 <a href="../piece/#overview">피스 개요</a>에서 자세히 볼 수 있어요.</p> </details>
+        <details><summary>커버를 열면 어떻게 되나요?</summary><p>전면 커버는 35°까지 열려요. 재생 중 커버를 열면 음악이 멈춰요.</p></details>
+        <details><summary>피스를 빼거나 바꾸면 어떻게 되나요?</summary><p>피스를 빼면 재생이 멈춰요. 같은 피스를 다시 넣으면 이어서 재생되고, 다른 피스를 넣으면 처음부터 재생돼요.</p></details>
+        <details><summary>첫 곡이나 마지막 곡에서 버튼을 누르면 어떻게 되나요?</summary><p>첫 곡에서 이전 버튼을 누르면 마지막 곡으로, 마지막 곡에서 다음 버튼을 누르면 첫 곡으로 이동해요. 앨범 피스는 마지막 곡이 끝나면 재생이 멈춰요.</p></details>
+        <details id="shuffle"> <summary>랜덤 재생 켜기·끄기</summary> <p>윗면 가운데의 재생·일시정지 버튼(2번)을 3초간 누르면 효과음과 함께 랜덤 재생이 켜져요. 수록곡이 여러 개인 앨범 피스의 곡을 섞어서 들을 수 있어요. 순서대로 듣고 싶으면 같은 버튼을 다시 3초간 누르세요.</p> </details>
+        </div>
+        <div class="faq-col">
+        <h3 class="faq-group">전원·초기화</h3>
+        <details><summary>전원이 자동으로 꺼지는 조건은 무엇인가요?</summary><p>재생이 멈춘 채 5분이 지나거나 피스를 뺀 뒤 5분이 지나면 전원이 꺼져요. 두 조건 중 먼저 충족되는 조건이 적용돼요.</p></details>
+        <details> <summary>플레이어 초기화하기</summary> <p>플레이어를 끈 뒤 윗면의 이전과 다음 버튼(1번과 3번)을 동시에 누른 상태에서 전원을 켜세요. 초기화가 끝나면 종료음이 나고 플레이어가 꺼져요.</p> </details>
+        </div>
+        <div class="faq-col">
+        <h3 class="faq-group">앱 등록</h3>
+        <details> <summary>휴대폰에 태그하는 것과 플레이어에 넣는 건 어떻게 달라요?</summary> <p>휴대폰에 태그하면 NEMOZ 앱에 피스를 등록할 수 있어요. NEMOB에서 음악을 들으려면 같은 피스를 플레이어에 넣고 커버를 닫으세요. 음원이 플레이어에 저장되면 휴대폰 없이도 들을 수 있어요. 플레이어에서는 시리즈에 들어간 앨범만 재생돼요.</p> </details>
+        <details> <summary>휴대폰에 태그했는데 NEMOZ 링크가 안 떠요.</summary> <p>휴대폰의 잠금을 풀고, NFC를 켜는 설정이 있는 기기라면 켜져 있는지 확인하세요. 카드 지갑이나 두꺼운 케이스를 빼고 피스를 휴대폰 뒷면에 몇 초간 대보세요. 계속 링크가 뜨지 않으면 피스의 NFC 상태를 고객센터에 문의해 주세요.</p> </details>
+        </div>
       </div>
     </section>
 
     <section id="controls" class="guide-section" aria-labelledby="controls-heading">
       <div class="section-head">
-        <h2 id="controls-heading">버튼과 볼륨 휠</h2>
+        <h2 id="controls-heading">2. 버튼과 볼륨 휠</h2>
         <p>재생과 볼륨은 플레이어 본체에서 조작해요.</p>
       </div>
       <div class="device-map">
@@ -285,24 +273,12 @@
           <div><dt><span class="button-number" aria-hidden="true">7</span>전원 버튼</dt><dd>플레이어를 켜고 끌 때 사용해요.</dd></div>
         </dl>
       </div>
-      <div class="questions">
-        <details id="shuffle">
-          <summary>랜덤 재생 켜기·끄기</summary>
-          <p>윗면 가운데의 재생·일시정지 버튼(2번)을 3초간 누르면 효과음과 함께 랜덤 재생이 켜져요. 수록곡이 여러 개인 앨범 피스의 곡을 섞어서 들을 수 있어요. 순서대로 듣고 싶으면 같은 버튼을 다시 3초간 누르세요.</p>
-        </details>
-        <details>
-          <summary>플레이어 초기화하기</summary>
-          <p>플레이어를 끈 뒤 윗면의 이전과 다음 버튼(1번과 3번)을 동시에 누른 상태에서 전원을 켜세요. 초기화가 끝나면 종료음이 나고 플레이어가 꺼져요.</p>
-        </details>
-        <details><summary>피스를 빼거나 바꾸면 어떻게 되나요?</summary><p>피스를 빼면 재생이 멈춰요. 같은 피스를 다시 넣으면 이어서 재생되고, 다른 피스를 넣으면 처음부터 재생돼요.</p></details>
-        <details><summary>첫 곡이나 마지막 곡에서 버튼을 누르면 어떻게 되나요?</summary><p>첫 곡에서 이전 버튼을 누르면 마지막 곡으로, 마지막 곡에서 다음 버튼을 누르면 첫 곡으로 이동해요. 앨범 피스는 마지막 곡이 끝나면 재생이 멈춰요.</p></details>
-        <details><summary>전원이 자동으로 꺼지는 조건은 무엇인가요?</summary><p>재생이 멈춘 채 5분이 지나거나 피스를 뺀 뒤 5분이 지나면 전원이 꺼져요. 두 조건 중 먼저 충족되는 조건이 적용돼요.</p></details>
-      </div>
+      
     </section>
 
     <section id="status" class="guide-section" aria-labelledby="status-heading">
       <div class="section-head">
-        <h2 id="status-heading">상태 LED와 충전</h2>
+        <h2 id="status-heading">3. 상태 LED와 충전</h2>
         <p>윗면 오른쪽 LED의 색과 깜빡임으로 상태를 확인할 수 있어요.</p>
       </div>
       <table class="led-table">
@@ -314,8 +290,8 @@
           <tr><th scope="row"><i class="led blue led-slow" aria-hidden="true"></i>파랑 느린 점멸 (초당 1회)</th><td>앱 연결 또는 Wi-Fi 설정 중</td><td><div class="led-sounds"><div><span>Wi-Fi 설정 시작</span><audio controls preload="none" src="audio/04_voice_wifi_setup_enter.mp3" aria-label="Wi-Fi 설정 시작 듣기"></audio></div></div></td></tr>
           <tr><th scope="row"><i class="led yellow"></i>노랑 점멸</th><td>Wi-Fi 미연결</td><td><div class="led-sounds"><div><span>음원 다운로드에 연결이 필요할 때</span><audio controls preload="none" src="audio/09_voice_wifi_connect_request.mp3" aria-label="음원 다운로드에 연결이 필요할 때 듣기"></audio></div></div></td></tr>
           <tr><th scope="row"><i class="led white"></i>흰색 깜빡임</th><td>음원 다운로드 중</td><td><div class="led-sounds"><div><span>3초 경과 후 안내</span><audio controls preload="none" src="audio/10_voice_downloading_1.mp3" aria-label="3초 경과 후 안내 듣기"></audio></div><div><span>30초 경과 후 안내</span><audio controls preload="none" src="audio/11_voice_downloading_2.mp3" aria-label="30초 경과 후 안내 듣기"></audio></div></div></td></tr>
-          <tr><th scope="row"><i class="led orange"></i>주황</th><td>USB-C 충전 중</td><td>—</td></tr>
-          <tr><th scope="row"><i class="led green"></i>초록</th><td>충전 완료</td><td>—</td></tr>
+          <tr><th scope="row"><i class="led orange"></i>주황</th><td>USB-C 충전 중</td><td>-</td></tr>
+          <tr><th scope="row"><i class="led green"></i>초록</th><td>충전 완료</td><td>-</td></tr>
         </tbody>
       </table>
       <button type="button" id="led-preview">LED 점멸 다시 보기</button>
@@ -346,7 +322,7 @@
     </section>
     <section id="sounds" class="guide-section" aria-labelledby="sounds-heading">
       <div class="section-head">
-        <h2 id="sounds-heading">음성 안내와 효과음</h2>
+        <h2 id="sounds-heading">4. 음성 안내와 효과음</h2>
         <p>플레이어에서 나오는 음성 안내와 효과음을 미리 들을 수 있어요.</p>
       </div>
       <ol class="sound-list">
@@ -389,7 +365,7 @@
   </dialog>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script defer src="../language-picker.js?v=3"></script>
-  <script defer src="../zoom-viewer.js?v=1"></script>
+  <script defer src="../zoom-viewer.js?v=2"></script>
   <script defer src="guide.js?v=zoom1"></script>
   <script defer src="card-demo.js?v=a2o1"></script>
   <script defer src="../top-button.js?v=pos1"></script>

@@ -413,3 +413,6 @@ html[data-artist-fullscreen] .artist-player-view iframe { flex: 1; min-height: 0
 .player-design:not([data-design="artist"]) .general-options,
 .player-design[data-design="artist"] .artist-options { display: flex; flex-wrap: wrap; gap: 8px; }
 .player-design[data-design="color"] .design-note { display: none; }
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start;border-top:0}
+.faq-grid .faq-group{font-size:15px;font-weight:700;color:#222;margin:20px 0 0;padding-bottom:10px;border-bottom:2px solid #222}
+@media(max-width:720px){.faq-grid{grid-template-columns:1fr}}

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1b2233">
   <title>NEMOB プレーヤー</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../player-header.css?v=nav7">
+  <link rel="stylesheet" href="../player-header.css?v=nav10">
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/player/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/player/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/player/zh.html">
@@ -30,7 +30,7 @@
     .pair{--m:min(220px,27vw);display:flex;align-items:flex-end;gap:16px;margin:0 0 16px}
     .pair figure{flex:none;width:var(--m)}
     .pair figure.mounted{width:var(--m)}
-    .pair figure:not(.mounted) img{margin-bottom:calc(var(--m) * .18)}
+    .pair figure:not(.mounted) img{margin-bottom:calc(var(--m) * .18);border-radius:3.68% / 5.53%;box-shadow:0 0 0 1px #d6d6d6}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px;margin:0 0 20px}
     .grid figcaption{font-size:12px;line-height:1.4}
     .scroll{overflow-x:auto;margin:12px 0}
@@ -62,7 +62,7 @@
     .sizecmp .in{font-size:26px;fill:#8a949c}
     .sizecmp .nm{font-size:24px;font-weight:600}
     .sizecmp .dm{font-size:22px;fill:#686868}
-    .hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:16px 0 8px}
+    .hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 8px}
     .hero figure{background:#f4f5f6;border-radius:12px;padding:16px}
     .hero img{aspect-ratio:746/673;object-fit:contain}
     .dots{margin:0;padding-left:1.2em}.dots li{margin:4px 0}
@@ -78,7 +78,7 @@
     @media(max-width:600px){.size{flex-direction:column;align-items:flex-start;gap:14px}.sizecmp{margin:0;width:100%}}
     @media(max-width:520px){.gallery{grid-template-columns:repeat(2,1fr);gap:8px}.hero{gap:8px}.hero figure{padding:8px}table tbody th{white-space:normal}}
   </style>
-  <link rel="stylesheet" href="../site.css?v=2">
+  <link rel="stylesheet" href="../site.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
@@ -86,8 +86,9 @@
     <div class="player-header">
       <div class="page-heading">
         <a class="home-link" href="../guide/ja.html" aria-label="ホーム" title="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
-        <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="./ja.html" aria-current="page">プレーヤー</a><a class="guide-link" href="../guide/ja.html">使い方</a><a href="../api/ja.html">API仕様</a><a class="design-link" href="../guide/ja.html?view=design">デザイン</a><a href="../piece/ja.html">ピース</a><a href="../beatblue/ja.html">ビートブルー</a><a href="../skin/?lang=ja">スキン</a></nav>
+        <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="./ja.html" aria-current="page">プレーヤー</a><a class="guide-link" href="../guide/ja.html">使い方</a><a class="design-link" href="../design/ja.html">デザイン</a><a href="../piece/ja.html">ピース</a><a href="../beatblue/ja.html">オリジナルIP</a></nav>
       </div>
+      <nav class="sub-nav" aria-label="開発資料"><a href="../api/ja.html">API仕様</a><a href="../skin/?lang=ja">スキン</a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -107,16 +108,16 @@
       <p class="def">NEMOBは、ピースを入れるとピースに収録された音楽をすぐに再生する、手のひらサイズのコレクタブル・ミュージックプレーヤーです。</p>
       <div class="size"><div class="size-num"><span class="size-h">サイズ</span><strong>65 × 52 × 22 mm</strong><span>クレジットカードより小さい、手のひらサイズです。</span></div><svg class="sizecmp" viewBox="0 0 658 300" role="img" aria-label="NEMOB 65 × 52 mm, クレジットカード 85.6 × 54 mm"><rect x="1" y="12" width="340.4" height="215.9" rx="13" fill="#eef1f3" stroke="#b9c0c6" stroke-width="1.5"/><text x="171.2" y="126.0" text-anchor="middle" class="in">クレジットカード</text><image href="images/player-front.webp" x="390.4" y="19.8" width="260.0" height="208.1" preserveAspectRatio="xMidYMax meet"/><text x="171.2" y="261.9" text-anchor="middle" class="nm">クレジットカード</text><text x="171.2" y="289.9" text-anchor="middle" class="dm">85.6 × 54 mm</text><text x="520.4" y="261.9" text-anchor="middle" class="nm">NEMOB</text><text x="520.4" y="289.9" text-anchor="middle" class="dm">65 × 52 mm</text></svg></div>
       <div class="hero"><figure><a href="images/player-closed.webp" data-zoom><img src="images/player-closed.webp" width="746" height="673" alt="カバーを閉じた状態" loading="lazy"></a><figcaption>カバーを閉じた状態</figcaption></figure><figure><a href="images/player-open.webp" data-zoom><img src="images/player-open.webp" width="746" height="673" alt="カバーを開けた状態" loading="lazy"></a><figcaption>カバーを開けた状態</figcaption></figure></div>
-      <div class="item"><h3>どんな製品か</h3><p>透明な前面カバーからピースのデザインがそのまま見えるので、再生しないときはディスプレイグッズになります。</p><p>ピースを差し替える方式なので、アルバムやシリーズを集められる新しいフィジカル音源フォーマットです。</p><p>ピースはNEMOZアプリにも登録でき、プレーヤーとアプリで同じ音楽を所有して楽しめます。</p></div>
+      <div class="item"><h3>製品の特長</h3><ul class="dots"><li><strong>飾れる音源</strong> 透明な前面カバーからピースのデザインがそのまま見え、再生しないときもディスプレイグッズとして使えます。</li><li><strong>スマートフォンなしで再生</strong> 音源をプレーヤーに保存して再生するため、一度ダウンロードした音楽はネットワークなしで聴けます。</li><li><strong>アプリと同じコレクション</strong> 同じピースをNEMOZアプリにも登録でき、プレーヤーとアプリで同じ音楽を所有できます。</li><li><strong>着せ替えられる本体</strong> スナップフィット式の着せ替えスキンとキーリング穴で、外観を変えたりバッグに付けたりできます。</li></ul></div>
       <div class="item"><h3>製品構成</h3><div class="scroll"><table><thead><tr><th>構成</th><th>説明</th></tr></thead><tbody><tr><th>NEMOB 本体</th><td>ピースを入れると音楽が再生されるプレーヤー</td></tr><tr><th>アルバムピース</th><td>K-POPアーティストの音楽を収録した限定ピース</td></tr><tr><th>アートピース</th><td>アニメ、ゲーム、キャラクター作家とコラボしたコレクション用ピース</td></tr><tr><th>ブランクピース</th><td>好きな音楽を自分で入れて作るオリジナルピース</td></tr><tr><th>着せ替えスキン</th><td>本体の外観を着せ替えて楽しむスキン</td></tr><tr><th>アーティストエディション</th><td>アーティストのカラーとロゴをまとった限定プレーヤー</td></tr></tbody></table></div></div>
-      <div class="item"><h3>どのように販売するか</h3><ul class="dots"><li>本体を一度購入すれば、ピースやスキンを集め続けて楽しめる仕組みです。</li><li>NEMOZ公式ストア「NEMOZ SHOP」で、世界中のファンに直接販売します。</li><li>アルバムピースとアーティストエディションは、アーティストごとの限定版として発売します。</li></ul></div>
-      <div class="item"><h3>どのように作るか</h3><ol class="flow"><li>設計確定</li><li>金型製作</li><li>試作・品質テスト</li><li>量産</li></ol><p>ピースは60 × 40 mmの範囲で形や素材(PVC、紙、アクリル、透明PETなど)を自由に作れるため、アーティストや作品ごとに異なるデザインで制作します。</p></div>
-      <div class="item"><h3>どのように広めるか</h3><ol class="steps"><li><strong>K-POPアルバムピース</strong> アーティストの限定アルバムピースをNEMOZ SHOPで独占発売し、ファンダムとともにスタートします。</li><li><strong>サブカルチャーIP</strong> アニメ・ゲームIPとコラボし、ピースそのものをコレクションアイテムに育てます。</li><li><strong>アートピース</strong> イラストレーターやキャラクター作家とともに、所有する価値の高いアートピースを届けます。</li><li><strong>コミュニティ</strong> デザインコンテストやブランクピースのカスタムで、ファンが自ら作る文化を広げます。</li></ol></div>
-      <p class="more">電源、Wi-Fi接続、ボタン操作は<a href="../guide/ja.html">使い方</a>をご覧ください。</p>
+      <div class="item"><h3>販売の仕組み</h3><ul class="dots"><li><strong>本体は一度、ピース・スキンは繰り返し</strong> 本体を一度購入し、ピースとスキンを集め続ける仕組みです。</li><li><strong>グローバル直販</strong> NEMOZ公式ストア「NEMOZ SHOP」で世界中のファンに直接販売します。NEMOZアプリ会員の約80%が海外のファンです。</li><li><strong>限定発売</strong> アルバムピースとアーティストエディションは、アーティストごとの限定数量で発売します。</li></ul></div>
+      <div class="item"><h3>生産方式</h3><ul class="dots"><li><strong>本体はひとつ、エディションはピースとスキンで</strong> 本体は共通の設計ひとつで生産し、アーティストやIPごとのエディションはピースとスキンのデザインで作ります。新しいエディションのたびに本体の金型を作る必要はありません。</li><li><strong>音源はピースではなくサーバーに</strong> ピースにはNFCの識別情報だけを入れ、音源はプレーヤーがWi-Fiでダウンロードして保存します。そのため、ピースは印刷工程だけで作れます。</li><li><strong>作品ごとに異なるピース</strong> ピースは60 × 40 mmの範囲で形や素材(PVC、紙、アクリル、透明PETなど)を変えられるため、少量の限定版も作品ごとのデザインで制作します。</li><li><strong>既存の制作・流通基盤</strong> ネモズラボは韓国の主要芸能事務所の公式スマートアルバムを制作・流通してきました。同じ企画・制作体制でアルバムピースを発売します。</li></ul></div>
+      <div class="item"><h3>発売と展開計画</h3><ol class="steps"><li><strong>第1段階 · K-POPアルバムピース</strong> アーティスト限定のアルバムピースをNEMOZ SHOPで独占発売し、既存のNEMOZアプリ会員に先行して紹介します。</li><li><strong>第2段階 · アニメ・ゲームIP</strong> サブカルチャーIPとコラボしたアートピースとスキンで、K-POP以外のコレクション需要を広げます。</li><li><strong>第3段階 · 作家・ミュージアムとのコラボ</strong> イラストレーター、キャラクター作家、博物館グッズとコラボしたプレミアムなアートピースを発売します。</li><li><strong>第4段階 · ファン参加型制作</strong> デザインコンテスト、ブランクピースのカスタム、バーチャルアーティストbeat Blueのファンクリエイタープログラムで、ファンが作るピースを増やします。</li></ol></div>
+      <p class="more">ピースの種類と用語の定義は<a href="../piece/ja.html#overview">ピース概要</a>をご覧ください。<br>電源、Wi-Fi接続、ボタン操作は<a href="../guide/ja.html">使い方</a>をご覧ください。</p>
     </section>
     <section id="spec">
       <h2>2. 製品仕様</h2>
-      <div class="scroll"><table><thead><tr><th>項目</th><th>仕様</th></tr></thead><tbody><tr><th>サイズ</th><td>65.01 × 52.02 × 22.07 mm(スピーカーを含む厚さ 23.67 mm)</td></tr><tr><th>ストレージ</th><td>8GB内蔵・約1,000曲・オフライン再生</td></tr><tr><th>バッテリー</th><td>600 mAh リチウムポリマー・連続再生 約4時間・USB-C充電</td></tr><tr><th>スピーカー</th><td>Ø32 mm・2W内蔵</td></tr><tr><th>接続</th><td>Wi-Fi 2.4GHz・Bluetooth(BLE、NEMOZアプリ接続用)</td></tr><tr><th>前面カバー</th><td>透明カバー・35°まで開閉</td></tr><tr><th>ピース規格</th><td>60 × 40 mm・厚さ 0.8~1.5 mm</td></tr></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>項目</th><th>仕様</th></tr></thead><tbody><tr><th>サイズ</th><td>65.01 × 52.02 × 22.07 mm(スピーカーを含む厚さ 23.67 mm)</td></tr><tr><th>ストレージ</th><td>8GB内蔵・約1,000曲・オフライン再生</td></tr><tr><th>バッテリー</th><td>1000 mAh リチウムポリマー・連続再生 約6時間・USB-C充電</td></tr><tr><th>スピーカー</th><td>Ø32 mm・2W内蔵</td></tr><tr><th>接続</th><td>Wi-Fi 2.4GHz・Bluetooth(BLE、NEMOZアプリ接続用)</td></tr><tr><th>前面カバー</th><td>透明カバー・35°まで開閉</td></tr><tr><th>ピース規格</th><td>60 × 40 mm・厚さ 0.8~1.5 mm</td></tr></tbody></table></div>
       <p class="more">各部の位置と操作方法は<a href="../guide/ja.html#controls">使い方</a>をご覧ください。</p>
     </section>
     <section id="photos">
@@ -132,7 +133,7 @@
   </dialog>
   <script defer src="../top-button.js?v=pos1"></script>
   <script defer src="../language-picker.js?v=3"></script>
-  <script defer src="../zoom-viewer.js?v=1"></script>
+  <script defer src="../zoom-viewer.js?v=2"></script>
   <script>
     addEventListener('DOMContentLoaded', () => {
       initPlayerLanguagePicker('ja');

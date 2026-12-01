@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="ko" href="https://nemozlab.github.io/nemob/guide/">
   <link rel="alternate" hreflang="ja" href="https://nemozlab.github.io/nemob/guide/ja.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://nemozlab.github.io/nemob/guide/zh.html">
-  <link rel="stylesheet" href="../player-header.css?v=nav7">
-  <link rel="stylesheet" href="guide.css?v=height3">
+  <link rel="stylesheet" href="../player-header.css?v=nav10">
+  <link rel="stylesheet" href="guide.css?v=faq1">
   <script>
     document.documentElement.dataset.navLang = 'ja';
 
@@ -31,7 +31,7 @@
       document.title = 'NEMOB デザイン';
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=2">
+  <link rel="stylesheet" href="../site.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
@@ -39,8 +39,9 @@
     <div class="player-header">
       <div class="page-heading">
         <a class="home-link" href="ja.html" aria-label="ホーム" title="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
-        <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="../player/ja.html">プレーヤー</a><a class="guide-link" href="./ja.html" aria-current="page">使い方</a><a href="../api/ja.html">API仕様</a><a class="design-link" href="./ja.html?view=design">デザイン</a><a href="../piece/ja.html">ピース</a><a href="../beatblue/ja.html">ビートブルー</a><a href="../skin/?lang=ja">スキン</a></nav>
+        <nav class="player-nav" aria-label="NEMOB メニュー"><a data-nav="player" href="../player/ja.html">プレーヤー</a><a class="guide-link" href="./ja.html" aria-current="page">使い方</a><a class="design-link" href="../design/ja.html">デザイン</a><a href="../piece/ja.html">ピース</a><a href="../beatblue/ja.html">オリジナルIP</a></nav>
       </div>
+      <nav class="sub-nav" aria-label="開発資料"><a href="../api/ja.html">API仕様</a><a href="../skin/?lang=ja">スキン</a></nav>
       <details class="language-picker">
         <summary aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -153,17 +154,13 @@
         </header>
       </dialog>
       <p id="design-unavailable" role="status" hidden>この環境では3D印刷デザインを表示できません。</p>
-      <div class="a2o-piece-preview" role="group" aria-label="A2O SOUL SUPERSTAR ピースの表と裏">
-        <img src="images/a2o-superstar-cassette-front.webp?v=flat-screws" width="1418" height="945" alt="A2O SOUL SUPERSTAR ピースの表面" loading="lazy">
-        <img src="images/a2o-superstar-cassette-back.webp?v=flat-screws" width="1418" height="945" alt="A2O SOUL SUPERSTAR ピースの裏面" loading="lazy">
-      </div>
       <audio id="demo-audio" data-src="audio/card-demo.mp3?v=sonata-remix" preload="none"></audio>
     </section>
 
 
     <section id="setup" class="guide-section" aria-labelledby="steps-heading">
       <div class="section-head">
-        <h2 id="steps-heading">使い方の流れ</h2>
+        <h2 id="steps-heading">1. 使い方の流れ</h2>
       </div>
       <ol class="usage-steps">
         <li>
@@ -171,77 +168,68 @@
             <h3>最初に一度だけ、Wi-Fi接続</h3>
             <p><strong>プレーヤーをWi-Fiに接続する</strong></p>
             <ol class="wifi-steps">
-              <li>スマートフォンのBluetoothをオンにして、NEMOZアプリを開きます。</li>
-              <li>プレーヤー右側面の電源ボタンを押します。初めて電源を入れるとWi-Fi設定モードが始まり、上面のLEDが青色でゆっくり点滅します。</li>
-              <li>NEMOZアプリでプレーヤーを検索し、Bluetooth（BLE）で接続します。</li>
-              <li>アプリのWi-Fi一覧からルーターの<strong>2.4GHzネットワーク</strong>を選び、パスワードを入力します。プレーヤーは5GHzのWi-Fiには対応していません。「Wi-Fi設定に成功しました」という案内が流れたら接続完了です。</li>
+              <li>スマートフォンのBluetoothをオンにし、NEMOZアプリにログインして<strong>MY &gt; ネモプレーヤー</strong>に進みます。</li>
+              <li>プレーヤー右側面の電源ボタンを長押ししてペアリングモードにします。上面のLEDが青色で点滅します。</li>
+              <li>アプリで<strong>ネモプレーヤーを探す</strong>をタップします。</li>
+              <li>検索された一覧から接続するプレーヤーを選び、<strong>次へ</strong>をタップします。スマートフォンにペアリング要求の通知が表示されたら承認します。</li>
+              <li>接続するWi-Fiを選び、パスワードが必要なネットワークの場合はパスワードを入力して<strong>確認</strong>をタップします。</li>
+              <li>「ネモプレーヤーが接続されました。」と表示されたら接続完了です。</li>
             </ol>
-            <p>アルバムピースやシリーズピースをスマートフォンにタッチして登録するときも、同じNEMOZアプリを使います。</p>
           </div>
-          <a class="step-photo power-photo" href="../player/photos/IMG_0214.webp" data-zoom="side" aria-label="右側の電源ボタンの位置を拡大">
-            <img src="../player/photos/IMG_0214-s.webp" alt="右側面下部の電源ボタン" loading="lazy">
-            <span class="power-caption"><span aria-hidden="true">←</span> 電源ボタン</span>
-          </a>
+          <a class="step-photo" href="images/step-1-power.webp" data-zoom aria-label="右側の電源ボタンの位置を拡大"><img src="images/step-1-power.webp" width="1000" height="902" alt="右側面下部の電源ボタン" loading="lazy"></a>
         </li>
         <li id="play">
-          <div class="step-copy"><h3>前面カバーを開ける</h3><p>前側の透明カバーを手前に開きます。カバーは35°まで開きます。</p></div>
-          <a class="step-photo cover-photo" href="../player/photos/IMG_0224.webp" data-zoom="cover" aria-label="透明の前面カバーを手前に開いた状態を拡大">
-            <span class="cover-frame"><img src="../player/photos/IMG_0224-s.webp" alt="透明の前面カバーを手前に開いた状態" loading="lazy"></span>
-            <span class="cover-caption">透明の前面カバー</span>
-          </a>
+          <div class="step-copy"><h3>前面カバーを開ける</h3><p>前側の透明カバーを手前に開きます。</p></div>
+          <a class="step-photo" href="images/step-2-open.webp" data-zoom aria-label="透明の前面カバーを手前に開いた状態を拡大"><img src="images/step-2-open.webp" width="1000" height="902" alt="透明の前面カバーを手前に開いた状態" loading="lazy"></a>
         </li>
         <li>
           <div class="step-copy">
-            <h3>アルバムピース・シリーズピースを登録して聴く</h3>
-            <p>同じアルバムピースやシリーズピースをNEMOZアプリに登録し、NEMOBでも再生できます。プレーヤーで再生できるのは、シリーズに含まれるアルバムだけです。</p>
-            <ul class="wifi-steps">
-              <li><strong>アプリに登録する</strong> · ピースをスマートフォンにタッチするとNEMOZのリンクが表示されます。リンクを開いてアプリで登録します。</li>
-              <li><strong>プレーヤーで再生する</strong> · 同じピースを、開いたカバーの内側にあるピースホルダーに入れます。</li>
-            </ul>
+            <h3>ピースを入れる</h3><p>開いたカバーの内側にあるピースホルダーにピースを入れます。</p>
           </div>
-          <a class="step-photo card-photo" href="../player/photos/IMG_0223.webp" data-zoom aria-label="プレーヤーのカバー内側のホルダーにピースを入れる様子を拡大"><img src="../player/photos/IMG_0223-s.webp" alt="プレーヤーのカバー内側のホルダーにピースを入れる様子" loading="lazy"></a>
+          <a class="step-photo" href="images/step-3-piece.webp" data-zoom aria-label="プレーヤーのカバー内側のホルダーにピースを入れる様子を拡大"><img src="images/step-3-piece.webp" width="1000" height="902" alt="プレーヤーのカバー内側のホルダーにピースを入れる様子" loading="lazy"></a>
         </li>
         <li>
-          <div class="step-copy"><h3>カバーを閉じて音楽を再生</h3><p>ピースを入れてカバーを完全に閉じると、保存された音源が自動で再生されます。カバーを開けると音楽は止まります。初めて聴くピースは、Wi-Fiで音源をダウンロードします。</p></div>
-          <a class="step-photo" href="../player/photos/IMG_0213.webp" data-zoom aria-label="ピースを入れて前面カバーを閉じたプレーヤーを拡大"><img src="../player/photos/IMG_0213-s.webp" alt="ピースを入れて前面カバーを閉じたプレーヤー" loading="lazy"></a>
+          <div class="step-copy"><h3>カバーを閉じて音楽を再生</h3><p>ピースを入れてカバーを完全に閉じると、保存された音源が自動で再生されます。</p></div>
+          <a class="step-photo" href="images/step-4-closed.webp" data-zoom aria-label="ピースを入れて前面カバーを閉じたプレーヤーを拡大"><img src="images/step-4-closed.webp" width="1000" height="902" alt="ピースを入れて前面カバーを閉じたプレーヤー" loading="lazy"></a>
         </li>
         <li>
           <div class="step-copy"><h3>ボタンとボリュームホイールで操作</h3><p>上面のボタンで曲を切り替えたり、再生を止めたりできます。左側のホイールを回すと音量を調整できます。</p><a href="#controls">ボタンの位置を詳しく見る</a></div>
-          <a class="step-photo buttons-photo" href="../player/photos/IMG_0232.webp" data-zoom aria-label="左から前へ、再生・一時停止、次へボタンとステータスLEDを拡大"><img src="../player/photos/IMG_0232-s.webp" alt="左から前へ、再生・一時停止、次へボタンとステータスLED" loading="lazy"></a>
+          <a class="step-photo" href="images/step-5-buttons.webp" data-zoom aria-label="左から前へ、再生・一時停止、次へボタンとステータスLEDを拡大"><img src="images/step-5-buttons.webp" width="1000" height="902" alt="左から前へ、再生・一時停止、次へボタンとステータスLED" loading="lazy"></a>
         </li>
       </ol>
-      <div class="questions">
-        <details>
-          <summary>スマートフォンにタッチするのと、プレーヤーに入れるのはどう違いますか？</summary>
-          <p>スマートフォンにタッチすると、NEMOZアプリにピースを登録できます。NEMOBで音楽を聴くには、同じピースをプレーヤーに入れてカバーを閉じてください。音源がプレーヤーに保存されれば、スマートフォンがなくても聴けます。</p>
-        </details>
-        <details>
-          <summary>スマートフォンにタッチしてもNEMOZのリンクが表示されません。</summary>
-          <p>スマートフォンのロックを解除し、NFCをオンにする設定がある機種ではオンになっているか確認してください。カードケースや厚手のケースを外し、ピースをスマートフォンの背面に数秒間当ててみてください。それでもリンクが表示されない場合は、ピースのNFCの状態についてカスタマーセンターにお問い合わせください。</p>
-        </details>
-        <details>
-          <summary>Wi-Fiの変更や接続に失敗したときの再設定</summary>
-          <p>最初に接続したときと同じく、右側面の電源ボタンを使います。電源ボタンを3秒間押すとWi-Fi設定モードに入ります。</p>
-          <p>青いLEDが点滅したら、NEMOZアプリでプレーヤーに接続し、2.4GHzのWi-Fiを選んでパスワードを入力します。5分以内に設定が終わらないと設定モードが終了し、失敗の案内が流れます。</p>
-        </details>
-        <details>
-          <summary>インターネットがなくても聴けますか？</summary>
-          <p>音源がプレーヤーに保存されていれば、Wi-Fiがなくても聴けます。まだ保存されていない場合は、プレーヤーをWi-Fiに接続してください。ダウンロードが始まるタイミングはピースの種類によって異なります。</p>
-        </details>
-        <details>
-          <summary>アルバムピースでは何曲再生されますか？</summary>
-          <p>アルバム1枚に紐づいたピースです。ピースを入れてカバーを閉じると、そのアルバムの全収録曲を聴けます。 ダウンロードと再生の仕組みは<a href="../piece/ja.html#overview">ピース概要</a>で詳しく説明しています。</p>
-        </details>
-        <details>
-          <summary>シリーズピースはどのようにダウンロード・再生しますか？</summary>
-          <p>ひとつのテーマでまとめた音楽を、ピース1枚につき1曲ずつ集めるピースです。ピースを入れると紐づいた1曲が再生され、曲が終わると最初から繰り返し再生されます。 ダウンロードと再生の仕組みは<a href="../piece/ja.html#overview">ピース概要</a>で詳しく説明しています。</p>
-        </details>
+      <div class="questions faq-grid">
+        <div class="faq-col">
+        <h3 class="faq-group">接続・Wi-Fi</h3>
+        <details><summary>どのWi-Fiに接続できますか？</summary><p>2.4GHzのWi-Fiのみ対応しています。5GHzのネットワークは一覧に表示されても接続できません。ルーターが両方の帯域を使っている場合は、2.4GHzのネットワークを選んでください。</p></details>
+        <details><summary>アプリでプレーヤーが見つかりません。</summary><p>プレーヤーがペアリングモードになっているか確認してください。電源ボタンを長押しして上面のLEDが青色で点滅したら、アプリで<strong>もう一度探す</strong>をタップします。</p></details>
+        <details> <summary>Wi-Fiの変更や接続に失敗したときの再設定</summary> <p>最初に接続したときと同じく、右側面の電源ボタンを使います。電源ボタンを3秒間押すとWi-Fi設定モードに入ります。</p> <p>青いLEDが点滅したら、最初の接続と同じ手順でNEMOZアプリの<strong>MY &gt; ネモプレーヤー</strong>から接続し直します。5分以内に設定が終わらないと設定モードが終了し、失敗の案内が流れます。</p> </details>
+        <details> <summary>インターネットがなくても聴けますか？</summary> <p>音源がプレーヤーに保存されていれば、Wi-Fiがなくても聴けます。まだ保存されていない場合は、プレーヤーをWi-Fiに接続してください。ダウンロードが始まるタイミングはピースの種類によって異なります。Wi-Fiは、初回設定、音源のダウンロード、無線アップデートのときに必要です。</p> </details>
+        </div>
+        <div class="faq-col">
+        <h3 class="faq-group">ピース・再生</h3>
+        <details> <summary>アルバムピースでは何曲再生されますか？</summary> <p>アルバム1枚に紐づいたピースです。ピースを入れてカバーを閉じると、そのアルバムの全収録曲を聴けます。 ダウンロードと再生の仕組みは<a href="../piece/ja.html#overview">ピース概要</a>で詳しく説明しています。</p> </details>
+        <details> <summary>シリーズピースはどのようにダウンロード・再生しますか？</summary> <p>ひとつのテーマでまとめた音楽を、ピース1枚につき1曲ずつ集めるピースです。ピースを入れると紐づいた1曲が再生され、曲が終わると最初から繰り返し再生されます。 ダウンロードと再生の仕組みは<a href="../piece/ja.html#overview">ピース概要</a>で詳しく説明しています。</p> </details>
+        <details><summary>カバーを開けるとどうなりますか？</summary><p>前面カバーは35°まで開きます。再生中にカバーを開けると音楽が止まります。</p></details>
+        <details><summary>ピースを抜いたり入れ替えたりするとどうなりますか？</summary><p>ピースを抜くと再生が止まります。同じピースを入れ直すと続きから再生され、別のピースを入れると最初から再生されます。</p></details>
+        <details><summary>最初の曲や最後の曲でボタンを押すとどうなりますか？</summary><p>最初の曲で前へボタンを押すと最後の曲へ、最後の曲で次へボタンを押すと最初の曲へ移動します。アルバムピースは最後の曲が終わると再生が止まります。</p></details>
+        <details id="shuffle"> <summary>シャッフル再生のオン・オフ</summary> <p>上面中央の再生・一時停止ボタン（2番）を3秒間押すと、効果音とともにシャッフル再生がオンになります。複数曲が収録されたアルバムピースの曲を、順番を入れ替えて聴けます。順番どおりに聴きたいときは、同じボタンをもう一度3秒間押してください。</p> </details>
+        </div>
+        <div class="faq-col">
+        <h3 class="faq-group">電源・初期化</h3>
+        <details><summary>電源が自動で切れる条件は何ですか？</summary><p>再生が止まったまま5分経過するか、ピースを抜いてから5分経過すると電源が切れます。2つの条件のうち、先に満たされた方が適用されます。</p></details>
+        <details> <summary>プレーヤーを初期化する</summary> <p>プレーヤーの電源を切った後、上面の前へボタンと次へボタン（1番と3番）を同時に押したまま電源を入れます。初期化が終わると終了音が鳴り、プレーヤーの電源が切れます。</p> </details>
+        </div>
+        <div class="faq-col">
+        <h3 class="faq-group">アプリ登録</h3>
+        <details> <summary>スマートフォンにタッチするのと、プレーヤーに入れるのはどう違いますか？</summary> <p>スマートフォンにタッチすると、NEMOZアプリにピースを登録できます。NEMOBで音楽を聴くには、同じピースをプレーヤーに入れてカバーを閉じてください。音源がプレーヤーに保存されれば、スマートフォンがなくても聴けます。プレーヤーで再生できるのは、シリーズに含まれるアルバムだけです。</p> </details>
+        <details> <summary>スマートフォンにタッチしてもNEMOZのリンクが表示されません。</summary> <p>スマートフォンのロックを解除し、NFCをオンにする設定がある機種ではオンになっているか確認してください。カードケースや厚手のケースを外し、ピースをスマートフォンの背面に数秒間当ててみてください。それでもリンクが表示されない場合は、ピースのNFCの状態についてカスタマーセンターにお問い合わせください。</p> </details>
+        </div>
       </div>
     </section>
 
     <section id="controls" class="guide-section" aria-labelledby="controls-heading">
       <div class="section-head">
-        <h2 id="controls-heading">ボタンとボリュームホイール</h2>
+        <h2 id="controls-heading">2. ボタンとボリュームホイール</h2>
         <p>再生と音量はプレーヤー本体で操作します。</p>
       </div>
       <div class="device-map">
@@ -282,24 +270,12 @@
           <div><dt><span class="button-number" aria-hidden="true">7</span>電源ボタン</dt><dd>プレーヤーの電源を入れる・切るときに使います。</dd></div>
         </dl>
       </div>
-      <div class="questions">
-        <details id="shuffle">
-          <summary>シャッフル再生のオン・オフ</summary>
-          <p>上面中央の再生・一時停止ボタン（2番）を3秒間押すと、効果音とともにシャッフル再生がオンになります。複数曲が収録されたアルバムピースの曲を、順番を入れ替えて聴けます。順番どおりに聴きたいときは、同じボタンをもう一度3秒間押してください。</p>
-        </details>
-        <details>
-          <summary>プレーヤーを初期化する</summary>
-          <p>プレーヤーの電源を切った後、上面の前へボタンと次へボタン（1番と3番）を同時に押したまま電源を入れます。初期化が終わると終了音が鳴り、プレーヤーの電源が切れます。</p>
-        </details>
-        <details><summary>ピースを抜いたり入れ替えたりするとどうなりますか？</summary><p>ピースを抜くと再生が止まります。同じピースを入れ直すと続きから再生され、別のピースを入れると最初から再生されます。</p></details>
-        <details><summary>最初の曲や最後の曲でボタンを押すとどうなりますか？</summary><p>最初の曲で前へボタンを押すと最後の曲へ、最後の曲で次へボタンを押すと最初の曲へ移動します。アルバムピースは最後の曲が終わると再生が止まります。</p></details>
-        <details><summary>電源が自動で切れる条件は何ですか？</summary><p>再生が止まったまま5分経過するか、ピースを抜いてから5分経過すると電源が切れます。2つの条件のうち、先に満たされた方が適用されます。</p></details>
-      </div>
+      
     </section>
 
     <section id="status" class="guide-section" aria-labelledby="status-heading">
       <div class="section-head">
-        <h2 id="status-heading">ステータスLEDと充電</h2>
+        <h2 id="status-heading">3. ステータスLEDと充電</h2>
         <p>上面右側のLEDの色と点滅で状態を確認できます。</p>
       </div>
       <table class="led-table">
@@ -311,8 +287,8 @@
           <tr><th scope="row"><i class="led blue led-slow" aria-hidden="true"></i>青・ゆっくり点滅（1秒に1回）</th><td>アプリ接続中またはWi-Fi設定中</td><td><div class="led-sounds"><div><span>Wi-Fi設定開始</span><audio controls preload="none" src="audio/04_voice_wifi_setup_enter.mp3" aria-label="Wi-Fi設定開始を聴く"></audio></div></div></td></tr>
           <tr><th scope="row"><i class="led yellow"></i>黄・点滅</th><td>Wi-Fi未接続</td><td><div class="led-sounds"><div><span>音源のダウンロードに接続が必要なとき</span><audio controls preload="none" src="audio/09_voice_wifi_connect_request.mp3" aria-label="音源のダウンロードに接続が必要なときの案内を聴く"></audio></div></div></td></tr>
           <tr><th scope="row"><i class="led white"></i>白・点滅</th><td>音源をダウンロード中</td><td><div class="led-sounds"><div><span>3秒経過後の案内</span><audio controls preload="none" src="audio/10_voice_downloading_1.mp3" aria-label="3秒経過後の案内を聴く"></audio></div><div><span>30秒経過後の案内</span><audio controls preload="none" src="audio/11_voice_downloading_2.mp3" aria-label="30秒経過後の案内を聴く"></audio></div></div></td></tr>
-          <tr><th scope="row"><i class="led orange"></i>オレンジ</th><td>USB-Cで充電中</td><td>—</td></tr>
-          <tr><th scope="row"><i class="led green"></i>緑</th><td>充電完了</td><td>—</td></tr>
+          <tr><th scope="row"><i class="led orange"></i>オレンジ</th><td>USB-Cで充電中</td><td>-</td></tr>
+          <tr><th scope="row"><i class="led green"></i>緑</th><td>充電完了</td><td>-</td></tr>
         </tbody>
       </table>
       <button type="button" id="led-preview">LEDの点滅をもう一度見る</button>
@@ -343,7 +319,7 @@
     </section>
     <section id="sounds" class="guide-section" aria-labelledby="sounds-heading">
       <div class="section-head">
-        <h2 id="sounds-heading">音声案内と効果音</h2>
+        <h2 id="sounds-heading">4. 音声案内と効果音</h2>
         <p>プレーヤーから流れる音声案内と効果音を試聴できます。</p>
       </div>
       <ol class="sound-list">
@@ -386,7 +362,7 @@
   </dialog>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script defer src="../language-picker.js?v=3"></script>
-  <script defer src="../zoom-viewer.js?v=1"></script>
+  <script defer src="../zoom-viewer.js?v=2"></script>
   <script defer src="guide.js?v=zoom1"></script>
   <script defer src="card-demo.js?v=a2o1"></script>
   <script defer src="../top-button.js?v=pos1"></script>

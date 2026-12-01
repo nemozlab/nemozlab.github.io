@@ -1484,7 +1484,7 @@
         const kidsOrnaments = new THREE.Group();
         const ornamentRow = drawingLed.position.y;
         const flower = new THREE.Group();
-        flower.position.set(24.4, ornamentRow + 9.3, 25.65);
+        flower.position.set(24.4, ornamentRow, 25.65);
         flower.scale.set(1.43, 1.24, 1.44);
         const materialForFlower = color => new THREE.MeshStandardMaterial({
           color: new THREE.Color(color).convertSRGBToLinear(), roughness: .74,

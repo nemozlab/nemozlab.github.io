@@ -1100,7 +1100,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--fg)}
     hint.innerHTML=selected?'<b>'+label(selected)+'</b>':'';
   }
   function renderNav(){
-    var k=LANGS[lang],f={ko:'',zh:'zh.html',ja:'ja.html'}[k],t={ko:['사용법','API 규칙','디자인','스킨','피스'],zh:['使用指南','API 规则','设计','外壳','Piece'],ja:['使い方','API仕様','デザイン','スキン','ピース']}[k];
+    var k=LANGS[lang],f={ko:'',zh:'zh.html',ja:'ja.html'}[k],t={ko:['사용법','API 규칙','디자인','스킨','피스 소개'],zh:['使用指南','API 规则','设计','外壳','Piece 介绍'],ja:['使い方','API仕様','デザイン','スキン','ピース紹介']}[k];
     var h=['guide/'+f,'api/'+f,'guide/'+f+'?view=design','skin/?lang='+k,'piece/'+f],cls=['guide-link','','design-link','',''];
     var nav=document.querySelector('.player-nav');nav.textContent='';
     t.forEach(function(x,i){var a=document.createElement('a');a.href=h[i];a.textContent=x;if(cls[i])a.className=cls[i];if(i===3)a.setAttribute('aria-current','page');nav.appendChild(a)});

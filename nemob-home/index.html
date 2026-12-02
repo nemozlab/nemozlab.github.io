@@ -524,7 +524,7 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
         <p class="lead" style="margin-top:18px">좋아하는 음악을 손에 잡히는 피스로 모으고, 플레이어에 넣어 바로 듣습니다. 재생하지 않을 때는 책상 위의 작은 음반이 됩니다.</p>
         <div class="feat">
           <div><h3>투명 커버</h3><p>투명 커버 너머로 피스 디자인이 그대로 보여, 재생하지 않을 때도 진열할 수 있습니다.</p></div>
-          <div><h3>내려받은 뒤에는 오프라인 재생</h3><p>처음 한 번 Wi-Fi로 음악을 내려받으면, 그다음부터는 휴대폰이나 인터넷 연결 없이 들을 수 있습니다.</p></div>
+          <div><h3>내려받은 뒤에는 오프라인 재생</h3><p>처음 한 번 Wi-Fi로 음악을 내려받으면, 인터넷 연결 없이 들을 수 있습니다.</p></div>
           <div><h3>앱과 함께 소장</h3><p>피스를 NEMOZ 앱에 등록하면 휴대폰에서도 같은 음악을 들을 수 있습니다.</p></div>
           <div><h3>바꿔 끼우는 스킨</h3><p>교체형 스킨으로 외관을 바꾸고, 키링 고리로 가방에 걸 수 있습니다.</p></div>
         </div>
@@ -544,7 +544,7 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
         <p class="lead">카세트를 바꿔 끼우듯 간단합니다.</p>
       </div>
       <ol class="steps">
-        <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step1.webp" alt="투명 커버를 연 모습"></figure><h3>커버 열기</h3><p>앞면의 투명 커버를 엽니다. 최대 35°까지 열립니다.</p></li>
+        <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step1.webp" alt="투명 커버를 연 모습"></figure><h3>커버 열기</h3><p>앞면의 투명 커버를 엽니다.</p></li>
         <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step2.webp" alt="피스를 넣는 모습"></figure><h3>피스 넣기</h3><p>커버 안쪽 자리에 피스를 넣습니다.</p></li>
         <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step3.webp" alt="커버를 닫은 모습"></figure><h3>커버 닫기</h3><p>커버를 닫으면 피스에 연결된 음악이 자동으로 재생됩니다.</p></li>
       </ol>
@@ -741,8 +741,8 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
 <script>
 const film=document.getElementById('film'),now=document.getElementById('now'),nowTxt=document.getElementById('now-txt'),vc=document.getElementById('vid-ctl'),vi=document.getElementById('vid-ico');
 const fsteps=[...document.querySelectorAll('#film-steps li')];
-const TR=[['Mint Breeze','img/track0.mp3'],['Pocket Light','img/track1.mp3'],['Slow Signal','img/track2.mp3']];
-const au=new Audio();au.loop=true;au.preload='none';let ti=0,musicOn=false,cycles=0,lastT=0;
+const TR=[['용용 · 새벽 끝의 소나타 remix','img/yy1.mp3'],['용용 · 소녀의 파노라마','img/yy2.mp3'],['용용 · 월요병','img/yy3.mp3'],['용용 · 오렌지 태양을 삼킨 천사','img/yy4.mp3'],['용용 · 밤비 : Rainy night','img/yy5.mp3']];
+const au=new Audio();au.loop=false;au.addEventListener('ended',()=>{if(musicOn){load(ti+1);au.play().catch(()=>{});syncUi()}});au.preload='none';let ti=0,musicOn=false,cycles=0,lastT=0;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rest(){film.pause();film.currentTime=5;}
 function filmTick(){const t=film.currentTime;

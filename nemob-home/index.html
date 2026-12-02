@@ -293,6 +293,24 @@ img{height:auto}
 #gallery{background:var(--mist)}
 .skin-tabs{justify-content:center}.skin-desc{text-align:center;margin-inline:auto}
 @media (max-width:700px){.modes{gap:0;margin-top:48px}.mode+.mode{margin-top:28px}}
+/* 첫 화면 재생 장면: 상자 없이 민트 배경에 바로 */
+.film-stage{position:relative;margin-inline:-4%}
+@media (min-width:821px){.hero .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.film-stage video{display:block;width:100%;height:auto;background:var(--brand);
+  -webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 62%,transparent 100%)}
+.film-stage .now{left:50%;bottom:1%;transform:translate(-50%,6px)}
+.film-stage .now.on{transform:translate(-50%,0)}
+.film-stage .vid-ctl{right:2%;bottom:4%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55)}
+.film-stage .vid-ctl svg{fill:#fff}
+.film-steps{display:flex;justify-content:center;gap:10px;list-style:none;padding:0;margin:14px 0 0;counter-reset:fs}
+.film-steps li{counter-increment:fs;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:rgba(255,255,255,.62);transition:color .3s}
+.film-steps li::before{content:counter(fs);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;font-size:12px}
+.film-steps li+li::after{content:none}
+.film-steps li+li{padding-left:18px;position:relative}
+.film-steps li+li::before{margin-left:0}
+.film-steps li+li:not(:empty){background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) left center/10px 1px no-repeat}
+.film-steps li.on{color:#fff}
+@media (max-width:820px){.film-steps li{font-size:13px}}
 </style>
 
 <header class="hd">
@@ -331,11 +349,12 @@ img{height:auto}
         </div>
       </div>
       <div class="hero-film">
-        <div class="film-box">
-          <video id="film" preload="metadata" poster="img/film_poster.jpg" autoplay muted loop playsinline aria-label="커버를 열고 피스를 넣은 뒤 커버를 닫아 재생하는 NEMOB"><source src="img/film.mp4" type="video/mp4"><source src="img/film.webm" type="video/webm"></video>
+        <div class="film-stage">
+          <video id="film" preload="auto" poster="img/film_poster.jpg" autoplay muted loop playsinline aria-label="피스를 넣고 커버를 닫으면 재생되는 NEMOB"><source src="img/film.mp4" type="video/mp4"><source src="img/film.webm" type="video/webm"></video>
           <div class="now" id="now"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>재생 중</div>
           <button class="vid-ctl" id="vid-ctl" type="button" aria-label="일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="vid-ico" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
         </div>
+        <ol class="film-steps" id="film-steps" aria-hidden="true"><li>피스 넣기</li><li>커버 닫기</li><li>재생</li></ol>
       </div>
     </div>
   </section>
@@ -522,7 +541,11 @@ img{height:auto}
 
 <script>
 const film=document.getElementById('film'),now=document.getElementById('now'),vc=document.getElementById('vid-ctl'),vi=document.getElementById('vid-ico');
-film.addEventListener('timeupdate',()=>now.classList.toggle('on',film.currentTime>6.6||film.currentTime<1.2));
+const fsteps=[...document.querySelectorAll('#film-steps li')];
+function filmTick(){const t=film.currentTime;const k=t<2.75?0:t<3.85?1:t<7.25?2:-1;
+  fsteps.forEach((li,i)=>li.classList.toggle('on',i===k));now.classList.toggle('on',t>4.0&&t<7.2);
+  if(!film.paused)requestAnimationFrame(filmTick)}
+film.addEventListener('play',()=>requestAnimationFrame(filmTick));film.addEventListener('seeked',filmTick);
 function syncVc(){const p=film.paused;vc.setAttribute('aria-label',p?'재생':'일시정지');vi.setAttribute('d',p?'M8 5v14l11-7z':'M6 5h4v14H6zM14 5h4v14h-4z')}
 vc.addEventListener('click',()=>{film.paused?film.play():film.pause();});
 film.addEventListener('play',syncVc);film.addEventListener('pause',syncVc);

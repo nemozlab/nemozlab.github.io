@@ -317,6 +317,36 @@ img{height:auto}
 .film-bar .vid-ctl svg{width:11px;height:11px;fill:#fff}
 .film-bar .vid-ctl:hover{background:rgba(255,255,255,.16)}
 .film-bar .vid-ctl:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* how: 보조 정보 줄은 단계 제목보다 낮은 위계 */
+.offline{margin-top:48px;padding-top:24px;gap:22px}
+.offline div{padding:0;display:flex;gap:10px;align-items:baseline}
+.offline strong{display:inline;font-family:inherit;font-size:15px;font-weight:700;color:var(--accent);letter-spacing:0;white-space:nowrap}
+.offline span{font-size:15px}
+@media (max-width:820px){.offline{gap:12px}}
+
+/* music controls */
+.film-bar{flex-wrap:wrap;row-gap:12px}
+.film-bar .mu{display:flex;gap:8px;padding-left:18px;border-left:1px solid rgba(255,255,255,.4)}
+.film-bar .vid-ctl[aria-pressed="true"]{background:#fff}
+.film-bar .vid-ctl[aria-pressed="true"] svg{fill:var(--brand)}
+.hot{position:absolute;width:4.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:none;padding:0;cursor:pointer;z-index:2}
+.hot::after{content:"";position:absolute;inset:-6%;border-radius:50%;border:2px solid rgba(255,255,255,.95);opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}
+.hot:hover::after{opacity:.75;transform:scale(1)}
+.hot.press::after{animation:hotp .45s ease-out}
+@keyframes hotp{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+.film-stage .now{white-space:nowrap}
+@media (max-width:520px){.film-bar .mu{border-left:0;padding-left:0}}
+/* 360 */
+.spin{background:linear-gradient(180deg,#eef6f6,#e3f0f0)}
+.spin .sec-head{text-align:center;justify-items:center}
+.spin-view{position:relative;width:min(400px,78%);margin:0 auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.spin-view:active{cursor:grabbing}
+.spin-view:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:12px}
+.spin-view::before{content:"";position:absolute;left:18%;right:18%;bottom:13%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,60,60,.22),transparent);filter:blur(6px)}
+.spin-view img{position:relative;display:block;width:100%;height:auto;pointer-events:none}
+.spin-hint{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:4px;font-size:14px;color:var(--ink-2)}
+.spin-hint svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 
 <header class="hd">
@@ -346,7 +376,7 @@ img{height:auto}
     <div class="wrap">
       <div class="hero-txt">
         <p class="eyebrow">Collectible Music Player</p>
-        <h1>피스를 넣고,<br>커버를 닫으면<br>음악이 흐릅니다<b>.</b></h1>
+        <h1>피스를 넣고,<br>커버를 닫으면<br>음악이 흐릅니다</h1>
         <p class="lead">NEMOB는 음악이 담긴 작은 카드, 피스를 넣어 듣는 손바닥 크기의 콜렉터블 뮤직 플레이어입니다.</p>
         <div class="hero-meta">
           <div><strong>65 × 52 mm</strong><span>손바닥 크기</span></div>
@@ -357,11 +387,18 @@ img{height:auto}
       <div class="hero-film">
         <div class="film-stage">
           <video id="film" preload="auto" poster="img/film_poster.jpg" autoplay muted loop playsinline aria-label="피스를 넣고 커버를 닫으면 재생되는 NEMOB"><source src="img/film.mp4" type="video/mp4"><source src="img/film.webm" type="video/webm"></video>
-          <div class="now" id="now"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>재생 중</div>
+          <div class="now" id="now"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="now-txt">재생 중</span></div>
+          <button class="hot" type="button" data-act="prev" style="left:37.07%;top:35.4%" aria-label="이전 곡" title="이전 곡" tabindex="-1"></button>
+          <button class="hot" type="button" data-act="toggle" style="left:41.17%;top:37.5%" aria-label="재생·일시정지" title="재생·일시정지" tabindex="-1"></button>
+          <button class="hot" type="button" data-act="next" style="left:45.23%;top:39.56%" aria-label="다음 곡" title="다음 곡" tabindex="-1"></button>
         </div>
         <div class="film-bar">
           <ol class="film-steps" id="film-steps" aria-hidden="true"><li>피스 넣기</li><li>커버 닫기</li><li>재생</li></ol>
-          <button class="vid-ctl" id="vid-ctl" type="button" aria-label="일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="vid-ico" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+          <div class="mu" role="group" aria-label="음악">
+            <button class="vid-ctl" type="button" data-act="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm12 0v14L9 12z"/></svg></button>
+            <button class="vid-ctl" id="vid-ctl" type="button" data-act="toggle" aria-label="음악 재생" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="vid-ico" d="M8 5v14l11-7z"/></svg></button>
+            <button class="vid-ctl" type="button" data-act="next" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg></button>
+          </div>
         </div>
       </div>
     </div>
@@ -384,6 +421,20 @@ img{height:auto}
         <img width="887" height="1000" loading="lazy" decoding="async" src="img/p_album_m.webp" alt="앨범 피스를 넣은 NEMOB">
         <figcaption>65 × 52 × 22 mm · 손바닥에 들어오는 크기</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="sec spin" id="view">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">360° View</p>
+        <h2 class="h2">돌려 보는 NEMOB</h2>
+        <p class="lead">좌우로 끌어서 앞면의 피스, 옆면의 버튼, 뒷면의 스피커까지 살펴보세요.</p>
+      </div>
+      <div class="spin-view" id="spin" tabindex="0" role="img" aria-label="NEMOB 360도 보기. 좌우 화살표 키로 돌릴 수 있습니다.">
+        <img id="spin-img" width="640" height="640" src="img/turn/06.webp" alt="" draggable="false" decoding="async">
+      </div>
+      <p class="spin-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>끌어서 돌려 보기</p>
     </div>
   </section>
 
@@ -548,16 +599,45 @@ img{height:auto}
 </footer>
 
 <script>
-const film=document.getElementById('film'),now=document.getElementById('now'),vc=document.getElementById('vid-ctl'),vi=document.getElementById('vid-ico');
+const film=document.getElementById('film'),now=document.getElementById('now'),nowTxt=document.getElementById('now-txt'),vc=document.getElementById('vid-ctl'),vi=document.getElementById('vid-ico');
 const fsteps=[...document.querySelectorAll('#film-steps li')];
-function filmTick(){const t=film.currentTime;const k=t<2.75?0:t<3.85?1:t<7.25?2:-1;
-  fsteps.forEach((li,i)=>li.classList.toggle('on',i===k));now.classList.toggle('on',t>4.0&&t<7.2);
+const TR=[['Mint Breeze','img/track0.mp3'],['Pocket Light','img/track1.mp3'],['Slow Signal','img/track2.mp3']];
+const au=new Audio();au.loop=true;au.preload='none';let ti=0,musicOn=false,cycles=0,lastT=0;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rest(){film.pause();film.currentTime=5;}
+function filmTick(){const t=film.currentTime;
+  if(t<lastT-1){cycles++;if(!musicOn&&cycles>=3){rest();}}lastT=t;
+  if(musicOn&&t>=3.85&&au.paused)au.play().catch(()=>{});
+  if(musicOn&&t>=4.6&&t<7.25&&!film.paused)film.pause();
+  const k=t<2.75?0:t<3.85?1:t<7.25?2:-1;
+  fsteps.forEach((li,i)=>li.classList.toggle('on',i===k));
+  now.classList.toggle('on',musicOn?t>=3.85&&t<7.25:(t>4.0&&t<7.2&&!film.paused));
   if(!film.paused)requestAnimationFrame(filmTick)}
-film.addEventListener('play',()=>requestAnimationFrame(filmTick));film.addEventListener('seeked',filmTick);
-function syncVc(){const p=film.paused;vc.setAttribute('aria-label',p?'재생':'일시정지');vi.setAttribute('d',p?'M8 5v14l11-7z':'M6 5h4v14H6zM14 5h4v14h-4z')}
-vc.addEventListener('click',()=>{film.paused?film.play():film.pause();});
-film.addEventListener('play',syncVc);film.addEventListener('pause',syncVc);
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){film.removeAttribute('autoplay');film.pause()}syncVc();
+film.addEventListener('play',()=>requestAnimationFrame(filmTick));film.addEventListener('seeked',filmTick);film.addEventListener('pause',filmTick);
+function syncUi(){vc.setAttribute('aria-pressed',musicOn);vc.setAttribute('aria-label',musicOn?'음악 일시정지':'음악 재생');vi.setAttribute('d',musicOn?'M6 5h4v14H6zM14 5h4v14h-4z':'M8 5v14l11-7z');nowTxt.textContent=musicOn?'재생 중 · '+TR[ti][0]:'재생 중'}
+function load(i){ti=(i+TR.length)%TR.length;au.src=TR[ti][1];}
+function start(){musicOn=true;cycles=0;if(!au.src)load(ti);
+  au.play().catch(()=>{});const t=film.currentTime;
+  if(t<3.85){au.pause();if(RM){film.currentTime=5;}else film.play();}
+  else if(t>=7.25){au.pause();if(RM)film.currentTime=5;else{film.currentTime=2.95;film.play();}}
+  syncUi();filmTick()}
+function stop(){musicOn=false;au.pause();cycles=0;if(!RM)film.play();syncUi();filmTick()}
+function act(a){if(a==='toggle'){musicOn?stop():start();return}
+  load(ti+(a==='next'?1:-1));if(musicOn){const t=film.currentTime;if(t>=3.85)au.play().catch(()=>{});syncUi()}else start()}
+document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{act(b.dataset.act);if(b.classList.contains('hot')){b.classList.remove('press');void b.offsetWidth;b.classList.add('press')}}));
+if(RM){film.removeAttribute('autoplay');rest()}syncUi();
+/* 360 */
+(function(){const v=document.getElementById('spin'),img=document.getElementById('spin-img'),N=48;let i=6,loaded=false,x0=null,i0=0,auto=null;
+  const src=k=>'img/turn/'+String(k).padStart(2,'0')+'.webp';
+  function show(k){i=((k%N)+N)%N;img.src=src(i)}
+  function preload(){if(loaded)return;loaded=true;for(let k=0;k<N;k++){const m=new Image();m.src=src(k)}}
+  function stopAuto(){if(auto){clearInterval(auto);auto=null}}
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){preload();o.disconnect();if(!RM){let n=0;setTimeout(()=>{auto=setInterval(()=>{show(i+1);if(++n>=N)stopAuto()},60)},500)}}},{rootMargin:'200px'}).observe(v);
+  v.addEventListener('pointerdown',e=>{stopAuto();preload();x0=e.clientX;i0=i;v.setPointerCapture(e.pointerId)});
+  v.addEventListener('pointermove',e=>{if(x0===null)return;show(i0-Math.round((e.clientX-x0)/(v.clientWidth/N*1.6)))});
+  const end=()=>{x0=null};v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
+  v.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stopAuto();show(i+(e.key==='ArrowRight'?-2:2))}});
+})();
 const SK={
   basic:{n:'기본',d:'군더더기 없는 밝은 회색 본체. 어떤 피스와도 잘 어울립니다.'},
   pop:{n:'팝아트',d:'노랑과 빨강, 망점 패턴으로 만든 팝아트 스킨. 뒷면 가득 일러스트가 들어갑니다.'},

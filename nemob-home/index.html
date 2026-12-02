@@ -11,22 +11,23 @@
 <meta property="og:image" content="https://nemozlab.github.io/nemob-home/img/film_poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 /* Layout: 제품 사이트형 한 페이지. 흰 바탕 섹션과 검정 밴드(작동 방식)를 번갈아, 큰 제품 이미지 중심 */
 :root{
   --paper:#ffffff;
   --mist:#fafafa;
   --ink:#262626;
-  --ink-2:#6b6b6b;
+  --ink-2:#737373;
   --line:#e9e9e9;
   --night:#0d0d0f;
   --night-ink:#f2f2f0;
-  --accent:#02b3b9;--brand:#02c6cc;
+  --accent:#02c6cc;--brand:#02c6cc;
   --mint:#51c5c2;
-  --f-display:"Pretendard Variable","Pretendard",system-ui,-apple-system,sans-serif;
-  --f-body:"Pretendard Variable","Pretendard",system-ui,-apple-system,sans-serif;
-  --wrap:1180px;
+  --f-display:Pretendard,sans-serif;
+  --f-body:Pretendard,sans-serif;
+  --wrap:1320px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -37,7 +38,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{text-wrap:balance;margin:0;font-weight:700;letter-spacing:-.02em}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:700;letter-spacing:normal}
 p{margin:0}
 .eyebrow{font-family:var(--f-display);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .h2{font-size:clamp(30px,4.4vw,52px);line-height:1.2}
@@ -340,23 +341,130 @@ img{height:auto}
 /* 360 */
 .spin{background:linear-gradient(180deg,#eef6f6,#e3f0f0)}
 .spin .sec-head{text-align:center;justify-items:center}
-.spin-view{position:relative;width:min(400px,78%);margin:0 auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.spin-view{position:relative;width:min(720px,100%);aspect-ratio:4/3;margin:0 auto;cursor:grab;user-select:none;-webkit-user-select:none}
 .spin-view:active{cursor:grabbing}
-.spin-view:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:12px}
-.spin-view::before{content:"";position:absolute;left:18%;right:18%;bottom:13%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,60,60,.22),transparent);filter:blur(6px)}
-.spin-view img{position:relative;display:block;width:100%;height:auto;pointer-events:none}
+.spin-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.spin-poster{position:absolute;left:50%;top:50%;width:62%;height:auto;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .4s}
+.spin-view.ready .spin-poster{opacity:0}
+.spin-load{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:14px;color:#737373}
+.spin-tools{position:absolute;right:0;bottom:0;display:flex;gap:6px}
+.spin-tools button{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(38,38,38,.14);border-radius:4px;background:rgba(255,255,255,.7);cursor:pointer;padding:0}
+.spin-tools button:hover{background:#fff}
+.spin-tools button:focus-visible{outline:2px solid #02c6cc;outline-offset:2px}
+.spin-tools svg{width:18px;height:18px;fill:none;stroke:#262626;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .spin-hint{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:4px;font-size:14px;color:var(--ink-2)}
 .spin-hint svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* nemoz.io 기준 타이포·하단 (computed style 기준) */
+body{font-family:Pretendard,sans-serif;font-size:16px;line-height:28px;color:#737373}
+.eyebrow,.how .eyebrow{font-family:Pretendard,sans-serif;font-size:20px;font-weight:600;line-height:24px;letter-spacing:0;text-transform:none;color:#02c6cc}
+.h2,h2.h2{font-size:calc(1.325rem + .9vw);font-weight:700;line-height:1.2;letter-spacing:normal;color:#262626}
+@media (min-width:1200px){.h2,h2.h2{font-size:32px}}
+h3{font-weight:600;line-height:1.2;color:#262626}
+.feat h3,.steps h3,.pc h3,.mode h3,.ctrl-list h3{font-size:20px;font-weight:600;line-height:24px;color:#262626}
+.lead,.how .lead,.feat p,.steps p,.pc p,.mode p,.spin .lead{font-size:16px;line-height:28px;color:#737373}
+.menu a{font-family:Pretendard,sans-serif;font-size:15px;font-weight:800;letter-spacing:normal;color:#444}
+.contact{font-size:15px;font-weight:800;color:#444}
+.hero h1{font-size:calc(1.375rem + 1.5vw);line-height:1.2;font-weight:700}
+@media (min-width:1200px){.hero h1{font-size:40px}}
+.hero .eyebrow{color:#fff}
+.hero .lead{color:#fff}
+.ft{background:#3b3b3b;color:#fff;font-size:16px;line-height:28px;padding:0}
+.ft .wrap{display:block}
+.ft-top{padding:80px 0 60px}
+.ft-top .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.ft-logo{display:block;height:24px;width:auto;margin-bottom:24px}
+.ft-info b{font-weight:700;color:#fff}.ft-info span{color:#fff}
+.ft-cols{display:flex;gap:0;min-width:min(380px,100%)}
+.ft-cols>div{flex:1;min-width:170px}
+.ft h3{margin:0 0 36px;font-size:18px;font-weight:600;line-height:21.6px;color:#fff}
+.ft ul{list-style:none;margin:0;padding:0}
+.ft-cols li a{display:inline-block;margin:10px 0;font-size:15px;font-weight:500;line-height:26.25px;color:#fff;text-decoration:none}
+.ft-cols li:first-child a{margin-top:0}
+.ft-cols li a:hover{text-decoration:underline}
+.ft-bot{padding:24px 0;border-top:1px solid rgba(248,249,250,.05)}
+.ft-bot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ft-bot p{margin:0;font-size:14px;font-weight:500;line-height:24.5px;color:#fff}
+.ft .ft-sns{display:flex;gap:8px;flex-wrap:wrap}
+.ft-sns a{display:grid;place-items:center;width:36px;height:36px;box-sizing:border-box;border:2px solid rgba(255,255,255,.12);border-radius:4px;color:#fff;font-size:16px;text-decoration:none;transition:border-color .2s}
+.ft-sns a:hover{border-color:rgba(255,255,255,.5)}
+@media (max-width:767px){.ft-top .wrap{flex-direction:column}.ft-cols{margin-top:8px}.ft-bot .wrap{flex-direction:column;align-items:flex-start}}
+
+/* 리뷰어 지적 반영: nemoz.io 기준 잔여 정리 */
+.ft .wrap{padding-block:0}
+.ft ul{display:block;gap:0}
+.ft a{padding-block:0}
+.ft-cols li a{margin:0 0 10px;padding:0}
+.ft .ft-sns{gap:12px}
+@media (min-width:1400px){.wrap{padding-left:12px;padding-right:12px}}
+.mode .tag{font-size:20px;font-weight:600;line-height:24px;letter-spacing:0;text-transform:none;color:#02c6cc}
+.mode p:not(.tag){font-size:16px;line-height:28px;color:#737373}
+.offline strong{font-size:16px}
+.hero .lead,.skin-desc,.offline span,.ctrl-list li,.tbl th,.tbl td{font-size:16px;line-height:28px}
+.about-fig figcaption,.skin-view figcaption,.gal figcaption,.spin-hint{font-size:14px;color:#737373}
+.hero-meta strong{font-size:20px;font-weight:600}
+.hero-meta span{font-size:16px;line-height:28px}
+.hero .eyebrow{font-size:20px;font-weight:600;line-height:24px;color:#fff}
+h1,h2,h3,.hero h1{letter-spacing:normal}
+.ctrl-list b,.tbl th{color:#262626;font-size:16px}
+.skin-tabs button{border-radius:4px}
+.lang{border-radius:4px}
+.contact{border-radius:0;letter-spacing:normal}
+.contact span{margin-left:6px}
+.spec-img,.pc img{border-radius:4px}
+.film-bar .vid-ctl{width:36px;height:36px;border-radius:4px}
+.film-bar .vid-ctl svg{width:13px;height:13px}
+.film-steps li::before{border-radius:4px}
+@media (min-width:901px){.menu{margin-left:auto;margin-right:auto}}
+
+.spec-note{margin:14px 0 0;font-size:14px;color:#737373;grid-column:-2/-1}
+.cta{background:#fafafa;text-align:center}
+.cta .wrap{display:grid;justify-items:center;gap:12px}
+.cta-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.btn-p,.btn-s{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:4px;font-size:16px;font-weight:600;text-decoration:none}
+.btn-p{background:#02c6cc;color:#fff}.btn-p:hover{background:#02b3b9}
+.btn-s{border:1px solid #d9d9d9;color:#262626;background:#fff}.btn-s:hover{border-color:#262626}
+.btn-p:focus-visible,.btn-s:focus-visible{outline:2px solid #262626;outline-offset:2px}
+
+/* 디자이너 지적 반영 */
+.intro,.piece,.skin-sec,#skin,.spec,.cta{background:#f2f5f5}
+.how,.ctrl,.spin,#gallery{background:#e9efef}
+.spin-view{aspect-ratio:16/10}
+.spin-bar{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px;flex-wrap:wrap}
+.spin-bar .spin-hint{margin:0}
+.spin-tools{position:static}
+.spin-tools button{background:#fff}
+.skin-tabs button{height:36px;padding:0 18px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border-radius:4px}
+.hero{padding-block:56px}
+@media (min-width:821px){.film-stage{margin-inline:-10%}}
+@media (max-width:820px){.hero{padding-block:40px 28px}.hero-meta{margin-top:20px;padding-top:16px}.film-stage{margin-block:-8% -4%}}
+.steps h3::before{font-size:20px;font-weight:700}
+.gal .big{display:flex;flex-direction:column;justify-content:flex-end}
+.gal .big img{height:auto;max-height:560px}
+.piece-hero img{transform:rotate(-3deg);border-radius:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.08))}
+.pc img{border-radius:0;box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.offline{margin-top:40px}
+
+/* 테스터 지적 반영 */
+@media (max-width:520px){.hot{display:none}}
+@media (max-width:480px){.hero-meta strong{font-size:16px}}
+.h-coarse{display:none}
+@media (pointer:coarse){.h-fine{display:none}.h-coarse{display:inline}}
+@media (max-width:700px){.film-bar .vid-ctl,.spin-tools button{width:44px;height:44px}}
+.skin-view img{mix-blend-mode:multiply}
+.spin-view.active{outline:2px solid #02c6cc;outline-offset:4px;border-radius:4px}
+#spin-c:focus-visible{outline:2px solid #02c6cc;outline-offset:2px}
 </style>
 
 <header class="hd">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="img/logo.png" alt="NEMOB" width="116" height="29"></a>
+    <a class="logo" href="#"><img src="img/logo.png" alt="NEMOB" width="116" height="29"></a>
     <ul class="menu">
       <li><a href="#about">ABOUT</a></li>
       <li><a href="#how">HOW IT WORKS</a></li>
       <li><a href="#piece">PIECE</a></li>
       <li><a href="#skin">SKIN</a></li>
+      <li><a href="#view">360° VIEW</a></li>
       <li><a href="#spec">SPEC</a></li>
       <li><a href="#gallery">GALLERY</a></li>
     </ul>
@@ -366,7 +474,7 @@ img{height:auto}
         <button type="button" aria-pressed="true">KO</button>
         <button type="button" aria-pressed="false" aria-disabled="true" title="준비 중">JP</button>
       </div>
-      <a class="contact" href="#contact">CONTACT <span aria-hidden="true">›</span></a>
+      <a class="contact" href="#inquiry">CONTACT <span aria-hidden="true">›</span></a>
     </div>
   </div>
 </header>
@@ -377,9 +485,9 @@ img{height:auto}
       <div class="hero-txt">
         <p class="eyebrow">Collectible Music Player</p>
         <h1>피스를 넣고,<br>커버를 닫으면<br>음악이 흐릅니다</h1>
-        <p class="lead">NEMOB는 음악이 담긴 작은 카드, 피스를 넣어 듣는 손바닥 크기의 콜렉터블 뮤직 플레이어입니다.</p>
+        <p class="lead">NEMOB(네모비)는 음악을 담은 카드 '피스'를 넣어 듣는 콜렉터블 뮤직 플레이어입니다.</p>
         <div class="hero-meta">
-          <div><strong>65 × 52 mm</strong><span>손바닥 크기</span></div>
+          <div><strong>65 × 52 mm</strong><span>본체 크기</span></div>
           <div><strong>8 GB</strong><span>약 1,000곡 저장</span></div>
           <div><strong>약 6시간</strong><span>연속 재생</span></div>
         </div>
@@ -411,10 +519,10 @@ img{height:auto}
         <h2 class="h2" style="margin-top:14px">모으고, 듣고,<br>곁에 두는 음악</h2>
         <p class="lead" style="margin-top:18px">좋아하는 음악을 손에 잡히는 피스로 모으고, 플레이어에 넣어 바로 듣습니다. 재생하지 않을 때는 책상 위의 작은 음반이 됩니다.</p>
         <div class="feat">
-          <div><h3>보이는 커버</h3><p>투명 커버 너머로 피스 디자인이 그대로 보여, 재생하지 않을 때도 진열할 수 있습니다.</p></div>
-          <div><h3>휴대폰 없이 재생</h3><p>음악은 플레이어에 저장되어, 한 번 내려받으면 휴대폰도 네트워크도 없이 들을 수 있습니다.</p></div>
+          <div><h3>투명 커버</h3><p>투명 커버 너머로 피스 디자인이 그대로 보여, 재생하지 않을 때도 진열할 수 있습니다.</p></div>
+          <div><h3>내려받은 뒤에는 오프라인 재생</h3><p>처음 한 번 Wi-Fi로 음악을 내려받으면, 그다음부터는 휴대폰이나 인터넷 연결 없이 들을 수 있습니다.</p></div>
           <div><h3>앱과 함께 소장</h3><p>피스를 NEMOZ 앱에 등록하면 휴대폰에서도 같은 음악을 들을 수 있습니다.</p></div>
-          <div><h3>꾸미는 본체</h3><p>교체형 스킨으로 외관을 바꾸고, 키링 고리로 가방에 걸 수 있습니다.</p></div>
+          <div><h3>바꿔 끼우는 스킨</h3><p>교체형 스킨으로 외관을 바꾸고, 키링 고리로 가방에 걸 수 있습니다.</p></div>
         </div>
       </div>
       <figure class="about-fig">
@@ -424,30 +532,16 @@ img{height:auto}
     </div>
   </section>
 
-  <section class="sec spin" id="view">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">360° View</p>
-        <h2 class="h2">돌려 보는 NEMOB</h2>
-        <p class="lead">좌우로 끌어서 앞면의 피스, 옆면의 버튼, 뒷면의 스피커까지 살펴보세요.</p>
-      </div>
-      <div class="spin-view" id="spin" tabindex="0" role="img" aria-label="NEMOB 360도 보기. 좌우 화살표 키로 돌릴 수 있습니다.">
-        <img id="spin-img" width="640" height="640" src="img/turn/06.webp" alt="" draggable="false" decoding="async">
-      </div>
-      <p class="spin-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>끌어서 돌려 보기</p>
-    </div>
-  </section>
-
   <section class="sec how" id="how">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">How it works</p>
         <h2 class="h2">세 번의 동작으로 재생</h2>
-        <p class="lead">카세트를 갈아 끼우듯 피스를 넣고 커버를 닫으면 음악이 시작됩니다.</p>
+        <p class="lead">카세트를 바꿔 끼우듯 간단합니다.</p>
       </div>
       <ol class="steps">
         <li><figure><img width="900" height="812" loading="lazy" decoding="async" src="img/step1.webp" alt="투명 커버를 연 모습"></figure><h3>커버 열기</h3><p>앞면의 투명 커버를 엽니다. 최대 35°까지 열립니다.</p></li>
-        <li><figure><img width="900" height="812" loading="lazy" decoding="async" src="img/step2.webp" alt="피스를 넣는 모습"></figure><h3>피스 넣기</h3><p>커버 안쪽 거치부에 피스를 넣습니다.</p></li>
+        <li><figure><img width="900" height="812" loading="lazy" decoding="async" src="img/step2.webp" alt="피스를 넣는 모습"></figure><h3>피스 넣기</h3><p>커버 안쪽 자리에 피스를 넣습니다.</p></li>
         <li><figure><img width="900" height="812" loading="lazy" decoding="async" src="img/step3.webp" alt="커버를 닫은 모습"></figure><h3>커버 닫기</h3><p>커버를 닫으면 피스에 연결된 음악이 자동으로 재생됩니다.</p></li>
       </ol>
       <div class="offline">
@@ -458,42 +552,43 @@ img{height:auto}
     </div>
   </section>
 
-  <section class="sec ctrl" id="control">
-    <div class="wrap">
-      <div class="ctrl-img"><img width="746" height="673" loading="lazy" decoding="async" src="img/closed.webp" alt="윗면 버튼과 측면 전원 버튼이 보이는 NEMOB"></div>
-      <div>
-        <p class="eyebrow">Control</p>
-        <h2 class="h2" style="margin-top:14px">손끝으로 다루는<br>간결한 조작</h2>
-        <ul class="ctrl-list">
-          <li><b>윗면 버튼</b><span>이전 · 재생/일시정지 · 다음</span></li>
-          <li><b>볼륨 휠</b><span>왼쪽 측면 휠을 돌려 음량 조절</span></li>
-          <li><b>랜덤 재생</b><span>재생 버튼을 3초간 눌러 켜고 끄기</span></li>
-          <li><b>상태 LED</b><span>색과 깜빡임으로 전원·연결·충전 표시</span></li>
-          <li><b>USB-C</b><span>오른쪽 측면에서 충전</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="sec piece" id="piece">
     <div class="wrap">
       <div class="piece-top">
         <div class="piece-hero"><img loading="lazy" decoding="async" src="img/p_album.webp" alt="앨범 피스" width="700" height="466"></div>
         <div>
           <p class="eyebrow">Piece</p>
-          <h2 class="h2" style="margin-top:14px">음악을 담은<br>손바닥 위의 피스</h2>
-          <p class="lead" style="margin-top:18px">피스는 NEMOB에 넣어 음악을 듣는 손바닥 위의 매체입니다. 안에 든 NFC 칩이 어떤 음악을 재생할지 플레이어에 알려 줍니다. 60 × 40 mm 안에서 피스마다 모양과 소재가 다릅니다.</p>
+          <h2 class="h2" style="margin-top:14px">음악을 담은 피스</h2>
+          <p class="lead" style="margin-top:18px">피스는 음악을 담은 카드입니다. NEMOB에 넣으면 안의 NFC 칩이 재생할 음악을 플레이어에 알려 줍니다. 크기는 60 × 40 mm이며 피스마다 디자인이 다릅니다.</p>
         </div>
       </div>
       <div class="pieces">
-        <div class="pc"><img width="700" height="466" loading="lazy" decoding="async" src="img/p_album.webp" alt="앨범 피스 예시"><h3>앨범 피스</h3><p>K-POP 아티스트의 앨범을 담은 한정 피스입니다.</p></div>
-        <div class="pc"><img width="700" height="467" loading="lazy" decoding="async" src="img/p_art.webp" alt="아트 피스 예시"><h3>아트 피스</h3><p>애니메이션, 게임, 캐릭터 작가와 함께 만드는 수집용 피스입니다.</p></div>
-        <div class="pc"><img width="700" height="466" loading="lazy" decoding="async" src="img/p_orig.webp" alt="NEMOZ 오리지널 피스 예시"><h3>NEMOZ 오리지널 피스</h3><p>NEMOZ가 직접 만든 오리지널 IP의 음악을 담은 피스입니다.</p></div>
+        <div class="pc"><img width="700" height="466" loading="lazy" decoding="async" src="img/p_album.webp" alt="앨범 피스 예시"><h3>앨범 피스</h3><p>아티스트 앨범의 수록곡을 담은 피스입니다.</p></div>
+        <div class="pc"><img width="700" height="467" loading="lazy" decoding="async" src="img/p_art.webp" alt="아트 피스 예시"><h3>아트 피스</h3><p>일러스트와 음악을 함께 담은 수집용 피스입니다.</p></div>
+        <div class="pc"><img width="700" height="466" loading="lazy" decoding="async" src="img/p_orig.webp" alt="NEMOZ 오리지널 피스 예시"><h3>NEMOZ 오리지널 피스</h3><p>NEMOZ가 직접 만든 캐릭터와 음악을 담은 피스입니다.</p></div>
         <div class="pc"><img width="700" height="466" loading="lazy" decoding="async" src="img/p_blank.webp" alt="공피스 예시"><h3>공피스</h3><p>NEMOZ 앱에서 원하는 오디오를 담아 나만의 피스로 만듭니다.</p></div>
       </div>
       <div class="modes">
-        <div class="mode"><p class="tag">Album</p><h3>한 장에 앨범 한 장</h3><p>피스를 넣고 커버를 닫으면 그 앨범의 수록곡을 모두 들을 수 있습니다. 이전·다음 버튼으로 곡을 바꿉니다.</p></div>
-        <div class="mode"><p class="tag">Series</p><h3>한 장에 한 곡, 모아서 완성</h3><p>하나의 주제로 엮은 음악을 피스 한 장에 한 곡씩 모읍니다. 피스를 넣으면 연결된 곡이 반복 재생됩니다.</p></div>
+        <div class="mode"><p class="tag">Album</p><h3>피스 한 장에 앨범 한 장</h3><p>앨범의 수록곡을 모두 담았습니다. 이전·다음 버튼으로 곡을 바꿉니다.</p></div>
+        <div class="mode"><p class="tag">Series</p><h3>피스 한 장에 한 곡</h3><p>하나의 주제로 엮은 음악을 피스 한 장에 한 곡씩 담습니다. 피스를 넣으면 연결된 곡이 반복 재생됩니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ctrl" id="control">
+    <div class="wrap">
+      <div class="ctrl-img"><img width="746" height="673" loading="lazy" decoding="async" src="img/closed.webp" alt="윗면 버튼과 측면 전원 버튼이 보이는 NEMOB"></div>
+      <div>
+        <p class="eyebrow">Control</p>
+        <h2 class="h2" style="margin-top:14px">간결한 조작</h2>
+        <ul class="ctrl-list">
+          <li><b>윗면 버튼</b><span>이전 · 재생/일시정지 · 다음</span></li>
+          <li><b>볼륨 휠</b><span>왼쪽 측면 휠을 돌려 음량 조절</span></li>
+          <li><b>랜덤 재생</b><span>재생 버튼을 3초간 눌러 켜고 끄기</span></li>
+          <li><b>상태 LED</b><span>색과 깜빡임으로 전원·연결·충전 표시</span></li>
+          <li><b>전원 버튼</b><span>측면 버튼을 길게 눌러 켜고 끄기</span></li>
+          <li><b>USB-C</b><span>오른쪽 측면에서 충전</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -502,8 +597,8 @@ img{height:auto}
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Skin</p>
-        <h2 class="h2">취향대로 갈아입는 스킨</h2>
-        <p class="lead">스킨 양끝을 본체 홈에 맞추면 딸깍 고정됩니다. 같은 본체에 스킨만 바꿔 다른 플레이어로 만듭니다.</p>
+        <h2 class="h2">교체형 스킨</h2>
+        <p class="lead">스킨 양 끝을 본체 홈에 맞추면 단단히 고정됩니다. 같은 본체에 스킨만 바꿔 다른 플레이어로 만듭니다.</p>
       </div>
       <div class="skin-tabs" role="tablist" aria-label="스킨 선택">
         <button type="button" role="tab" id="t-basic" aria-controls="sk-panel" tabindex="0" aria-selected="true" data-k="basic">기본</button>
@@ -516,7 +611,31 @@ img{height:auto}
         <figure><img loading="lazy" decoding="async" id="sk-f" src="img/ed_basic_f.webp" alt="기본 스킨 정면" width="900" height="736"><figcaption>정면</figcaption></figure>
         <figure><img loading="lazy" decoding="async" id="sk-b" src="img/ed_basic_b.webp" alt="기본 스킨 뒷면" width="900" height="736"><figcaption>뒷면</figcaption></figure>
       </div>
-      <p class="skin-desc" id="sk-d">군더더기 없는 밝은 회색 본체. 어떤 피스와도 잘 어울립니다.</p>
+      <p class="skin-desc" id="sk-d">밝은 회색의 기본 본체로, 어떤 피스와도 잘 어울립니다.</p>
+    </div>
+  </section>
+
+  <section class="sec spin" id="view">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">360° View</p>
+        <h2 class="h2">360°로 보는 NEMOB</h2>
+        <p class="lead">끌어서 위아래, 좌우로 돌리고 확대해 앞면의 피스부터 뒷면의 스피커까지 살펴보세요.</p>
+      </div>
+      <div class="spin-view" id="spin" role="application" aria-label="NEMOB 3D 보기. 끌어서 돌리고, 확대·축소 버튼으로 크기를 바꿀 수 있습니다.">
+        <img id="spin-img" class="spin-poster" width="640" height="640" src="img/turn/06.webp" alt="NEMOB 3D 모델" draggable="false" decoding="async">
+        <canvas id="spin-c" tabindex="0" aria-label="3D 모델. 방향키로 돌릴 수 있습니다."></canvas>
+        <p class="spin-load" id="spin-load" aria-live="polite"></p>
+
+      </div>
+      <div class="spin-bar">
+        <p class="spin-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg><span class="h-fine">끌어서 돌려 보기 · 화면을 누른 뒤 휠로 확대</span><span class="h-coarse">눌러서 조작 · 두 손가락으로 확대</span></p>
+        <div class="spin-tools" role="group" aria-label="3D 보기 조작">
+          <button type="button" data-z="in" aria-label="확대"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" data-z="out" aria-label="축소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button type="button" data-z="reset" aria-label="처음 각도로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -538,6 +657,7 @@ img{height:auto}
           <tr><th scope="row">전면 커버</th><td>투명 커버 · 35° 열림</td></tr>
           <tr><th scope="row">피스 규격</th><td>60 × 40 mm · 두께 1.2 mm</td></tr>
         </table>
+        <p class="spec-note">사양은 제품 개선을 위해 바뀔 수 있습니다.</p>
       </div>
     </div>
   </section>
@@ -546,7 +666,7 @@ img{height:auto}
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Gallery</p>
-        <h2 class="h2">일상 속의 NEMOB</h2>
+        <h2 class="h2">NEMOB 갤러리</h2>
       </div>
       <div class="gal">
         <figure class="big"><img loading="lazy" decoding="async" src="img/photo.webp" alt="책상 위에 놓인 NEMOB" width="640" height="581"><figcaption>기본 스킨 × 앨범 피스</figcaption></figure>
@@ -557,44 +677,60 @@ img{height:auto}
       </div>
     </div>
   </section>
+  <section class="sec cta" id="inquiry">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2 class="h2">NEMOB에 대해 문의하기</h2>
+      <p class="lead">제휴, 제작, 취재 문의는 이메일로 받습니다.</p>
+      <div class="cta-btns"><a class="btn-p" href="mailto:music@nemoz.io">music@nemoz.io로 문의하기</a><a class="btn-s" href="https://nemoz.io/app" target="_blank" rel="noopener">NEMOZ 앱 알아보기</a></div>
+    </div>
+  </section>
 </main>
 
 <footer class="ft" id="contact">
-  <div class="wrap">
-    <div>
-      <img loading="lazy" decoding="async" class="ft-logo" src="img/logo_w.png" alt="NEMOB" width="120" height="30">
-      <dl>
-        <dt>회사명</dt><dd>(주)네모즈랩</dd>
-        <dt>대표이사</dt><dd>전수진</dd>
-        <dt>사업자 번호</dt><dd>402-86-16551</dd>
-        <dt>주소</dt><dd>서울 마포구 백범로31길 21 서울창업허브 본관 417호</dd>
-        <dt>이메일</dt><dd>music@nemoz.io</dd>
-        <dt>고객센터</dt><dd>1533-7674 (10:00 AM ~ 6:00 PM)</dd>
-      </dl>
-    </div>
-    <div>
-      <h3 class="ft-h">Services</h3>
-      <ul>
-        <li><a href="https://nemoz.io/app">NEMOZ App</a></li>
-        <li><a href="https://tagvideo.nemoz.io">Tag Video</a></li>
-        <li><a href="https://www.nemoz.shop/">NEMOZ Shop</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3 class="ft-h">Links</h3>
-      <ul>
-        <li><a href="https://nemoz.io">이용약관</a></li>
-        <li><a href="https://nemoz.io">개인정보처리방침</a></li>
-      </ul>
-      <div class="sns">
-        <a href="https://twitter.com/nemoz_lab">X</a>
-        <a href="https://www.youtube.com/channel/UC71Kf7CMfY8f1p66ieX3Nsg">YouTube</a>
-        <a href="https://www.instagram.com/nemoz_lab">Instagram</a>
-        <a href="https://www.facebook.com/nemoz.lab">Facebook</a>
-        <a href="https://blog.naver.com/nemozlab">Blog</a>
+  <div class="ft-top">
+    <div class="wrap">
+      <div class="ft-info">
+        <img loading="lazy" decoding="async" class="ft-logo" src="img/logo_w.png" alt="NEMOB" width="116" height="29">
+        <div><b>회사명</b>&nbsp;&nbsp;<span>(주)네모즈랩</span></div>
+        <div><b>대표이사</b>&nbsp;&nbsp;<span>전수진</span></div>
+        <div><b>사업자 번호</b>&nbsp;&nbsp;<span>402-86-16551</span></div>
+        <div><b>주소</b>&nbsp;&nbsp;<span>서울 마포구 백범로31길 21 서울창업허브 본관 417호</span></div>
+        <div><b>이메일</b>&nbsp;&nbsp;<span>music@nemoz.io</span></div>
+        <div><b>고객센터</b>&nbsp;&nbsp;<span>1533-7674 (10:00 AM ~ 6:00 PM)</span></div>
+      </div>
+      <div class="ft-cols">
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="https://nemoz.io/app" target="_blank" rel="noopener">Nemoz App</a></li>
+            <li><a href="https://tagvideo.nemoz.io" target="_blank" rel="noopener">Tag Video</a></li>
+            <li><a href="https://nemoz.shop" target="_blank" rel="noopener">Nemoz Shop</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul>
+            <li><a href="https://nemoz.io/terms?type=termsOfUses" target="_blank" rel="noopener">이용약관</a></li>
+            <li><a href="https://nemoz.io/terms?type=privacy" target="_blank" rel="noopener">개인정보처리방침</a></li>
+            <li><a href="mailto:music@nemoz.io">제작문의</a></li>
+          </ul>
+        </div>
       </div>
     </div>
-    <p class="copy">© 2026 Nemoz Lab Inc.</p>
+  </div>
+  <div class="ft-bot">
+    <div class="wrap">
+      <p>© 2026 Nemoz Lab Inc.</p>
+      <ul class="ft-sns">
+        <li><a href="https://www.nemoz.shop/" target="_blank" rel="noopener" aria-label="Nemoz Shop"><i class="fa-brands fa-shopify"></i></a></li>
+        <li><a href="https://twitter.com/nemoz_lab" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a></li>
+        <li><a href="https://www.youtube.com/channel/UC71Kf7CMfY8f1p66ieX3Nsg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+        <li><a href="https://www.instagram.com/nemoz_lab" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+        <li><a href="https://www.facebook.com/nemoz.lab" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a></li>
+        <li><a href="https://blog.naver.com/nemozlab" target="_blank" rel="noopener" aria-label="Blog"><i class="fa-solid fa-blog"></i></a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
@@ -611,7 +747,7 @@ function filmTick(){const t=film.currentTime;
   if(musicOn&&t>=4.6&&t<7.25&&!film.paused)film.pause();
   const k=t<2.75?0:t<3.85?1:t<7.25?2:-1;
   fsteps.forEach((li,i)=>li.classList.toggle('on',i===k));
-  now.classList.toggle('on',musicOn?t>=3.85&&t<7.25:(t>4.0&&t<7.2&&!film.paused));
+  now.classList.toggle('on',musicOn&&t>=3.85&&t<7.25);
   if(!film.paused)requestAnimationFrame(filmTick)}
 film.addEventListener('play',()=>requestAnimationFrame(filmTick));film.addEventListener('seeked',filmTick);film.addEventListener('pause',filmTick);
 function syncUi(){vc.setAttribute('aria-pressed',musicOn);vc.setAttribute('aria-label',musicOn?'음악 일시정지':'음악 재생');vi.setAttribute('d',musicOn?'M6 5h4v14H6zM14 5h4v14h-4z':'M8 5v14l11-7z');nowTxt.textContent=musicOn?'재생 중 · '+TR[ti][0]:'재생 중'}
@@ -627,22 +763,34 @@ function act(a){if(a==='toggle'){musicOn?stop():start();return}
 document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{act(b.dataset.act);if(b.classList.contains('hot')){b.classList.remove('press');void b.offsetWidth;b.classList.add('press')}}));
 if(RM){film.removeAttribute('autoplay');rest()}syncUi();
 /* 360 */
-(function(){const v=document.getElementById('spin'),img=document.getElementById('spin-img'),N=48;let i=6,loaded=false,x0=null,i0=0,auto=null;
-  const src=k=>'img/turn/'+String(k).padStart(2,'0')+'.webp';
-  function show(k){i=((k%N)+N)%N;img.src=src(i)}
-  function preload(){if(loaded)return;loaded=true;for(let k=0;k<N;k++){const m=new Image();m.src=src(k)}}
-  function stopAuto(){if(auto){clearInterval(auto);auto=null}}
-  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){preload();o.disconnect();if(!RM){let n=0;setTimeout(()=>{auto=setInterval(()=>{show(i+1);if(++n>=N)stopAuto()},60)},500)}}},{rootMargin:'200px'}).observe(v);
-  v.addEventListener('pointerdown',e=>{stopAuto();preload();x0=e.clientX;i0=i;v.setPointerCapture(e.pointerId)});
-  v.addEventListener('pointermove',e=>{if(x0===null)return;show(i0-Math.round((e.clientX-x0)/(v.clientWidth/N*1.6)))});
-  const end=()=>{x0=null};v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
-  v.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stopAuto();show(i+(e.key==='ArrowRight'?-2:2))}});
+(function(){const v=document.getElementById('spin'),cv=document.getElementById('spin-c'),ld=document.getElementById('spin-load');let started=false;
+  const T3='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+  const add=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+  async function boot(){if(started)return;started=true;ld.textContent='3D 모델을 불러오는 중입니다';
+    try{if(!window.THREE)await add(T3+'build/three.min.js');await Promise.all([add(T3+'examples/js/loaders/GLTFLoader.js'),add(T3+'examples/js/controls/OrbitControls.js')]);}catch(e){ld.textContent='';return}
+    const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;
+    const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(28,16/10,1,2000);cam.up.set(0,0,1);
+    sc.add(new THREE.HemisphereLight(0xffffff,0x9bafbc,.62));const k=new THREE.DirectionalLight(0xffffff,.49);k.position.set(-75,-80,135);const rl=new THREE.DirectionalLight(0xffffff,.34);rl.position.set(65,110,100);sc.add(k,rl);
+    const ctr=new THREE.Vector3(-0.31,12.26,0.64);const HOME=[0.62,0.32,150];
+    function place(y,p,d){cam.position.set(ctr.x+d*Math.cos(p)*Math.sin(y),ctr.y-d*Math.cos(p)*Math.cos(y),ctr.z+d*Math.sin(p));cam.lookAt(ctr)}
+    place(...HOME);
+    const oc=new THREE.OrbitControls(cam,cv);oc.target.copy(ctr);oc.enableDamping=true;oc.dampingFactor=.08;oc.enablePan=false;oc.minDistance=95;oc.maxDistance=320;oc.rotateSpeed=.8;oc.zoomSpeed=.8;oc.autoRotate=!RM;oc.autoRotateSpeed=1.2;oc.enableZoom=false;oc.update();
+    if(oc.listenToKeyEvents)oc.listenToKeyEvents(cv);const coarse=matchMedia('(pointer:coarse)').matches;
+    if(coarse){oc.enabled=false;cv.style.touchAction='pan-y';const on=()=>{if(oc.enabled)return;oc.enabled=true;oc.enableZoom=true;oc.autoRotate=false;cv.style.touchAction='none';v.classList.add('active')};cv.addEventListener('click',on);document.addEventListener('touchstart',e=>{if(!v.contains(e.target)&&oc.enabled){oc.enabled=false;cv.style.touchAction='pan-y';v.classList.remove('active')}},{passive:true})}
+    const stopAuto=()=>{oc.autoRotate=false};cv.addEventListener('pointerdown',()=>{stopAuto();oc.enableZoom=true});v.addEventListener('pointerleave',()=>{oc.enableZoom=false});cv.addEventListener('touchstart',()=>{stopAuto();oc.enableZoom=true},{passive:true});
+    function size(){const w=v.clientWidth,h=v.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+    let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop()}).observe(v);
+    let raf=0;function loop(){cancelAnimationFrame(raf);if(!vis)return;oc.update();r.render(sc,cam);raf=requestAnimationFrame(loop)}
+    function zoom(f){stopAuto();const d=cam.position.clone().sub(ctr);const n=THREE.MathUtils.clamp(d.length()*f,oc.minDistance,oc.maxDistance);cam.position.copy(ctr).add(d.setLength(n))}
+    document.querySelectorAll('.spin-tools [data-z]').forEach(b=>b.addEventListener('click',()=>{const z=b.dataset.z;if(z==='in')zoom(.8);else if(z==='out')zoom(1.25);else{place(...HOME);oc.update()}}));
+    new THREE.GLTFLoader().load('img/nemob.glb',g=>{sc.add(g.scene);v.classList.add('ready');ld.textContent='';window.__spinReady=true;loop()},undefined,()=>{ld.textContent=''});}
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();boot()}},{rootMargin:'300px'}).observe(v);
 })();
 const SK={
-  basic:{n:'기본',d:'군더더기 없는 밝은 회색 본체. 어떤 피스와도 잘 어울립니다.'},
-  pop:{n:'팝아트',d:'노랑과 빨강, 망점 패턴으로 만든 팝아트 스킨. 뒷면 가득 일러스트가 들어갑니다.'},
-  najeon:{n:'나전칠기',d:'검은 옻칠 위에 자개 산수와 학을 올린 나전칠기 스킨.'},
-  kids:{n:'키즈',d:'구름과 꽃 장식, 밝은 색의 캐릭터 일러스트를 담은 키즈 스킨.'}
+  basic:{n:'기본',d:'밝은 회색의 기본 본체로, 어떤 피스와도 잘 어울립니다.'},
+  pop:{n:'팝아트',d:'노랑과 빨강, 망점 패턴으로 만든 팝아트 스킨으로, 뒷면 가득 일러스트가 들어갑니다.'},
+  najeon:{n:'나전칠기',d:'검은 옻칠 위에 자개 산수와 학을 올린 나전칠기 스킨입니다.'},
+  kids:{n:'키즈',d:'구름과 꽃 장식, 밝은 색의 캐릭터 일러스트를 담은 키즈 스킨입니다.'}
 };
 const tabs=[...document.querySelectorAll('.skin-tabs button')],VN={h:'전체',f:'정면',b:'뒷면'},panel=document.getElementById('sk-panel');
 function pick(b){const k=b.dataset.k;

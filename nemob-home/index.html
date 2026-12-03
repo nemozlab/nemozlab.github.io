@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEMOB | 수집형 뮤직 플레이어</title>
-<meta name="description" content="NEMOB는 음악이 담긴 피스를 넣고 커버를 닫으면 바로 재생되는 신용카드보다 작은 수집형 뮤직 플레이어입니다.">
+<meta name="description" content="NEMOB는 음악이 담긴 피스를 넣고 뚜껑을 닫으면 바로 재생되는 신용카드보다 작은 수집형 뮤직 플레이어입니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEMOB">
 <meta property="og:url" content="https://nemob.shop/">
@@ -332,6 +332,9 @@ img{height:auto}
 @media (max-width:820px){.film-steps li{font-size:13px}}
 .film-bar{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px}
 .film-bar .film-steps{margin:0}
+.film-top{margin-inline:-4%;display:flex;justify-content:flex-start;padding-left:calc(42.05% + 0px)}.film-top .film-steps{margin:0 0 14px;transform:translateX(-50%)}
+.film-bar{margin-inline:-4%;justify-content:flex-start;padding-left:42.05%}.film-bar .mu{transform:translateX(-50%);padding-left:0;border-left:0}
+@media (min-width:901px){.hero-film{max-width:620px;margin-inline:auto}}
 .film-bar .vid-ctl{position:static;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.62);background:none;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:none}
 .film-bar .vid-ctl svg{width:11px;height:11px;fill:#fff}
 .film-bar .vid-ctl:hover{background:rgba(255,255,255,.16)}
@@ -539,7 +542,7 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
  .hero-film{position:relative}
  .film-stage .now{bottom:auto;top:4%}
  .film-bar{margin-top:0;gap:10px}
- .film-bar .film-steps{display:none}
+ .film-top{display:none}.film-bar{margin-inline:0;padding-left:0;justify-content:center}.film-bar .mu{transform:none}
  .film-bar .vid-ctl{width:40px;height:40px}
  .film-bar{margin-top:2px}
 }
@@ -1122,7 +1125,7 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
     <div class="wrap">
       <div class="hero-txt">
         <p class="eyebrow">Collectible Music Player</p>
-        <h1>피스를 넣고,<br class="br-d"> 커버를 닫으면<br>음악이 흐릅니다</h1>
+        <h1>피스를 넣고,<br class="br-d"> 뚜껑을 닫으면<br>음악이 흐릅니다</h1>
         <p class="lead">네모비(NEMOB)는 음악을 담은 NFC 매체 <span class="nw">‘피스(Piece)’를</span> 넣어 듣는 수집형 뮤직 플레이어입니다.</p>
         <div class="hero-meta">
           <div><strong>65 × 52 mm</strong><span>본체 크기</span></div>
@@ -1131,15 +1134,17 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
         </div>
       </div>
       <div class="hero-film">
+        <div class="film-top">
+          <ol class="film-steps" id="film-steps" aria-hidden="true"><li>피스 넣기</li><li>뚜껑 닫기</li><li>듣기</li></ol>
+        </div>
         <div class="film-stage">
-          <video id="film" preload="auto" poster="img/film_poster.jpg" autoplay muted loop playsinline aria-label="피스를 넣고 커버를 닫으면 재생되는 NEMOB"><source src="img/film.webm" type="video/webm; codecs=vp9"><source src="img/film.mp4" type="video/mp4"></video>
+          <video id="film" preload="auto" poster="img/film_poster.jpg" autoplay muted loop playsinline aria-label="피스를 넣고 뚜껑을 닫으면 재생되는 NEMOB"><source src="img/film.webm" type="video/webm; codecs=vp9"><source src="img/film.mp4" type="video/mp4"></video>
           <div class="now" id="now"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="now-txt">재생 중</span></div>
           <button class="hot" type="button" data-act="prev" style="left:37.07%;top:35.4%" aria-label="이전 곡" title="이전 곡" tabindex="-1"></button>
           <button class="hot" type="button" data-act="toggle" style="left:41.17%;top:37.5%" aria-label="재생 및 일시정지" title="재생 및 일시정지" tabindex="-1"></button>
           <button class="hot" type="button" data-act="next" style="left:45.23%;top:39.56%" aria-label="다음 곡" title="다음 곡" tabindex="-1"></button>
         </div>
         <div class="film-bar">
-          <ol class="film-steps" id="film-steps" aria-hidden="true"><li>피스 넣기</li><li>커버 닫기</li><li>듣기</li></ol>
           <div class="mu" role="group" aria-label="음악">
             <button class="vid-ctl" type="button" data-act="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm12 0v14L9 12z"/></svg></button>
             <button class="vid-ctl" id="vid-ctl" type="button" data-act="toggle" aria-label="음악 재생" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="vid-ico" d="M8 5v14l11-7z"/></svg></button>
@@ -1156,7 +1161,7 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
         <h2 class="h2" style="margin-top:14px">모으고, 듣고,<br>선물하고, 곁에 두는 음악</h2>
         <p class="lead" style="margin-top:18px">신용카드보다 작은 크기에 카세트테이프를 닮은 레트로한 디자인. 좋아하는 음악을 손에 쥐고 모으고, 넣어서 듣고, 선물하고, 곁에 둡니다.</p>
         <div class="feat">
-          <div><h3>투명 커버</h3><p>투명 커버 너머로 피스 디자인이 보여, 책상 위에 두면 작은 오브제가 됩니다.</p></div>
+          <div><h3>투명 뚜껑</h3><p>투명 뚜껑 너머로 피스 디자인이 보여, 책상 위에 두면 작은 오브제가 됩니다.</p></div>
           <div><h3>스마트폰 없이 재생</h3><p>한 번 내려받은 음악은 스마트폰이나 인터넷 연결 없이도 들을 수 있습니다.</p></div>
           <div><h3>앱과 함께 소장</h3><p>피스를 네모즈 앱에 등록하면 스마트폰에서도 같은 음악을 즐길 수 있습니다.</p></div>
           <div><h3>바꿔 끼우는 스킨</h3><p>교체형 스킨으로 외관을 바꾸고, 키링처럼 가방에 걸어 다닐 수 있습니다.</p></div>
@@ -1179,9 +1184,9 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
         <p class="lead">카세트를 바꿔 끼우듯 간단합니다.</p>
       </div>
       <ol class="steps">
-        <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step1.webp" alt="투명 커버를 연 모습"></figure><h3>커버 열기</h3><p>앞면의 투명 커버를 엽니다.</p></li>
-        <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step2.webp" alt="피스를 넣는 모습"></figure><h3>피스 넣기</h3><p>커버 안쪽 자리에 피스를 넣습니다.</p></li>
-        <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step3.webp" alt="커버를 닫은 모습"></figure><h3>커버 닫기</h3><p>커버를 닫으면 바로 재생됩니다.</p></li>
+        <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step1.webp" alt="투명 뚜껑을 연 모습"></figure><h3>뚜껑 열기</h3><p>앞면의 투명 뚜껑을 엽니다.</p></li>
+        <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step2.webp" alt="피스를 넣는 모습"></figure><h3>피스 넣기</h3><p>뚜껑 안쪽 자리에 피스를 넣습니다.</p></li>
+        <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step3.webp" alt="뚜껑을 닫은 모습"></figure><h3>뚜껑 닫기</h3><p>뚜껑을 닫으면 바로 재생됩니다.</p></li>
       </ol>
     </div>
   </section>
@@ -1220,7 +1225,7 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
           <tr><th scope="row">배터리</th><td><span class="nw">1,000 mAh 리튬폴리머,</span> <span class="nw">연속 재생 약 6시간,</span> <span class="nw">USB-C 충전</span></td></tr>
           <tr><th scope="row">스피커</th><td><span class="nw">Ø32 mm,</span> <span class="nw">2 W 내장</span></td></tr>
           <tr><th scope="row">연결</th><td><span class="nw">Wi-Fi 2.4 GHz,</span> <span class="nw">네모즈 앱 연동</span></td></tr>
-          <tr><th scope="row">전면 커버</th><td><span class="nw">투명 커버,</span> <span class="nw">35° 열림</span></td></tr>
+          <tr><th scope="row">전면 뚜껑</th><td><span class="nw">투명 뚜껑,</span> <span class="nw">35° 열림</span></td></tr>
           <tr><th scope="row">피스 규격</th><td><span class="nw">60 × 40 mm,</span> <span class="nw">두께 1.2 mm</span></td></tr>
         </table>
         <p class="spec-note">사양은 제품 개선을 위해 바뀔 수 있습니다.</p>
@@ -1282,15 +1287,15 @@ if(document.getElementById('film')){
 const film=document.getElementById('film'),now=document.getElementById('now'),nowTxt=document.getElementById('now-txt'),vc=document.getElementById('vid-ctl'),vi=document.getElementById('vid-ico');
 const stage=document.querySelector('.film-stage');const fsteps=[...document.querySelectorAll('#film-steps li')];
 const au=new Audio();au.loop=false;au.addEventListener('ended',()=>{if(musicOn){load(ti+1);au.play().catch(()=>{});syncUi()}});au.preload='none';let ti=0,musicOn=false,cycles=0,lastT=0;
-function rest(){film.pause();film.currentTime=2.8;}
+function rest(){film.pause();film.currentTime=4.42;}
 function filmTick(){const t=film.currentTime;
   if(t<lastT-1){cycles++;if(!musicOn&&cycles>=3){rest();}}lastT=t;
-  if(musicOn&&t>=1.65&&t<5.05&&au.paused)au.play().catch(()=>{});
-  if(musicOn&&t>=2.4&&t<5.05&&!film.paused)film.pause();
-  const k=t<0.55?0:t<1.65?1:t<5.05?2:-1;
-  stage.classList.toggle('live',t>=1.65&&t<5.05);
+  if(musicOn&&t>=3.27&&t<6.67&&au.paused)au.play().catch(()=>{});
+  if(musicOn&&t>=4.02&&t<6.67&&!film.paused)film.pause();
+  const k=t<2.37?0:t<3.27?1:t<6.67?2:-1;
+  stage.classList.toggle('live',t>=3.27&&t<6.67);
   fsteps.forEach((li,i)=>li.classList.toggle('on',i===k));
-  now.classList.toggle('on',musicOn&&t>=1.65&&t<5.05);
+  now.classList.toggle('on',musicOn&&t>=3.27&&t<6.67);
   if(!film.paused)requestAnimationFrame(filmTick)}
 film.addEventListener('play',()=>requestAnimationFrame(filmTick));film.addEventListener('seeked',filmTick);film.addEventListener('pause',filmTick);
 if(!film.paused)requestAnimationFrame(filmTick);else filmTick();
@@ -1298,13 +1303,13 @@ function syncUi(){vc.setAttribute('aria-pressed',musicOn);vc.setAttribute('aria-
 function load(i){ti=(i+TR.length)%TR.length;au.src=TR[ti][1];}
 function start(){if(window.__spinStop)window.__spinStop();musicOn=true;cycles=0;if(!au.src)load(ti);
   au.play().catch(()=>{});const t=film.currentTime;
-  if(t<1.65){au.pause();if(RM){film.currentTime=2.8;}else film.play();}
-  else if(t>=5.05){au.pause();if(RM)film.currentTime=2.8;else film.play();}
+  if(t<3.27){au.pause();if(RM){film.currentTime=4.42;}else film.play();}
+  else if(t>=6.67){au.pause();if(RM)film.currentTime=4.42;else film.play();}
   syncUi();filmTick()}
 function stop(){musicOn=false;au.pause();cycles=0;if(!RM)film.play();syncUi();filmTick()}
 window.__heroStop=()=>{if(musicOn)stop()};
 function act(a){if(a==='toggle'){musicOn?stop():start();return}
-  load(ti+(a==='next'?1:-1));if(musicOn){const t=film.currentTime;if(t>=1.65&&t<5.05)au.play().catch(()=>{});syncUi()}else start()}
+  load(ti+(a==='next'?1:-1));if(musicOn){const t=film.currentTime;if(t>=3.27&&t<6.67)au.play().catch(()=>{});syncUi()}else start()}
 function pressHot(h){const r=h.getBoundingClientRect(),v=film.getBoundingClientRect();if(!film.videoWidth||!r.width)return;
   let c=h.querySelector('canvas');if(!c){c=document.createElement('canvas');h.appendChild(c)}
   const d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),hh=Math.round(r.height*d);c.width=w;c.height=hh;const x=c.getContext('2d');
@@ -1380,7 +1385,7 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
       const body=new THREE.Mesh(bodyG,bodyM),front=new THREE.Mesh(faceG(),fm),back=new THREE.Mesh(faceG(),bm);
       front.position.z=PT/2+.01;back.position.z=-PT/2-.01;back.rotation.y=Math.PI;holder.add(body,front,back);
       /* 슬롯 안쪽 판: 막힌 판에 스티커가 붙은 모습(피스가 없을 때 보임) */
-      const stkM=new THREE.MeshBasicMaterial({color:0xf3f5f6,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),stk=new THREE.Mesh(faceG(),stkM);
+      const stkM=ms[1].material.clone();stkM.polygonOffset=true;stkM.polygonOffsetFactor=-1;stkM.polygonOffsetUnits=-1;stkM.side=THREE.DoubleSide;stkM.color.multiplyScalar(1.08);const stk=new THREE.Mesh(faceG(),stkM);
       const STKZ=window.__stkz!==undefined?window.__stkz:-PT/2-.3;stk.position.z=STKZ;holder.add(stk);root.parent.attach(stk);
       const TL=new THREE.TextureLoader(),texC={};
       function tex(url){return texC[url]||(texC[url]=new Promise(ok=>TL.load(url,t=>{t.encoding=eg;t.anisotropy=r.capabilities.getMaxAnisotropy();ok(t)},undefined,()=>ok(null))))}
@@ -1400,11 +1405,12 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
       function slide(out,instant){cancelAnimationFrame(slAnim);if(!!out===!!pieceOut&&!instant){syncPc();return}pieceOut=out?1:0;const x0=holder.position.x,x1=X0+(out?EJ:0),t0=performance.now(),Dur=instant||RM?1:700;frame(out,instant);(function st(n){const k=Math.min(1,(n-t0)/Dur),e=1-Math.pow(1-k,3);holder.position.x=x0+(x1-x0)*e;if(k<1)slAnim=requestAnimationFrame(st)})(t0);syncPc()}
       function setCover(to,done){cancelAnimationFrame(anim);const a0=piv.rotation.x,a1=to?35*Math.PI/180:0,t0=performance.now(),Dur=RM?1:600;(function st(n){const k=Math.min(1,(n-t0)/Dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;piv.rotation.x=a0+(a1-a0)*e;if(k<1)anim=requestAnimationFrame(st);else if(done)done()})(t0);open=to;syncPc()}
       function setPiece(on){if(showPiece===on)return;showPiece=on;pc.forEach(m=>m.visible=on);syncPc();pcBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===''?!on:(on&&b.dataset.p===curP)))}
-      stepB.addEventListener('click',()=>{if(step===0)setCover(1);else if(step===1){setPiece(true);slide(true)}else if(step===2){step=3;slide(false)}else setCover(0)});syncPc();
+      function fitDist(){const v0=cam.position.clone().sub(ctr),d=v0.length();if(d<HOME[2]*.97)flyTo(Math.atan2(v0.x,-v0.y),Math.asin(v0.z/d),HOME[2])}
+      stepB.addEventListener('click',()=>{if(step===0){fitDist();setCover(1)}else if(step===1){setPiece(true);slide(true)}else if(step===2){step=3;slide(false)}else setCover(0)});syncPc();
       let want='';
       window.__spinReset=()=>{slide(false,true);setCover(0);setPiece(true);if(curP!=='alice_album')choose('alice_album')};
       async function choose(k){want=k;const ok=await tex('img/ex/'+k+'_f.webp');if(!ok||want!==k)return;await applyPiece(k);if(want===k)setPiece(true)}
-      pcBtns.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p===''){setPiece(false);return}if(b.dataset.p===curP&&showPiece)return;choose(b.dataset.p)}));
+      pcBtns.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p===''){fitDist();setPiece(false);return}if(b.dataset.p===curP&&showPiece)return;choose(b.dataset.p)}));
       window.__piecesReady=(async()=>{await tex('img/ex/alice_album_f.webp');if(!curP)await applyPiece('alice_album')})();
       if(autoB)autoB.addEventListener('click',()=>{oc.autoRotate=!oc.autoRotate;syncAuto();if(oc.autoRotate)markView('')});
       document.querySelectorAll('.spin-views button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.v,D=cam.position.distanceTo(ctr);markView(k);

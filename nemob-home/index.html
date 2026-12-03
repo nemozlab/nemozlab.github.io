@@ -965,11 +965,9 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 .ex-card[aria-pressed="true"] .ex-f{opacity:0}.ex-card[aria-pressed="true"] .ex-b{opacity:1}
 .ex-card:focus-visible{outline:2px solid #02c6cc;outline-offset:4px}
 .pc-ex figcaption{margin-top:8px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#737373;text-align:center}
-.pc-ex figcaption::after{content:" 앞면";color:#02c6cc}
-.pc-ex-s figcaption::after{content:none}.pc-ex-s figcaption span{color:#02c6cc}
 .pc-ex-s .ex-card{cursor:default}
-.pc-ex-s{display:grid;grid-template-columns:repeat(4,calc(var(--mm)*60));justify-content:end;gap:var(--sp-item)}@media (max-width:900px){.pc-ex-s{grid-template-columns:repeat(2,calc(var(--mm)*60));justify-content:center}}@media (max-width:600px){.pc-ex-s{justify-content:space-between;gap:16px 0}}
-.ex:has(.ex-card[aria-pressed="true"]) figcaption::after{content:" 뒷면"}
+.modes{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:900px){.modes{grid-template-columns:1fr}}
+.pc-ex-s{display:grid;grid-template-columns:repeat(5,calc(var(--mm)*60));justify-content:end;gap:var(--sp-item)}@media (max-width:1240px){.pc-ex-s{grid-template-columns:repeat(4,calc(var(--mm)*60))}}@media (max-width:900px){.pc-ex-s{grid-template-columns:repeat(2,calc(var(--mm)*60));justify-content:center}}@media (max-width:600px){.pc-ex-s{justify-content:space-between;gap:16px 0}}
 @media (max-width:900px){.pc-ex{justify-content:center}}
 @media (max-width:600px){.pc-more{margin-top:0}.pc-ex{display:grid;grid-template-columns:repeat(2,calc(var(--mm)*60));justify-content:space-between;gap:16px 0}}
 /* LED: FAQ 목록처럼 한 줄씩 작게 */
@@ -1009,15 +1007,14 @@ body{min-height:100vh;display:flex;flex-direction:column}main{flex:1 0 auto}
 .sp-txt{padding:0 16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .sp-txt b{font-weight:700}
 .sp-primary{padding:0 22px;font-weight:600;min-width:120px}
-#sp-play .i-pause{display:none}#sp-play.on .i-play{display:none}#sp-play.on .i-pause{display:block}#sp-play.on{border-color:#02c6cc}
-.sp-track{grid-column:1/-1;margin:0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#737373}
+#sp-cover .i-opn{display:none}#sp-cover.open .i-shut{display:none}#sp-cover.open .i-opn{display:block}.sp-btn[aria-disabled="true"]{opacity:.35;cursor:default}.sp-btn[aria-disabled="true"]:hover{border-color:rgba(38,38,38,.16)}
 .spin-bar .spin-hint{grid-column:1/-1;justify-content:flex-start;margin:0}
-@media (max-width:760px){.spin-bar{grid-template-columns:1fr}.sp-right{justify-content:stretch}.sp-right .sp-btn{flex:1}}
-@media (max-width:600px){.spin-views{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-inline:-20px;padding:0 20px 2px}.spin-views::-webkit-scrollbar{display:none}.spin-views button{flex:none}.sp-left{display:flex;flex-wrap:nowrap;gap:6px}.sp-left .sp-btn{flex:1 1 0;min-width:0}.sp-left .sp-auto{flex-grow:1.4;padding:0 6px}.sp-sep,.sp-left [data-z="in"],.sp-left [data-z="out"]{display:none}}
+@media (max-width:760px){.spin-bar{grid-template-columns:1fr}.sp-right{justify-content:flex-start}}
+@media (max-width:600px){.spin-views{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-inline:-20px;padding:0 20px 2px}.spin-views::-webkit-scrollbar{display:none}.spin-views button{flex:none}.sp-left{gap:8px}.sp-sep{display:none}.sp-left,.sp-right{justify-content:center}}
 body.spin-fs .spin-views{position:fixed;top:12px;left:0;right:72px;max-width:none;z-index:1001;margin:0;padding:0 16px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
 body.spin-fs .spin-bar{background:rgba(255,255,255,.92);max-width:none;grid-template-columns:auto auto;justify-content:center}
 @media (max-width:760px){body.spin-fs .spin-bar{grid-template-columns:1fr;justify-content:stretch}}
-body.spin-fs .sp-track,body.spin-fs .spin-bar .spin-hint{display:none}
+body.spin-fs .spin-bar .spin-hint{display:none}
 
 /* rev3 */
 body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;min-height:0!important;height:auto!important;width:auto!important}
@@ -1051,9 +1048,9 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
 .sp-pc img{display:block;width:100%;height:auto;border-radius:2px;pointer-events:none}
 .sp-pc[aria-pressed="true"]{border-color:#02c6cc;box-shadow:inset 0 0 0 1px #02c6cc}
 .sp-pc:hover{border-color:#02c6cc}
+.sp-none svg{width:100%;height:100%;fill:none;stroke:#a6a6ab;stroke-width:1.5;stroke-dasharray:4 3}.sp-none[aria-pressed="true"] svg{stroke:#02c6cc}
 .sp-pc:focus-visible{outline:2px solid #02c6cc;outline-offset:2px}
-.sp-pname{max-width:880px;margin:8px auto 0;text-align:center;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#737373;min-height:var(--lh-sm)}
-.spin-fail .spin-pieces,.spin-fail .sp-pname,body.spin-fs .spin-pieces,body.spin-fs .sp-pname{display:none!important}
+.spin-fail .spin-pieces,body.spin-fs .spin-pieces{display:none!important}
 @media (max-width:900px){.spin-pieces{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:2px 20px}.spin-pieces::-webkit-scrollbar{display:none}}
 @media (max-width:600px){.pc-ex>.ex:last-child:nth-child(odd){grid-column:1/-1;justify-self:center}.pc-ex:has(.ex-tall)>.ex:nth-last-child(2){grid-column:1/-1;justify-self:center}}
 .ex-tall figcaption{max-width:calc(var(--mm)*54 + 40px);text-wrap:balance}
@@ -1066,6 +1063,7 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
     <a class="logo" href="./"><img src="img/logo.png" alt="NEMOB" width="116" height="29"></a>
     <ul class="menu">
       <li><a href="./" aria-current="page">PRODUCT</a></li>
+      <li><a href="view/">VIEW</a></li>
       <li><a href="piece/">PIECE</a></li>
       <li><a href="guide/">GUIDE</a></li>
       <li><a href="news/">NEWS</a></li>
@@ -1171,59 +1169,24 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
       </ol>
     </div>
   </section>
-  <section class="sec spin" id="view">
+  <section class="sec" id="skin">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">360° View</p>
-        <h2 class="h2">360°로 보는 NEMOB</h2>
-        <p class="lead">앞면의 피스부터 뒷면의 스피커까지 살펴보세요.</p>
+        <p class="eyebrow">Skin</p>
+        <h2 class="h2">교체형 스킨</h2>
+        <p class="lead">스킨 양 끝을 본체 홈에 맞추면 단단히 고정됩니다. 같은 본체에 스킨만 바꿔 다른 플레이어로 만듭니다.</p>
       </div>
-      <div class="spin-views" role="group" aria-label="보는 방향">
-        <button type="button" data-v="home" aria-pressed="true">기본</button>
-        <button type="button" data-v="90" aria-pressed="false">오른쪽 측면</button>
-        <button type="button" data-v="135" aria-pressed="false">오른쪽 뒤</button>
-        <button type="button" data-v="180" aria-pressed="false">뒷면</button>
-        <button type="button" data-v="225" aria-pressed="false">왼쪽 뒤</button>
-        <button type="button" data-v="270" aria-pressed="false">왼쪽 측면</button>
-        <button type="button" data-v="315" aria-pressed="false">왼쪽 앞</button>
-        <button type="button" data-v="0" aria-pressed="false">전면</button>
-        <button type="button" data-v="top" aria-pressed="false">윗면</button>
+      <div class="skin-tabs" role="tablist" aria-label="스킨 선택">
+        <button type="button" role="tab" id="t-basic" aria-controls="sk-panel" tabindex="0" aria-selected="true" data-k="basic">기본</button>
+        <button type="button" role="tab" id="t-pop" aria-controls="sk-panel" tabindex="-1" aria-selected="false" data-k="pop">팝아트</button>
+        <button type="button" role="tab" id="t-najeon" aria-controls="sk-panel" tabindex="-1" aria-selected="false" data-k="najeon">나전칠기</button>
+        <button type="button" role="tab" id="t-kids" aria-controls="sk-panel" tabindex="-1" aria-selected="false" data-k="kids">키즈</button>
       </div>
-      <div class="spin-view" id="spin" role="application" aria-label="NEMOB 3D 보기. 끌어서 돌리고, 확대 및 축소 버튼으로 크기를 바꿀 수 있습니다.">
-        <img id="spin-img" class="spin-poster" width="640" height="640" src="img/turn/06.webp" alt="NEMOB 3D 모델" draggable="false" decoding="async">
-        <canvas id="spin-c" tabindex="0" aria-label="3D 모델. 방향키로 돌릴 수 있습니다."></canvas>
-        <p class="spin-load" id="spin-load" aria-live="polite"></p>
-        <button type="button" class="spin-x" aria-label="전체 화면 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-
-      </div>
-      <div class="spin-pieces" role="group" aria-label="피스 바꾸기">
-        <button type="button" class="sp-pc" data-p="justb" aria-pressed="false" aria-label="JUST B 피스로 바꾸기" title="JUST B"><img src="img/ex/justb_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
-        <button type="button" class="sp-pc" data-p="alice_album" aria-pressed="false" aria-label="앨리스 피스로 바꾸기" title="앨리스"><img src="img/ex/alice_album_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
-        <button type="button" class="sp-pc" data-p="seorap" aria-pressed="false" aria-label="이보람 서랍 피스로 바꾸기" title="이보람 서랍"><img src="img/ex/seorap_f.webp" alt="" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></button>
-        <button type="button" class="sp-pc" data-p="alice_art" aria-pressed="false" aria-label="앨리스 피스로 바꾸기" title="앨리스"><img src="img/ex/alice_art_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
-        <button type="button" class="sp-pc" data-p="alice_blank" aria-pressed="false" aria-label="앨리스 피스로 바꾸기" title="앨리스"><img src="img/ex/alice_blank_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
-        <button type="button" class="sp-pc" data-p="tiger" aria-pressed="false" aria-label="까치호랑이 피스로 바꾸기" title="까치호랑이"><img src="img/ex/tiger_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
-        <button type="button" class="sp-pc" data-p="tapeA1" aria-pressed="false" aria-label="카세트 오렌지 피스로 바꾸기" title="카세트 오렌지"><img src="img/ex/tapeA1_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
-        <button type="button" class="sp-pc" data-p="tapeB1" aria-pressed="false" aria-label="카세트 블랙 피스로 바꾸기" title="카세트 블랙"><img src="img/ex/tapeB1_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
-      </div>
-      <p class="sp-pname" id="sp-pname" aria-live="polite"></p>
-      <div class="spin-bar">
-        <div class="sp-left" role="group" aria-label="3D 보기 조작">
-          <button type="button" class="sp-btn" data-z="reset" aria-label="처음 위치로" title="처음 위치"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5"/></svg></button>
-          <button type="button" class="sp-btn sp-auto" id="sp-auto" aria-pressed="true" title="자동 회전">AUTO</button>
-          <button type="button" class="sp-btn" data-tr="-1" aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M6 5h2v14H6zm12 0v14L9 12z"/></svg></button>
-          <button type="button" class="sp-btn" id="sp-play" aria-label="재생" title="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f i-play" d="M7 4v16l13-8z"/><path class="f i-pause" d="M7 4h3.5v16H7zm6.5 0H17v16h-3.5z"/></svg></button>
-          <button type="button" class="sp-btn" data-tr="1" aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg></button>
-          <span class="sp-sep" aria-hidden="true"></span>
-          <button type="button" class="sp-btn" data-z="in" aria-label="확대" title="확대"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-          <button type="button" class="sp-btn" data-z="out" aria-label="축소" title="축소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-          <button type="button" class="sp-btn z-fs" data-z="fs" aria-label="전체 화면으로 보기" title="전체 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-        </div>
-        <div class="sp-right">
-          <button type="button" class="sp-btn sp-txt" id="sp-piece" aria-pressed="true">피스 표시</button>
-          <button type="button" class="sp-btn sp-primary" id="sp-cover">커버 열기</button>
-        </div>
-        <p class="sp-track" id="sp-track" aria-live="polite"></p>
+      <p class="skin-desc" id="sk-d">밝은 회색의 기본 본체로, 어떤 피스와도 잘 어울립니다.</p>
+      <div class="skin-view" role="tabpanel" id="sk-panel" aria-labelledby="t-basic">
+        <figure><img loading="lazy" decoding="async" id="sk-h" src="img/ed_basic_h.webp" alt="기본 스킨 전체" width="900" height="900"><figcaption>전체</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" id="sk-f" src="img/ed_basic_f.webp" alt="기본 스킨 정면" width="900" height="900"><figcaption>정면</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" id="sk-b" src="img/ed_basic_b.webp" alt="기본 스킨 뒷면" width="900" height="900"><figcaption>뒷면</figcaption></figure>
       </div>
     </div>
   </section>
@@ -1389,33 +1352,25 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
       const TL=new THREE.TextureLoader(),texC={};
       function tex(url){return texC[url]||(texC[url]=new Promise(ok=>TL.load(url,t=>{t.encoding=eg;t.anisotropy=r.capabilities.getMaxAnisotropy();ok(t)},undefined,()=>ok(null))))}
       function edgeColor(t){try{const im=t.image,c=document.createElement('canvas');c.width=60;c.height=40;const x=c.getContext('2d');x.drawImage(im,0,0,60,40);const d=x.getImageData(0,0,60,40).data;let R=0,G=0,B=0,n=0;for(let i=0;i<60;i++)for(let j=0;j<40;j++){if(i>3&&i<56&&j>3&&j<36)continue;const k=(j*60+i)*4;if(d[k+3]<200)continue;R+=d[k];G+=d[k+1];B+=d[k+2];n++}if(!n)return null;const q=.88;return new THREE.Color(R/n/255*q,G/n/255*q,B/n/255*q)}catch(e){return null}}
-      let curP='',pcBtns=[...document.querySelectorAll('.sp-pc')];const pname=document.getElementById('sp-pname');
-      async function applyPiece(k){const [tf,tb]=await Promise.all([tex('img/ex/'+k+'_f.webp'),tex('img/ex/'+k+'_b.webp')]);if(!tf)return false;fm.map=tf;fm.needsUpdate=true;if(tb){bm.map=tb;bm.needsUpdate=true}const ec=edgeColor(tf);if(ec)bodyM.color.copy(THREE.sRGBEncoding===r.outputEncoding?ec.convertSRGBToLinear():ec);curP=k;pcBtns.forEach(b=>{const on=b.dataset.p===k;b.setAttribute('aria-pressed',on);if(on){const row=b.parentElement;if(row.scrollWidth>row.clientWidth)row.scrollTo({left:b.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:RM?'auto':'smooth'})}});if(pname)pname.textContent='장착한 피스: '+PL[k];return true}
+      let curP='',pcBtns=[...document.querySelectorAll('.sp-pc')];
+      async function applyPiece(k){const [tf,tb]=await Promise.all([tex('img/ex/'+k+'_f.webp'),tex('img/ex/'+k+'_b.webp')]);if(!tf)return false;fm.map=tf;fm.needsUpdate=true;if(tb){bm.map=tb;bm.needsUpdate=true}const ec=edgeColor(tf);if(ec)bodyM.color.copy(THREE.sRGBEncoding===r.outputEncoding?ec.convertSRGBToLinear():ec);curP=k;pcBtns.forEach(b=>{const on=showPiece&&b.dataset.p===k;b.setAttribute('aria-pressed',on);if(on){const row=b.parentElement;if(row.scrollWidth>row.clientWidth)row.scrollTo({left:b.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:RM?'auto':'smooth'})}});return true}
       window.__applyPiece=applyPiece;
-      let open=0,anim=0,showPiece=true,playing=false,ti=0;const au=new Audio();au.preload='none';
-      const cb=document.getElementById('sp-cover'),pb=document.getElementById('sp-piece'),play=document.getElementById('sp-play'),trk=document.getElementById('sp-track');
-      function setCover(to,done){cancelAnimationFrame(anim);const a0=piv.rotation.x,a1=to?35*Math.PI/180:0,t0=performance.now(),Dur=RM?1:600;(function st(n){const k=Math.min(1,(n-t0)/Dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;piv.rotation.x=a0+(a1-a0)*e;if(k<1)anim=requestAnimationFrame(st);else if(done)done()})(t0);open=to;cb.textContent=to?'커버 닫기':'커버 열기'}
-      function label(){trk.textContent=TR[ti][0]+(playing?' (재생 중)':'')}
-      function syncPlay(){play.classList.toggle('on',playing);play.setAttribute('aria-label',playing?'일시정지':'재생');play.title=playing?'일시정지':'재생';label()}
-      function load(i){ti=(i+TR.length)%TR.length;au.src=TR[ti][1]}
-      function startMusic(){if(window.__heroStop)window.__heroStop();if(!au.src)load(ti);au.play().then(()=>{playing=true;syncPlay()}).catch(()=>{playing=false;syncPlay()})}
-      function stopMusic(){au.pause();playing=false;syncPlay()}
-      window.__spinStop=()=>{if(playing)stopMusic()};
-      au.addEventListener('ended',()=>{load(ti+1);startMusic()});
-      cb.addEventListener('click',()=>{if(open){setCover(0,()=>{if(showPiece)startMusic()})}else{stopMusic();setCover(1)}});
-      pb.addEventListener('click',()=>{showPiece=!showPiece;pc.forEach(m=>m.visible=showPiece);pb.setAttribute('aria-pressed',showPiece);if(!showPiece)stopMusic()});
+      let open=0,anim=0,showPiece=true;
+      const cb=document.getElementById('sp-cover'),ej=document.getElementById('sp-eject'),ins=document.getElementById('sp-insert');
+      function setCover(to,done){cancelAnimationFrame(anim);const a0=piv.rotation.x,a1=to?35*Math.PI/180:0,t0=performance.now(),Dur=RM?1:600;(function st(n){const k=Math.min(1,(n-t0)/Dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;piv.rotation.x=a0+(a1-a0)*e;if(k<1)anim=requestAnimationFrame(st);else if(done)done()})(t0);open=to;const nm=to?'커버 닫기':'커버 열기';cb.classList.toggle('open',!!to);cb.setAttribute('aria-label',nm);cb.title=nm}
+      function syncPc(){const a=(b,d)=>{b.setAttribute('aria-disabled',d);b.tabIndex=d?-1:0};a(ej,!showPiece);a(ins,showPiece)}
+      function setPiece(on){if(showPiece===on)return;showPiece=on;pc.forEach(m=>m.visible=on);syncPc();pcBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===''?!on:(on&&b.dataset.p===curP)))}
+      cb.addEventListener('click',()=>setCover(open?0:1));
+      ej.addEventListener('click',()=>setPiece(false));ins.addEventListener('click',()=>setPiece(true));syncPc();
       let want='';
-      async function choose(k){want=k;if(!showPiece)pb.click();const ok=await tex('img/ex/'+k+'_f.webp');if(!ok||want!==k)return;await applyPiece(k)}
-      pcBtns.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p===curP&&showPiece)return;choose(b.dataset.p)}));
+      async function choose(k){want=k;setPiece(true);const ok=await tex('img/ex/'+k+'_f.webp');if(!ok||want!==k)return;await applyPiece(k)}
+      pcBtns.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p===''){setPiece(false);return}if(b.dataset.p===curP&&showPiece)return;choose(b.dataset.p)}));
       (async()=>{await tex('img/ex/alice_album_f.webp');if(!curP)await applyPiece('alice_album')})();
-      function wantPlay(){if(!showPiece)pb.click();if(open){cb.click();return}startMusic()}
-      play.addEventListener('click',()=>playing?stopMusic():wantPlay());
-      document.querySelectorAll('.spin-bar [data-tr]').forEach(b=>b.addEventListener('click',()=>{const was=playing;load(ti+ +b.dataset.tr);wantPlay()}));
       if(autoB)autoB.addEventListener('click',()=>{oc.autoRotate=!oc.autoRotate;syncAuto();if(oc.autoRotate)markView('')});
       document.querySelectorAll('.spin-views button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.v,D=cam.position.distanceTo(ctr);markView(k);
         if(k==='home')flyTo(HOME[0],HOME[1],HOME[2]);else if(k==='top')flyTo(0,1.2,D);else flyTo(+k*Math.PI/180,k==='0'||k==='180'?0.08:0.15,D)}));
       cv.addEventListener('pointerdown',()=>{markView('');syncAuto()});
-      label();syncAuto()}
+      syncAuto()}
     new THREE.GLTFLoader().load('img/nemob.glb',g=>{sc.add(g.scene);extras(g.scene);v.classList.add('ready');ld.textContent='';window.__spinReady=true;window.__cam=cam;window.__oc=oc;loop()},undefined,fail);}
   new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();boot()}},{rootMargin:'300px'}).observe(v);
 })();

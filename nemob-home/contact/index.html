@@ -918,7 +918,9 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 .film-steps li{font-size:var(--fs-sm)!important}
 .f-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .f-ok{margin:0;padding:14px 16px;border-radius:4px;background:#e6f9fa;color:#016e72;font-size:var(--fs-body);line-height:var(--lh-body)}.f-ok:focus{outline:none}
-.f-btn:disabled{opacity:.6;cursor:default}
+.f-btn:disabled,.f-btn:disabled:hover{background:#262626;opacity:1;cursor:progress}
+.f-ok-x{display:block;margin-top:6px;overflow-wrap:anywhere;white-space:pre-line;color:#016e72;font-size:var(--fs-sm);line-height:var(--lh-sm)}.f-ok-x:empty{display:none}
+.f-drop.busy{opacity:.5}.f-drop.busy .f-add{cursor:default;pointer-events:none}
 .f-drop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:16px;border:1px dashed rgba(38,38,38,.24);border-radius:4px;background:#fff}
 .f-drop.over{border-color:#02c6cc;background:#f0fbfb}
 .f-add{position:relative;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:1px solid rgba(38,38,38,.16);border-radius:4px;background:#fff;color:#262626;font:600 var(--fs-sm)/1 var(--f-body);cursor:pointer;white-space:nowrap}
@@ -932,11 +934,13 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 .f-list .fn{display:flex;min-width:0;white-space:nowrap;font-size:var(--fs-body);line-height:var(--lh-body);color:#262626}
 .f-list .fb{overflow:hidden;min-width:0}.f-list .fe{flex:none}
 .f-err{white-space:pre-line}
-.f-list .fs{font-size:var(--fs-sm);line-height:var(--lh-sm);color:#737373;white-space:nowrap}
+.f-list .fs{width:56px;text-align:right;font-variant-numeric:tabular-nums;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#737373;white-space:nowrap}
 .f-list button{width:44px;height:42px;border:0;border-radius:4px;background:none;display:grid;place-items:center;cursor:pointer;color:#737373}
-.f-list button:hover{color:#262626;background:rgba(38,38,38,.06)}.f-list button:focus-visible{outline:2px solid #02c6cc;outline-offset:-4px}
+.f-list button:hover:not(:disabled){color:#262626;background:rgba(38,38,38,.06)}.f-list button:disabled{opacity:.35;cursor:default}
+.f-list .fs.st{font-weight:600;color:#262626}.f-list .fs.st-wait{color:#737373}.f-list .fs.st-ok{color:#016e72}.f-list .fs.st-no{color:#d93b3b}.f-list button:focus-visible{outline:2px solid #02c6cc;outline-offset:-4px}
 .f-list button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-@media (max-width:600px){.f-drop{padding:12px}.f-add{width:100%;justify-content:center}.f-hint{flex-basis:100%}}
+@media (min-width:601px){.f-btn{min-width:190px;font-variant-numeric:tabular-nums}}
+@media (max-width:600px){.f-list .fs{width:50px}.f-drop{padding:12px}.f-add{width:100%;justify-content:center}.f-hint{flex-basis:100%}}
 .f-foot:has(.f-ok:not([hidden])) .f-note{display:none}
 /* 5개 페이지 메뉴 */
 .menu a[aria-current="page"]{color:#02c6cc;font-weight:700}
@@ -1037,7 +1041,7 @@ body.spin-fs .sp-track,body.spin-fs .spin-bar .spin-hint{display:none}
           <ul class="f-list" id="f-list" aria-labelledby="f-file-l"></ul></div>
         <div class="f-hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="f-err" id="f-err" role="alert"></p>
-                <div class="f-foot f-full"><button type="submit" class="f-btn">문의하기</button><p class="f-note">남겨 주신 연락처로 답변해 드립니다.</p><p class="f-ok" id="f-ok" tabindex="-1" role="status" hidden>문의가 접수되었습니다. 담당자가 확인한 뒤 연락드리겠습니다.</p></div>
+                <div class="f-foot f-full"><button type="submit" class="f-btn">문의하기</button><p class="f-note">남겨 주신 연락처로 답변해 드립니다.</p><p class="f-ok" id="f-ok" tabindex="-1" role="status" hidden>문의가 접수되었습니다. 담당자가 확인한 뒤 연락드리겠습니다.<span class="f-ok-x" id="f-ok-x"></span></p></div>
       </form>
     </div>
   </section>
@@ -1213,24 +1217,25 @@ document.querySelectorAll('.snd-play').forEach(b=>b.addEventListener('click',()=
 </script>
 <script>
 (()=>{const f=document.getElementById('inq');if(!f)return;const err=document.getElementById('f-err'),btn=f.querySelector('.f-btn'),ok=document.getElementById('f-ok');const req=[['name','이름'],['tel','연락처'],['email','이메일'],['message','메시지']];
-const fin=document.getElementById('f-file'),fl=document.getElementById('f-list'),drop=document.getElementById('f-drop');let files=[];
-const EXT=fin?fin.accept.split(',').map(x=>x.slice(1)):[],MB=1048576;
-const sz=n=>n>=MB?(n/MB).toFixed(1)+'MB':n<1024?'1KB 미만':Math.round(n/1024)+'KB';
+const fin=document.getElementById('f-file'),fl=document.getElementById('f-list'),drop=document.getElementById('f-drop'),okx=document.getElementById('f-ok-x');let files=[],busy=false;
+const MB=1048576;let cfg={drive:false,maxFiles:5,maxFile:10*MB,maxTotal:20*MB,ext:fin?fin.accept.split(',').map(x=>x.slice(1)):[]};
+fetch('/api/contact/config').then(r=>r.ok?r.json():null).then(c=>{if(!c||!c.drive)return;cfg=c;fin.removeAttribute('accept');document.getElementById('f-file-h').innerHTML='제안서, 이미지, 영상 등 '+c.maxFiles+'개까지 올릴 수 있습니다. <span class="nw">용량 제한은 없습니다.</span>'}).catch(()=>{});
+const sz=n=>n>=1024*MB?(n/1024/MB).toFixed(1)+'GB':n>=MB?(n/MB).toFixed(1)+'MB':n<1024?'1KB 미만':Math.round(n/1024)+'KB';
 function draw(){fl.innerHTML='';files.forEach((x,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span'),c=document.createElement('button');a.className='fn';a.title=x.name;{const k=x.name.lastIndexOf('.'),p1=document.createElement('span'),p2=document.createElement('span');p1.className='fb';p2.className='fe';p1.textContent=k>0?x.name.slice(0,k):x.name;p2.textContent=k>0?x.name.slice(k):'';a.append(p1,p2)}b.className='fs';b.textContent=sz(x.size);c.type='button';c.setAttribute('aria-label',x.name+' 삭제');c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';c.addEventListener('click',()=>{files.splice(i,1);err.textContent='';draw();(fl.querySelectorAll('button')[Math.min(i,files.length-1)]||fin).focus()});li.append(a,b,c);fl.append(li)});fit()}
 function fit(){fl.querySelectorAll('.fn').forEach(a=>{const p1=a.firstChild,full=a.title.slice(0,a.title.length-a.lastChild.textContent.length);p1.textContent=full;if(p1.scrollWidth<=p1.clientWidth)return;const ch=Array.from(full);let lo=0,hi=ch.length;while(lo<hi){const m=(lo+hi+1)>>1;p1.textContent=ch.slice(0,m).join('')+'…';if(p1.scrollWidth<=p1.clientWidth)lo=m;else hi=m-1}p1.textContent=ch.slice(0,lo).join('')+'…'})}
 addEventListener('resize',()=>fl&&fl.children.length&&fit());
-function add(list){const bad=[];for(const x of list){const ext=(x.name.split('.').pop()||'').toLowerCase();
-  if(!x.name.includes('.')||!EXT.includes(ext)){bad.push(x.name+': 올릴 수 없는 형식입니다.');continue}
+function add(list){if(busy)return;const bad=[];for(const x of list){const nm=x.name.replace(/[.\s]+$/,''),ext=(nm.includes('.')?nm.split('.').pop():'').toLowerCase();
+  if(cfg.drive?cfg.block.includes(ext):(!x.name.includes('.')||!cfg.ext.includes(ext))){bad.push(x.name+': 올릴 수 없는 형식입니다.');continue}
   if(!x.size){bad.push(x.name+': 빈 파일이라 올리지 않았습니다.');continue}
-  if(x.size>10*MB){bad.push(x.name+': 10MB를 넘어 올리지 않았습니다.');continue}
-  if(files.length>=5){bad.push('파일은 5개까지 올릴 수 있습니다.');break}
-  if(files.reduce((t,y)=>t+y.size,0)+x.size>20*MB){bad.push(x.name+': 합계 20MB를 넘어 올리지 않았습니다.');continue}
+  if(!cfg.drive&&x.size>cfg.maxFile){bad.push(x.name+': 10MB를 넘어 올리지 않았습니다.');continue}
+  if(files.length>=cfg.maxFiles){bad.push('파일은 '+cfg.maxFiles+'개까지 올릴 수 있습니다.');break}
+  if(!cfg.drive&&files.reduce((t,y)=>t+y.size,0)+x.size>cfg.maxTotal){bad.push(x.name+': 합계 20MB를 넘어 올리지 않았습니다.');continue}
   if(files.some(y=>y.orig===x.name&&y.size===x.size))continue;
   let n=x.name,j=1;const has=m=>files.some(y=>y.name.toLowerCase()===m.toLowerCase());while(has(n))n=x.name.replace(/(\.[^.]+)$/,'_'+(j++)+'$1');
   const y=n===x.name?x:new File([x],n,{type:x.type});y.orig=x.name;files.push(y)}
   err.textContent=bad.join('\n');draw()}
 if(fin){fin.addEventListener('change',()=>{add([...fin.files]);fin.value=''});
-  ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+  ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();if(!busy)drop.classList.add('over')}));
   ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
   ['dragover','drop'].forEach(t=>addEventListener(t,e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()}));
   f.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();drop.classList.remove('over');add([...e.dataTransfer.files])}})}
@@ -1239,10 +1244,31 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(btn.disabled)return;
 if(need.length){err.textContent='필수 항목을 입력해 주세요: '+need.map(x=>x[1]).join(', ');f.querySelector('[name='+need[0][0]+']').focus();return}
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='이메일 주소를 확인해 주세요.';f.email.focus();return}
 err.textContent='';btn.disabled=true;const t0=btn.textContent;btn.textContent='보내는 중';const o={};d.forEach((v,k)=>{if(typeof v==='string')o[k]=v});
-try{o.files=await Promise.all(files.map(async x=>({name:x.name,data:await b64(x)})))}catch(x){err.textContent='파일을 읽지 못했습니다. 다시 선택해 주세요.';btn.disabled=false;btn.textContent=t0;return}
-try{const r=await fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)});const j=await r.json().catch(()=>({}));
-if(r.ok&&j.ok){f.reset();files=[];draw();ok.hidden=false;ok.focus()}else err.textContent=j.error||'접수 중 문제가 생겼습니다. music@nemoz.io로 메일 주세요.'}
-catch(x){err.textContent='접수 중 문제가 생겼습니다. music@nemoz.io로 메일 주세요.'}finally{btn.disabled=false;btn.textContent=t0}})})();
+const FAIL='접수 중 문제가 생겼습니다. music@nemoz.io로 메일 주세요.';
+const api=async(u,b)=>{const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok){const z=new Error(j.error||FAIL);z.api=1;throw z}return j};
+const lock=v=>{busy=v;if(fin)fin.disabled=v;drop&&drop.classList.toggle('busy',v);fl.querySelectorAll('button').forEach(b=>b.disabled=v)};
+const done=(failed)=>{f.reset();files=[];draw();okx.textContent=failed&&failed.length?['다음 파일은 올리지 못했습니다. music@nemoz.io로 보내 주세요.'].concat(failed.map(x=>'- '+x.name)).join('\n'):'';ok.hidden=false;ok.focus()};
+okx.textContent='';lock(true);
+try{
+  if(cfg.drive&&files.length){
+    const list=files.slice();o.files=list.map(x=>({name:x.name,size:x.size,type:x.type}));const j=await api('/api/contact',o);
+    if(!Array.isArray(j.uploads)){done();return}
+    const total=list.reduce((t,x)=>t+x.size,0)||1,sent=list.map(()=>0),rows=[...fl.querySelectorAll('.fs')],failed=[];
+    const st=(i,t,c)=>{if(rows[i]){rows[i].textContent=t;rows[i].className='fs st '+c}};
+    rows.forEach((r,i)=>st(i,'대기','st-wait'));
+    const show=()=>{btn.textContent='올리는 중 '+Math.floor(sent.reduce((a,b)=>a+b,0)/total*100)+'%'};show();
+    for(let i=0;i<list.length;i++){const x=list[i],u=j.uploads[i];
+      if(!u||!u.url){failed.push(x);sent[i]=x.size;st(i,'실패','st-no');show();continue}
+      await new Promise(res=>{const q=new XMLHttpRequest(),bad=()=>{failed.push(x);sent[i]=x.size;st(i,'실패','st-no');show();res()};q.open('PUT',u.url);st(i,'0%','');
+        q.upload.onprogress=e=>{sent[i]=e.loaded;st(i,Math.floor(e.loaded/x.size*100)+'%','');show()};
+        q.onload=()=>{if(q.status>=200&&q.status<300){sent[i]=x.size;st(i,'완료','st-ok');show();res()}else bad()};
+        q.onerror=bad;q.send(x)})}
+    btn.textContent='보내는 중';await api('/api/contact/done',{id:j.id});done(failed);
+  }else{
+    if(files.length)o.files=await Promise.all(files.map(async x=>({name:x.name,data:await b64(x)})));
+    await api('/api/contact',o);done()}
+}catch(x){err.textContent=x&&x.api?x.message:FAIL;fl.querySelectorAll('.fs').forEach((r,i)=>{if(files[i]){r.textContent=sz(files[i].size);r.className='fs'}})}
+finally{lock(false);btn.disabled=false;btn.textContent=t0}})})();
 
 (function(){const b=document.getElementById('langbtn'),p=document.getElementById('langpanel');if(!b)return;
 function set(o){p.hidden=!o;b.setAttribute('aria-expanded',o)}

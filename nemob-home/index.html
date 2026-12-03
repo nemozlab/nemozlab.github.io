@@ -841,7 +841,7 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 .lp{position:absolute;right:-6px;top:calc(100% + 15px);width:220px;padding:0 16px 8px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,.08);z-index:60}
 .lp[hidden]{display:none}
 .lp ul{list-style:none;margin:0;padding:0;border-top:0}
-.lp button{all:unset;box-sizing:border-box;display:flex;align-items:center;width:100%;min-height:44px;border-bottom:1px solid var(--line);color:var(--ink);font:500 14px/1.25 var(--f-body);cursor:pointer}
+.lp button{all:unset;box-sizing:border-box;display:flex;align-items:center;width:100%;min-height:44px;border-bottom:1px solid var(--line);color:var(--ink);font:500 var(--fs-sm)/1.25 var(--f-body);cursor:pointer}
 .lp li:last-child button{border-bottom:0}
 .lp button[aria-current="true"]{font-weight:700}
 .lp button[aria-current="true"]::after{content:"";width:5px;height:9px;margin:-3px 0 0 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -853,6 +853,12 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 /* skin front/back: trimmed source, M level body ~ same as steps/piece */
 #skin .skin-view figure:not(:first-child) img{aspect-ratio:740/728;width:100%;height:auto;object-fit:contain;object-position:50% 100%}
 @media (min-width:601px){#skin .skin-view figure:not(:first-child) img{display:block;max-width:280px;margin-inline:auto}}
+.lp{width:360px}
+.lp ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.lp li:nth-last-child(-n+2) button{border-bottom:0}
+.lp button[lang="ar"]{direction:ltr;unicode-bidi:plaintext}
+.lp-note{margin:0;padding:10px 0 4px;border-top:1px solid var(--line);font-size:var(--fs-sm);line-height:var(--lh-sm);color:#9aa3a3}
+@media (max-width:600px){.lp{width:auto}.lp ul{column-gap:16px}}
 </style>
 
 <header class="hd">
@@ -876,9 +882,20 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
         <div class="lp" id="langpanel" role="group" aria-label="언어 선택" hidden>
           <ul>
             <li><button type="button" lang="ko" aria-current="true">한국어</button></li>
-            <li><button type="button" lang="en" aria-disabled="true">English<small>준비 중</small></button></li>
-            <li><button type="button" lang="ja" aria-disabled="true">日本語<small>準備中</small></button></li>
+            <li><button type="button" lang="en" aria-disabled="true">English</button></li>
+            <li><button type="button" lang="ja" aria-disabled="true">日本語</button></li>
+            <li><button type="button" lang="zh-Hans" aria-disabled="true">中文(简体)</button></li>
+            <li><button type="button" lang="zh-Hant" aria-disabled="true">中文(繁體)</button></li>
+            <li><button type="button" lang="es" aria-disabled="true">Español</button></li>
+            <li><button type="button" lang="fr" aria-disabled="true">Français</button></li>
+            <li><button type="button" lang="pt" aria-disabled="true">Português</button></li>
+            <li><button type="button" lang="id" aria-disabled="true">Bahasa Indonesia</button></li>
+            <li><button type="button" lang="ms" aria-disabled="true">Bahasa Melayu</button></li>
+            <li><button type="button" lang="vi" aria-disabled="true">Tiếng Việt</button></li>
+            <li><button type="button" lang="th" aria-disabled="true">ไทย</button></li>
+            <li><button type="button" lang="ar" aria-disabled="true">العربية</button></li>
           </ul>
+          <p class="lp-note">다른 언어는 준비 중입니다</p>
         </div>
       </div>
     </div>

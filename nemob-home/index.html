@@ -340,10 +340,9 @@ img{height:auto}
 .film-bar .vid-ctl[aria-pressed="true"]{background:#fff}
 .film-bar .vid-ctl[aria-pressed="true"] svg{fill:var(--brand)}
 .hot{position:absolute;width:4.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:none;padding:0;cursor:pointer;z-index:2}
-.hot::after{content:"";position:absolute;inset:-6%;border-radius:50%;border:2px solid rgba(255,255,255,.95);opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}
-.hot:hover::after{opacity:.75;transform:scale(1)}
-.hot.press::after{animation:hotp .45s ease-out}
-@keyframes hotp{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+.hot canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;display:none;pointer-events:none}
+.hot.press canvas{display:block}
+.film-stage:not(.live) .hot{pointer-events:none}
 .film-stage .now{white-space:nowrap}
 @media (max-width:520px){.film-bar .mu{border-left:0;padding-left:0}}
 /* 360 */
@@ -819,7 +818,7 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 /* player size scale (12/3): L = showcase, M = step/detail. mobile L~200 M~140 body px */
 @media (max-width:600px){
  .steps li{display:grid;grid-template-columns:1fr;justify-items:stretch;text-align:left;row-gap:0}
- .steps li figure{grid-row:auto;width:100%;max-width:240px;justify-self:center}
+ .steps li figure{grid-row:auto;width:100%;justify-self:center}
  .steps li h3{margin-top:8px}
  .ctl-views{grid-template-columns:1fr 1fr;column-gap:var(--sp-item);row-gap:var(--sp-item);align-items:end}
  .ctl-top{grid-column:auto}
@@ -868,6 +867,32 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 .lp button[lang="hi"]{font-family:"Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari",sans-serif}
 .lp{padding-bottom:0}
 .lp button[lang]:not([aria-current]){font-weight:400}
+
+/* 실제 크기 비율(12/3): 플레이어 65x52, 신용카드 85.6x54, 피스 60x40 mm를 한 배율(--mm)로 */
+:root{--mm:3.6px}
+@media (max-width:600px){:root{--mm:2.4px}}
+#about .cmp{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--mm)*8);width:auto}
+#about .cmp-i img{width:calc(var(--mm)*66);max-width:none}
+#about .cmp-card{width:calc(var(--mm)*85.6)}
+@media (max-width:600px){#about .cmp{flex-direction:column;align-items:center;gap:20px}}
+#piece .pc-row{grid-template-columns:minmax(0,1fr) auto auto auto;justify-content:start;align-items:end}
+#piece .pc-row .pc-m img{width:calc(var(--mm)*85)}
+#piece .pc-row figure:not(.pc-m) img{width:calc(var(--mm)*60)}
+#piece .pc-row figure{justify-items:center}
+@media (max-width:900px){#piece .pc-row{grid-template-columns:auto auto;justify-content:center}#piece .pc-row .pc-txt{grid-column:1/-1}#piece .pc-row .pc-m{grid-column:1/-1;grid-row:auto;max-width:none;justify-self:center}}
+#skin .skin-view{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:var(--sp-item) calc(var(--mm)*12)}
+#skin .skin-view figure:first-child img{width:calc(var(--mm)*106);max-width:none;aspect-ratio:auto;height:auto;object-position:50% 50%}
+#skin .skin-view figure:not(:first-child) img{width:calc(var(--mm)*68);max-width:none;aspect-ratio:740/728;height:auto;margin:0}
+@media (max-width:600px){#skin .skin-view figure:first-child{flex-basis:100%;display:grid;justify-items:center}#skin .skin-view{gap:12px 20px}}
+#piece .piece-hero img{width:calc(var(--mm)*60);max-width:none}
+@media (max-width:600px){#piece .pc-row{grid-template-columns:repeat(2,calc(var(--mm)*60));justify-content:space-between}#piece .pc-row .pc-txt{grid-column:1/-1;min-width:0;justify-self:stretch}#piece .pc-row figure{justify-self:center}
+ .steps img{width:calc(var(--mm)*125);max-width:100%;margin-inline:auto}.steps figure{max-width:none!important}
+ .hero{padding-bottom:16px}}
+@media (min-width:901px){#piece .pc-row{align-items:end}#piece .pc-row figure{align-self:end}#piece .pc-row .pc-txt{align-self:center}}
+#skin .skin-view figure:first-child img{margin-top:calc(var(--mm)*-11)}
+@media (max-width:374px){:root{--mm:2.2px}}
+@media (max-width:600px){#about{--mm:1.8px}#about .cmp{flex-direction:row;align-items:flex-end;gap:calc(var(--mm)*6)}}
+@media (min-width:901px){.piece-top{grid-template-columns:auto auto;align-items:center;column-gap:calc(var(--mm)*24);justify-content:center}}
 </style>
 
 <header class="hd">
@@ -952,11 +977,11 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
     <div class="wrap">
       <div>
         <p class="eyebrow">About</p>
-        <h2 class="h2" style="margin-top:14px">모으고, 듣고,<br>곁에 두는 음악</h2>
-        <p class="lead" style="margin-top:18px">신용카드보다 작은 크기에 카세트테이프를 닮은 레트로한 디자인. 좋아하는 음악을 손에 쥐고 모으고, 넣어서 듣고, 곁에 둡니다.</p>
+        <h2 class="h2" style="margin-top:14px">모으고, 듣고,<br>선물하고, 곁에 두는 음악</h2>
+        <p class="lead" style="margin-top:18px">신용카드보다 작은 크기에 카세트테이프를 닮은 레트로한 디자인. 좋아하는 음악을 손에 쥐고 모으고, 넣어서 듣고, 선물하고, 곁에 둡니다.</p>
         <div class="feat">
-          <div><h3>투명 커버</h3><p>투명 커버 너머로 피스 디자인이 그대로 보여, 재생하지 않을 때는 책상 위에 진열하는 작은 오브제가 됩니다.</p></div>
-          <div><h3>스마트폰 없이 재생</h3><p>한 번 내려받은 음악은 스마트폰 없이도 들을 수 있습니다.</p></div>
+          <div><h3>투명 커버</h3><p>투명 커버 너머로 피스 디자인이 보여, 책상 위에 두면 작은 오브제가 됩니다.</p></div>
+          <div><h3>스마트폰 없이 재생</h3><p>한 번 내려받은 음악은 스마트폰이나 인터넷 연결 없이도 들을 수 있습니다.</p></div>
           <div><h3>앱과 함께 소장</h3><p>피스를 네모즈 앱에 등록하면 스마트폰에서도 같은 음악을 즐길 수 있습니다.</p></div>
           <div><h3>바꿔 끼우는 스킨</h3><p>교체형 스킨으로 외관을 바꾸고, 키링처럼 가방에 걸어 다닐 수 있습니다.</p></div>
         </div>
@@ -981,7 +1006,7 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
       <ol class="steps">
         <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step1.webp" alt="투명 커버를 연 모습"></figure><h3>커버 열기</h3><p>앞면의 투명 커버를 엽니다.</p></li>
         <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step2.webp" alt="피스를 넣는 모습"></figure><h3>피스 넣기</h3><p>커버 안쪽 자리에 피스를 넣습니다.</p></li>
-        <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step3.webp" alt="커버를 닫은 모습"></figure><h3>커버 닫기</h3><p>커버를 닫으면 피스에 연결된 음악이 자동으로 재생됩니다.</p></li>
+        <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step3.webp" alt="커버를 닫은 모습"></figure><h3>커버 닫기</h3><p>커버를 닫으면 음악이 바로 재생됩니다.</p></li>
       </ol>
       <div class="offline">
         <div><strong>1회</strong><span>처음 한 번만 Wi-Fi로 내려받기</span></div>
@@ -1009,21 +1034,21 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
           <figure><img width="700" height="466" loading="lazy" decoding="async" src="img/pb_album.webp" alt="용용 앨범 피스 뒷면"><figcaption>뒷면</figcaption></figure>
         </div>
         <div class="pc-row">
-          <div class="pc-txt"><h3>아트 피스</h3><p>애니메이션·게임·캐릭터 작가와 함께 만드는 피스입니다.</p></div>
+          <div class="pc-txt"><h3>아트 피스</h3><p>캐릭터 작가와 함께 만드는 피스입니다.</p></div>
           <figure class="pc-m"><img width="600" height="681" loading="lazy" decoding="async" src="img/pm_art.webp" alt="이상한 나라의 앨리스 아트 피스 장착 모습"><figcaption>장착 모습</figcaption></figure>
           <figure><img width="700" height="466" loading="lazy" decoding="async" src="img/pf_art.webp" alt="이상한 나라의 앨리스 아트 피스 앞면"><figcaption>앞면</figcaption></figure>
           <figure><img width="700" height="466" loading="lazy" decoding="async" src="img/pb_art.webp" alt="이상한 나라의 앨리스 아트 피스 뒷면"><figcaption>뒷면</figcaption></figure>
         </div>
         <div class="pc-row">
-          <div class="pc-txt"><h3>공피스</h3><p>콘텐츠가 담기지 않은 공(空)피스에 원하는 오디오를 직접 담아 나만의 피스를 만듭니다.</p></div>
+          <div class="pc-txt"><h3>공피스</h3><p>원하는 오디오를 직접 담아 나만의 피스를 만듭니다.</p></div>
           <figure class="pc-m"><img width="600" height="681" loading="lazy" decoding="async" src="img/pm_blank.webp" alt="어린 왕자 공피스 장착 모습"><figcaption>장착 모습</figcaption></figure>
           <figure><img width="700" height="466" loading="lazy" decoding="async" src="img/pf_blank.webp" alt="어린 왕자 공피스 앞면"><figcaption>앞면</figcaption></figure>
           <figure><img width="700" height="466" loading="lazy" decoding="async" src="img/pb_blank.webp" alt="어린 왕자 공피스 뒷면"><figcaption>뒷면</figcaption></figure>
         </div>
       </div>
       <div class="modes">
-        <div class="mode"><p class="tag">Album</p><h3>피스 한 장에 앨범 한 장</h3><p>앨범의 수록곡을 모두 담았습니다. 이전·다음 버튼으로 곡을 바꿉니다.</p></div>
-        <div class="mode"><p class="tag">Series</p><h3>피스 한 장에 한 곡</h3><p>하나의 주제로 엮은 음악을 피스 한 장에 한 곡씩 담습니다.</p></div>
+        <div class="mode"><p class="tag">Album</p><h3>피스 한 장에 앨범 한 장</h3><p>앨범 수록곡을 모두 담아 버튼으로 넘겨 듣습니다.</p></div>
+        <div class="mode"><p class="tag">Series</p><h3>피스 한 장에 한 곡</h3><p>하나의 주제로 엮은 음악을 피스마다 한 곡씩 담습니다.</p></div>
       </div>
     </div>
   </section>
@@ -1095,7 +1120,7 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
         <div><dt><span class="cn">2</span>재생·일시정지</dt><dd>짧게 눌러 재생하거나 멈춥니다. 3초간 길게 누르면 랜덤 재생이 켜지거나 꺼집니다.</dd></div>
         <div><dt><span class="cn">3</span>다음</dt><dd>다음 곡으로 이동합니다.</dd></div>
         <div class="led-row"><dt><span class="cn">4</span>상태 LED</dt><dd><details class="led-acc"><summary>색과 깜빡임으로 상태를 알려 줍니다.</summary><ul class="led-list"><li><i class="led green f4" aria-hidden="true"></i><b>초록 빠르게 4번 깜빡임</b><span>전원 켜짐</span></li><li><i class="led red f4" aria-hidden="true"></i><b>빨강 빠르게 4번 깜빡임</b><span>전원 꺼짐</span></li><li><i class="led red f" aria-hidden="true"></i><b>빨강 빠르게 깜빡임</b><span>배터리 15% 이하</span></li><li><i class="led blue s" aria-hidden="true"></i><b>파랑 천천히 깜빡임</b><span>앱 연결 또는 Wi-Fi 설정 중</span></li><li><i class="led yellow s" aria-hidden="true"></i><b>노랑 깜빡임</b><span>Wi-Fi 미연결</span></li><li><i class="led white s" aria-hidden="true"></i><b>흰색 깜빡임</b><span>오디오 내려받는 중</span></li><li><i class="led orange " aria-hidden="true"></i><b>주황 켜짐</b><span>USB-C 충전 중</span></li><li><i class="led green " aria-hidden="true"></i><b>초록 켜짐</b><span>충전 완료</span></li></ul><p class="led-note">상태가 겹치면 배터리 부족, 앱 연결·Wi-Fi 설정, Wi-Fi 미연결, 오디오 내려받기 순으로 먼저 표시됩니다.</p></details></dd></div>
-        <div><dt><span class="cn">5</span>볼륨 휠</dt><dd>휠을 돌려 음량을 조절합니다. 가장 작게 돌리면 무음입니다.</dd></div>
+        <div><dt><span class="cn">5</span>볼륨 휠</dt><dd>휠을 돌려 음량을 조절합니다.</dd></div>
         <div><dt><span class="cn">6</span>USB-C 포트</dt><dd>충전 케이블을 연결합니다.</dd></div>
         <div><dt><span class="cn">7</span>전원 버튼</dt><dd>플레이어를 켜고 끌 때 사용합니다.</dd></div>
       </dl>
@@ -1134,7 +1159,7 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
       <ul class="snd-list">
         <li><div class="snd-t"><b>부팅음</b><span>전원을 켤 때 올라가는 차임이 울립니다.</span></div><button type="button" class="snd-play" data-snd="up" aria-label="부팅음 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></li>
         <li><div class="snd-t"><b>종료음</b><span>전원을 끌 때 내려가는 차임이 울립니다.</span></div><button type="button" class="snd-play" data-snd="down" aria-label="종료음 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></li>
-        <li><div class="snd-t"><b>내려받기 안내</b><q>다운로드 중입니다. 다운로드가 끝나면 음악이 재생됩니다.</q><span>피스를 넣고 3초 안에 재생이 시작되지 않을 때 나옵니다.</span></div><button type="button" class="snd-play" data-say="다운로드 중입니다. 다운로드가 끝나면 음악이 재생됩니다." aria-label="내려받기 안내 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></li>
+        <li><div class="snd-t"><b>내려받기 안내</b><q>다운로드 중입니다. 다운로드가 끝나면 음악이 재생됩니다.</q><span>피스를 넣고 3초 안에 재생되지 않을 때 나옵니다.</span></div><button type="button" class="snd-play" data-say="다운로드 중입니다. 다운로드가 끝나면 음악이 재생됩니다." aria-label="내려받기 안내 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></li>
       </ul>
       <p class="snd-note">랜덤 재생을 켜거나 끌 때도 바뀐 상태를 음성으로 알려 줍니다. 미리 듣기는 한국어로 들려 드립니다.</p>
     </div>
@@ -1264,31 +1289,40 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 
 <script>
 const film=document.getElementById('film'),now=document.getElementById('now'),nowTxt=document.getElementById('now-txt'),vc=document.getElementById('vid-ctl'),vi=document.getElementById('vid-ico');
-const fsteps=[...document.querySelectorAll('#film-steps li')];
+const stage=document.querySelector('.film-stage');const fsteps=[...document.querySelectorAll('#film-steps li')];
 const TR=[['용용 · 새벽 끝의 소나타 remix','img/yy1.mp3'],['용용 · 소녀의 파노라마','img/yy2.mp3'],['용용 · 월요병','img/yy3.mp3'],['용용 · 오렌지 태양을 삼킨 천사','img/yy4.mp3'],['용용 · 밤비 : Rainy night','img/yy5.mp3']];
 const au=new Audio();au.loop=false;au.addEventListener('ended',()=>{if(musicOn){load(ti+1);au.play().catch(()=>{});syncUi()}});au.preload='none';let ti=0,musicOn=false,cycles=0,lastT=0;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function rest(){film.pause();film.currentTime=5;}
+function rest(){film.pause();film.currentTime=2.8;}
 function filmTick(){const t=film.currentTime;
   if(t<lastT-1){cycles++;if(!musicOn&&cycles>=3){rest();}}lastT=t;
-  if(musicOn&&t>=3.85&&au.paused)au.play().catch(()=>{});
-  if(musicOn&&t>=4.6&&t<7.25&&!film.paused)film.pause();
-  const k=t<2.75?0:t<3.85?1:t<7.25?2:-1;
+  if(musicOn&&t>=1.65&&t<5.05&&au.paused)au.play().catch(()=>{});
+  if(musicOn&&t>=2.4&&t<5.05&&!film.paused)film.pause();
+  const k=t<0.55?0:t<1.65?1:t<5.05?2:-1;
+  stage.classList.toggle('live',t>=1.65&&t<5.05);
   fsteps.forEach((li,i)=>li.classList.toggle('on',i===k));
-  now.classList.toggle('on',musicOn&&t>=3.85&&t<7.25);
+  now.classList.toggle('on',musicOn&&t>=1.65&&t<5.05);
   if(!film.paused)requestAnimationFrame(filmTick)}
 film.addEventListener('play',()=>requestAnimationFrame(filmTick));film.addEventListener('seeked',filmTick);film.addEventListener('pause',filmTick);
+if(!film.paused)requestAnimationFrame(filmTick);else filmTick();
 function syncUi(){vc.setAttribute('aria-pressed',musicOn);vc.setAttribute('aria-label',musicOn?'음악 일시정지':'음악 재생');vi.setAttribute('d',musicOn?'M6 5h4v14H6zM14 5h4v14h-4z':'M8 5v14l11-7z');nowTxt.textContent=musicOn?'재생 중 · '+TR[ti][0]:'재생 중'}
 function load(i){ti=(i+TR.length)%TR.length;au.src=TR[ti][1];}
 function start(){musicOn=true;cycles=0;if(!au.src)load(ti);
   au.play().catch(()=>{});const t=film.currentTime;
-  if(t<3.85){au.pause();if(RM){film.currentTime=5;}else film.play();}
-  else if(t>=7.25){au.pause();if(RM)film.currentTime=5;else{film.currentTime=2.95;film.play();}}
+  if(t<1.65){au.pause();if(RM){film.currentTime=2.8;}else film.play();}
+  else if(t>=5.05){au.pause();if(RM)film.currentTime=2.8;else film.play();}
   syncUi();filmTick()}
 function stop(){musicOn=false;au.pause();cycles=0;if(!RM)film.play();syncUi();filmTick()}
 function act(a){if(a==='toggle'){musicOn?stop():start();return}
-  load(ti+(a==='next'?1:-1));if(musicOn){const t=film.currentTime;if(t>=3.85)au.play().catch(()=>{});syncUi()}else start()}
-document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{act(b.dataset.act);if(b.classList.contains('hot')){b.classList.remove('press');void b.offsetWidth;b.classList.add('press')}}));
+  load(ti+(a==='next'?1:-1));if(musicOn){const t=film.currentTime;if(t>=1.65&&t<5.05)au.play().catch(()=>{});syncUi()}else start()}
+function pressHot(h){const r=h.getBoundingClientRect(),v=film.getBoundingClientRect();if(!film.videoWidth||!r.width)return;
+  let c=h.querySelector('canvas');if(!c){c=document.createElement('canvas');h.appendChild(c)}
+  const d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),hh=Math.round(r.height*d);c.width=w;c.height=hh;const x=c.getContext('2d');
+  const k=film.videoWidth/v.width,sx=(r.left-v.left)*k,sy=(r.top-v.top)*k,sw=r.width*k,sh=r.height*k;
+  try{x.drawImage(film,sx,sy,sw,sh,0,0,w,hh);x.save();x.beginPath();x.ellipse(w/2,hh*.45,w*.30,hh*.17,-.15,0,7);x.clip();
+    x.drawImage(film,sx,sy-sh*.035,sw,sh,0,0,w,hh);x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,w,hh);x.restore();x.beginPath();x.ellipse(w/2,hh*.45,w*.30,hh*.17,-.15,Math.PI*1.05,Math.PI*1.95);x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=d;x.stroke()}catch(e){return}
+  h.classList.add('press');clearTimeout(h._t);h._t=setTimeout(()=>h.classList.remove('press'),220)}
+document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{act(b.dataset.act);const h=document.querySelector('.hot[data-act="'+b.dataset.act+'"]');if(h&&stage.classList.contains('live'))pressHot(h)}));
 if(RM){film.removeAttribute('autoplay');rest()}syncUi();
 /* 360 */
 (function(){const v=document.getElementById('spin'),cv=document.getElementById('spin-c'),ld=document.getElementById('spin-load');let started=false;
@@ -1299,10 +1333,10 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
     const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;
     const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(28,16/10,1,2000);cam.up.set(0,0,1);
     sc.add(new THREE.HemisphereLight(0xffffff,0x9bafbc,.62));const k=new THREE.DirectionalLight(0xffffff,.49);k.position.set(-75,-80,135);const rl=new THREE.DirectionalLight(0xffffff,.34);rl.position.set(65,110,100);sc.add(k,rl);
-    const ctr=new THREE.Vector3(-0.31,12.26,0.64);const HOME=[0.62,0.32,150];const hd=()=>{const a=v.clientWidth/Math.max(1,v.clientHeight);return 150*Math.max(1,1.35/a)};
+    const ctr=new THREE.Vector3(-0.31,12.26,0.64);const HOME=[0.62,0.32,150];const hd=()=>{const a=v.clientWidth/Math.max(1,v.clientHeight);return (document.body.classList.contains('spin-fs')?240:150)*Math.max(1,1.35/a)};
     function place(y,p,d){cam.position.set(ctr.x+d*Math.cos(p)*Math.sin(y),ctr.y-d*Math.cos(p)*Math.cos(y),ctr.z+d*Math.sin(p));cam.lookAt(ctr)}
     HOME[2]=hd();place(...HOME);
-    const oc=new THREE.OrbitControls(cam,cv);oc.target.copy(ctr);oc.enableDamping=true;oc.dampingFactor=.08;oc.enablePan=false;oc.minDistance=85;oc.maxDistance=320;oc.minPolarAngle=.35;oc.maxPolarAngle=2.2;oc.rotateSpeed=.8;oc.zoomSpeed=.8;oc.autoRotate=!RM;oc.autoRotateSpeed=1.2;oc.enableZoom=false;oc.update();
+    const oc=new THREE.OrbitControls(cam,cv);oc.target.copy(ctr);oc.enableDamping=true;oc.dampingFactor=.08;oc.enablePan=false;oc.minDistance=85;oc.maxDistance=480;oc.minPolarAngle=.35;oc.maxPolarAngle=2.2;oc.rotateSpeed=.8;oc.zoomSpeed=.8;oc.autoRotate=!RM;oc.autoRotateSpeed=1.2;oc.enableZoom=false;oc.update();
     if(oc.listenToKeyEvents)oc.listenToKeyEvents(cv);const coarse=matchMedia('(pointer:coarse)').matches;
     if(coarse){oc.enableZoom=true;cv.style.touchAction='none'}
     const stopAuto=()=>{oc.autoRotate=false};
@@ -1314,7 +1348,7 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
     let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop()}).observe(v);
     let raf=0;function loop(){cancelAnimationFrame(raf);if(!vis)return;oc.update();r.render(sc,cam);raf=requestAnimationFrame(loop)}
     function zoom(f){stopAuto();const d=cam.position.clone().sub(ctr);const n=THREE.MathUtils.clamp(d.length()*f,oc.minDistance,oc.maxDistance);cam.position.copy(ctr).add(d.setLength(n))}
-    document.querySelectorAll('.spin-tools [data-z]').forEach(b=>b.addEventListener('click',()=>{const z=b.dataset.z;if(z==='in')zoom(.8);else if(z==='out')zoom(1.25);else if(z==='fs')fs(true);else goHome()}));
+    document.querySelectorAll('.spin-tools [data-z]').forEach(b=>b.addEventListener('click',()=>{const z=b.dataset.z;if(z==='in')zoom(.7);else if(z==='out')zoom(1.43);else if(z==='fs')fs(true);else goHome()}));
     function fs(on){document.body.classList.toggle('spin-fs',on);requestAnimationFrame(()=>{size();goHome()});(on?v.querySelector('.spin-x'):document.querySelector('.z-fs')).focus()}
     v.querySelector('.spin-x').addEventListener('click',()=>fs(false));addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('spin-fs'))fs(false)});
     function goHome(){stopAuto();const v0=cam.position.clone().sub(ctr),d0=v0.length(),y0=Math.atan2(v0.x,-v0.y),p0=Math.asin(v0.z/d0);let dy=HOME[0]-y0;dy=Math.atan2(Math.sin(dy),Math.cos(dy));const t0=performance.now(),D=RM?1:650;(function step(n){const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);place(y0+dy*e,p0+(HOME[1]-p0)*e,d0+(HOME[2]-d0)*e);if(k<1)requestAnimationFrame(step)})(t0)}

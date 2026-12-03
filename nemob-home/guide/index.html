@@ -1322,6 +1322,11 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
       const fm=mkF(),bm=mkF();
       const body=new THREE.Mesh(bodyG,bodyM),front=new THREE.Mesh(faceG(),fm),back=new THREE.Mesh(faceG(),bm);
       front.position.z=PT/2+.01;back.position.z=-PT/2-.01;back.rotation.y=Math.PI;holder.add(body,front,back);
+      /* 슬롯 안쪽 판: 막힌 판에 스티커가 붙은 모습(피스가 없을 때 보임) */
+      const stkM=new THREE.MeshBasicMaterial({color:0xe4eaea,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),stk=new THREE.Mesh(faceG(),stkM);
+      {const c=document.createElement('canvas');c.width=1200;c.height=800;const x=c.getContext('2d');x.fillStyle='#d3dddd';x.fillRect(0,0,1200,800);x.strokeStyle='rgba(2,198,204,.55)';x.lineWidth=6;x.strokeRect(36,36,1128,728);
+        const lg=new Image();lg.onload=()=>{const w=560,h=w*lg.naturalHeight/lg.naturalWidth;x.drawImage(lg,(1200-w)/2,300-h/2,w,h);x.fillStyle='#3d4a4a';x.font='700 54px Pretendard,sans-serif';x.textAlign='center';x.fillText('NFC MUSIC PLAYER',600,520);x.fillStyle='#02c6cc';x.fillRect(520,580,160,8);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;stkM.map=t;stkM.color.set(0xffffff);stkM.needsUpdate=true};lg.src='img/logo.png'}
+      const STKZ=window.__stkz!==undefined?window.__stkz:-PT/2-.3;stk.position.z=STKZ;holder.add(stk);root.parent.attach(stk);
       const TL=new THREE.TextureLoader(),texC={};
       function tex(url){return texC[url]||(texC[url]=new Promise(ok=>TL.load(url,t=>{t.encoding=eg;t.anisotropy=r.capabilities.getMaxAnisotropy();ok(t)},undefined,()=>ok(null))))}
       function edgeColor(t){try{const im=t.image,c=document.createElement('canvas');c.width=60;c.height=40;const x=c.getContext('2d');x.drawImage(im,0,0,60,40);const d=x.getImageData(0,0,60,40).data;let R=0,G=0,B=0,n=0;for(let i=0;i<60;i++)for(let j=0;j<40;j++){if(i>3&&i<56&&j>3&&j<36)continue;const k=(j*60+i)*4;if(d[k+3]<200)continue;R+=d[k];G+=d[k+1];B+=d[k+2];n++}if(!n)return null;const q=.88;return new THREE.Color(R/n/255*q,G/n/255*q,B/n/255*q)}catch(e){return null}}

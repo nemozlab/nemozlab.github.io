@@ -1278,14 +1278,9 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
       au.addEventListener('ended',()=>{load(ti+1);startMusic()});
       cb.addEventListener('click',()=>{if(open){setCover(0,()=>{if(showPiece)startMusic()})}else{stopMusic();setCover(1)}});
       pb.addEventListener('click',()=>{showPiece=!showPiece;pc.forEach(m=>m.visible=showPiece);pb.setAttribute('aria-pressed',showPiece);if(!showPiece)stopMusic()});
-      let busy=false,want='';const wait=ms=>new Promise(r=>setTimeout(r,ms));
-      async function choose(k){want=k;if(busy)return;busy=true;let mine=false;try{if(!showPiece)pb.click();
-        while(want&&want!==curP){const t=want;if(!await tex('img/ex/'+t+'_f.webp')){if(want===t)want='';continue}
-          if(!open){stopMusic();mine=true;await new Promise(r=>setCover(1,r))}
-          await applyPiece(t)}
-        if(mine){await wait(RM?0:300);if(want===curP||!want)await new Promise(r=>setCover(0,r))}
-      }finally{busy=false}}
-      pcBtns.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p===curP&&showPiece&&!busy)return;choose(b.dataset.p)}));
+      let want='';
+      async function choose(k){want=k;if(!showPiece)pb.click();const ok=await tex('img/ex/'+k+'_f.webp');if(!ok||want!==k)return;await applyPiece(k)}
+      pcBtns.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p===curP&&showPiece)return;choose(b.dataset.p)}));
       (async()=>{await tex('img/ex/alice_album_f.webp');if(!curP)await applyPiece('alice_album')})();
       function wantPlay(){if(!showPiece)pb.click();if(open){cb.click();return}startMusic()}
       play.addEventListener('click',()=>playing?stopMusic():wantPlay());

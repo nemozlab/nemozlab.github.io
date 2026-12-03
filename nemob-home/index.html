@@ -496,6 +496,37 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
 .faq details p{margin:0 0 18px;font-size:16px;line-height:28px;color:#737373}
 @media (max-width:900px){.pc-row{grid-template-columns:1fr 1fr}.pc-txt{grid-column:1/-1}.pc-row .pc-m{grid-row:span 2}.ctl-list{grid-template-columns:1fr}.faq-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.pc-row{grid-template-columns:1fr 1fr;gap:16px}.pc-row .pc-m{grid-column:1/-1;grid-row:auto;max-width:220px;justify-self:center}.ctl-views{grid-template-columns:1fr 1fr;gap:20px}.ctl-top{grid-column:1/-1}.ctl-list>div{grid-template-columns:130px 1fr}}
+
+/* size compare + mobile hero (12/3) */
+.size-cmp{width:100%}
+.cmp{display:grid;grid-template-columns:66fr 85.6fr;column-gap:7%;align-items:end;width:min(100%,520px)}
+.cmp-i{display:grid;gap:14px;justify-items:center}
+.cmp-i img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.10))}
+.cmp-card{position:relative;width:100%;aspect-ratio:85.6/54;border-radius:3.7%/5.9%;background:linear-gradient(135deg,#5b6873,#36414a);box-shadow:0 10px 16px rgba(0,0,0,.12)}
+.cmp-card i{position:absolute;left:10%;top:32%;width:15%;aspect-ratio:1.3;border-radius:12%;background:linear-gradient(135deg,#e7d39a,#bfa35e)}
+.cmp-card em{position:absolute;left:10%;height:5%;border-radius:2px;background:rgba(255,255,255,.35)}
+.cmp-card em:nth-of-type(1){top:70%;width:52%}.cmp-card em:nth-of-type(2){top:80%;width:30%}
+.cmp-i span{display:grid;justify-items:center;font-size:14px;line-height:20px;color:#737373;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp-i span b{font-weight:600;color:#262626}
+@media (max-width:600px){
+ .hero{padding-block:18px 12px}
+ .hero .wrap{gap:4px}
+ .hero .eyebrow{font-size:14px;line-height:18px}
+ .hero h1{font-size:25px;line-height:1.3;margin-top:6px}
+ .hero .lead{font-size:14px;line-height:22px;margin-top:10px}
+ .hero-meta{margin-top:14px;padding-top:12px;gap:4px 10px}
+ .hero-meta strong{font-size:15px;line-height:20px}
+ .hero-meta span{font-size:12px;line-height:18px;white-space:nowrap}
+ .br-d{display:none}
+ .film-stage{margin:0 -20px;aspect-ratio:1.349;overflow:hidden}
+ .film-stage video{position:absolute;width:172.4%;max-width:none;height:auto;left:-27.6%;top:-39.5%}
+ .hero-film{position:relative}
+ .film-stage .now{bottom:auto;top:4%}
+ .film-bar{margin-top:0;gap:10px}
+ .film-bar .film-steps{display:none}
+ .film-bar .vid-ctl{width:40px;height:40px}
+ .film-bar{margin-top:2px}
+}
 </style>
 
 <header class="hd">
@@ -526,7 +557,7 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
     <div class="wrap">
       <div class="hero-txt">
         <p class="eyebrow">Collectible Music Player</p>
-        <h1>피스를 넣고,<br>커버를 닫으면<br>음악이 흐릅니다</h1>
+        <h1>피스를 넣고,<br class="br-d"> 커버를 닫으면<br>음악이 흐릅니다</h1>
         <p class="lead">NEMOB(네모비)는 음악을 담은 카드 '피스'를 넣어 듣는 콜렉터블 뮤직 플레이어입니다.</p>
         <div class="hero-meta">
           <div><strong>65 × 52 mm</strong><span>본체 크기</span></div>
@@ -567,9 +598,12 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
           <div><h3>바꿔 끼우는 스킨</h3><p>교체형 스킨으로 외관을 바꾸고, 키링 고리로 가방에 걸 수 있습니다.</p></div>
         </div>
       </div>
-      <figure class="about-fig">
-        <img width="1000" height="873" loading="lazy" decoding="async" src="img/p_album_m.webp" alt="앨범 피스를 넣은 NEMOB">
-        <figcaption>65 × 52 × 22 mm · 손바닥에 들어오는 크기</figcaption>
+      <figure class="about-fig size-cmp">
+        <div class="cmp" role="img" aria-label="NEMOB 앞면(65 × 52 mm)과 신용카드(85.6 × 54 mm)를 같은 비율로 나란히 놓은 그림">
+          <div class="cmp-i"><img width="443" height="358" loading="lazy" decoding="async" src="img/size_front.webp" alt=""><span><b>NEMOB</b>65 × 52 mm</span></div>
+          <div class="cmp-i"><div class="cmp-card" aria-hidden="true"><i></i><em></em><em></em></div><span><b>신용카드</b>85.6 × 54 mm</span></div>
+        </div>
+        <figcaption>65 × 52 × 22 mm · 신용카드보다 작은 손바닥 크기</figcaption>
       </figure>
     </div>
   </section>

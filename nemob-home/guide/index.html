@@ -1013,7 +1013,7 @@ body{min-height:100vh;display:flex;flex-direction:column}main{flex:1 0 auto}
 .sp-btn:hover{border-color:rgba(38,38,38,.32)}
 .sp-btn svg{width:20px;height:20px;fill:none;stroke:#262626;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sp-btn svg .f{fill:#262626;stroke:none}
-.sp-auto{padding:0 10px;letter-spacing:.02em}
+.sp-auto{padding:0 10px;letter-spacing:.02em}.sp-auto .i-play{display:none}.sp-auto[aria-pressed="false"] .i-play{display:block}.sp-auto[aria-pressed="false"] .i-pause{display:none}
 .sp-auto[aria-pressed="true"],.sp-txt[aria-pressed="true"]{border-color:#02c6cc;color:#02c6cc;background:#f0fbfb}
 .sp-txt{padding:0 16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .sp-txt b{font-weight:700}
@@ -1311,7 +1311,7 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
     v.querySelector('.spin-x').addEventListener('click',()=>fs(false));cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k)return;e.preventDefault();stopAuto();const o=cam.position.clone().sub(ctr),q=new THREE.Spherical().setFromVector3(o);q.theta+=k[0]*Math.PI/12;q.phi=THREE.MathUtils.clamp(q.phi+k[1]*Math.PI/18,oc.minPolarAngle,oc.maxPolarAngle);o.setFromSpherical(q);cam.position.copy(ctr).add(o);oc.update()});addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('spin-fs'))fs(false)});
     function goHome(){stopAuto();const v0=cam.position.clone().sub(ctr),d0=v0.length(),y0=Math.atan2(v0.x,-v0.y),p0=Math.asin(v0.z/d0);let dy=HOME[0]-y0;dy=Math.atan2(Math.sin(dy),Math.cos(dy));const t0=performance.now(),D=RM?1:650;(function step(n){const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);place(y0+dy*e,p0+(HOME[1]-p0)*e,d0+(HOME[2]-d0)*e);if(k<1)requestAnimationFrame(step)})(t0)}
     function flyTo(Y,P,D){stopAuto();syncAuto();const v0=cam.position.clone().sub(ctr),d0=v0.length(),y0=Math.atan2(v0.x,-v0.y),p0=Math.asin(v0.z/d0);let dy=Y-y0;dy=Math.atan2(Math.sin(dy),Math.cos(dy));const t0=performance.now(),Dur=RM?1:700;(function step(n){const k=Math.min(1,(n-t0)/Dur),e=1-Math.pow(1-k,3);place(y0+dy*e,p0+(P-p0)*e,d0+(D-d0)*e);if(k<1)requestAnimationFrame(step)})(t0)}
-    const autoB=document.getElementById('sp-auto');function syncAuto(){if(autoB)autoB.setAttribute('aria-pressed',oc.autoRotate)}
+    const autoB=document.getElementById('sp-auto');function syncAuto(){if(autoB){const on=!!oc.autoRotate;autoB.setAttribute('aria-pressed',on);autoB.title=on?'Pause rotation':'Start rotation';autoB.setAttribute('aria-label',on?'자동 회전 멈춤':'자동 회전 시작')}}
     function markView(k){document.querySelectorAll('.spin-views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k))}
     function extras(root){window.__root=root;
       /* 본체 로고 띠: 고해상도로 다시 그려 확대해도 선명하게 */
@@ -1344,9 +1344,7 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
       const body=new THREE.Mesh(bodyG,bodyM),front=new THREE.Mesh(faceG(),fm),back=new THREE.Mesh(faceG(),bm);
       front.position.z=PT/2+.01;back.position.z=-PT/2-.01;back.rotation.y=Math.PI;holder.add(body,front,back);
       /* 슬롯 안쪽 판: 막힌 판에 스티커가 붙은 모습(피스가 없을 때 보임) */
-      const stkM=new THREE.MeshBasicMaterial({color:0xe4eaea,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),stk=new THREE.Mesh(faceG(),stkM);
-      {const c=document.createElement('canvas');c.width=1200;c.height=800;const x=c.getContext('2d');x.fillStyle='#d3dddd';x.fillRect(0,0,1200,800);x.strokeStyle='rgba(2,198,204,.55)';x.lineWidth=6;x.strokeRect(36,36,1128,728);
-        const lg=new Image();lg.onload=()=>{const w=560,h=w*lg.naturalHeight/lg.naturalWidth;x.drawImage(lg,(1200-w)/2,300-h/2,w,h);x.fillStyle='#3d4a4a';x.font='700 54px Pretendard,sans-serif';x.textAlign='center';x.fillText('NFC MUSIC PLAYER',600,520);x.fillStyle='#02c6cc';x.fillRect(520,580,160,8);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;stkM.map=t;stkM.color.set(0xffffff);stkM.needsUpdate=true};lg.src='img/logo.png'}
+      const stkM=new THREE.MeshBasicMaterial({color:0xf3f5f6,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),stk=new THREE.Mesh(faceG(),stkM);
       const STKZ=window.__stkz!==undefined?window.__stkz:-PT/2-.3;stk.position.z=STKZ;holder.add(stk);root.parent.attach(stk);
       const TL=new THREE.TextureLoader(),texC={};
       function tex(url){return texC[url]||(texC[url]=new Promise(ok=>TL.load(url,t=>{t.encoding=eg;t.anisotropy=r.capabilities.getMaxAnisotropy();ok(t)},undefined,()=>ok(null))))}
@@ -1355,13 +1353,13 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
       async function applyPiece(k){const [tf,tb]=await Promise.all([tex('img/ex/'+k+'_f.webp'),tex('img/ex/'+k+'_b.webp')]);if(!tf)return false;fm.map=tf;fm.needsUpdate=true;if(tb){bm.map=tb;bm.needsUpdate=true}const ec=edgeColor(tf);if(ec)bodyM.color.copy(THREE.sRGBEncoding===r.outputEncoding?ec.convertSRGBToLinear():ec);curP=k;pcBtns.forEach(b=>{const on=showPiece&&b.dataset.p===k;b.setAttribute('aria-pressed',on);if(on){const row=b.parentElement;if(row.scrollWidth>row.clientWidth)row.scrollTo({left:b.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:RM?'auto':'smooth'})}});return true}
       window.__applyPiece=applyPiece;
       let open=0,anim=0,showPiece=true;
-            const covO=document.getElementById('sp-copen'),covC=document.getElementById('sp-cclose'),ej=document.getElementById('sp-eject');
+            const covO=document.getElementById('sp-copen'),covC=document.getElementById('sp-cclose'),ej=document.getElementById('sp-eject'),ins=document.getElementById('sp-insert');
       const dis=(b,d)=>{if(b)b.setAttribute('aria-disabled',d?'true':'false')};
-      function setCover(to,done){cancelAnimationFrame(anim);const a0=piv.rotation.x,a1=to?35*Math.PI/180:0,t0=performance.now(),Dur=RM?1:600;(function st(n){const k=Math.min(1,(n-t0)/Dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;piv.rotation.x=a0+(a1-a0)*e;if(k<1)anim=requestAnimationFrame(st);else if(done)done()})(t0);open=to;dis(covO,!!to);dis(covC,!to)}
-      function syncPc(){dis(ej,!showPiece)}
+      function setCover(to,done){cancelAnimationFrame(anim);const a0=piv.rotation.x,a1=to?35*Math.PI/180:0,t0=performance.now(),Dur=RM?1:600;(function st(n){const k=Math.min(1,(n-t0)/Dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;piv.rotation.x=a0+(a1-a0)*e;if(k<1)anim=requestAnimationFrame(st);else if(done)done()})(t0);open=to;syncPc()}
+      function syncPc(){dis(covO,!!open);dis(ej,!(open&&showPiece));dis(ins,!(open&&!showPiece));dis(covC,!open)}
       function setPiece(on){if(showPiece===on)return;showPiece=on;pc.forEach(m=>m.visible=on);syncPc();pcBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===''?!on:(on&&b.dataset.p===curP)))}
       covO.addEventListener('click',()=>{if(!open)setCover(1)});covC.addEventListener('click',()=>{if(open)setCover(0)});
-      ej.addEventListener('click',()=>{if(!showPiece)return;if(!open)setCover(1);setPiece(false)});syncPc();dis(covC,true);
+      ej.addEventListener('click',()=>{if(open&&showPiece)setPiece(false)});ins.addEventListener('click',()=>{if(open&&!showPiece)choose(curP||'alice_album')});syncPc();
       let want='';
       window.__spinReset=()=>{setCover(0);setPiece(true);if(curP!=='alice_album')choose('alice_album')};
       async function choose(k){want=k;setPiece(true);const ok=await tex('img/ex/'+k+'_f.webp');if(!ok||want!==k)return;await applyPiece(k)}

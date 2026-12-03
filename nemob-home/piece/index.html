@@ -323,13 +323,13 @@ img{height:auto}
 .film-stage .vid-ctl{right:2%;bottom:4%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55)}
 .film-stage .vid-ctl svg{fill:#fff}
 .film-steps{display:flex;justify-content:center;gap:10px;list-style:none;padding:0;margin:14px 0 0;counter-reset:fs}
-.film-steps li{counter-increment:fs;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:rgba(255,255,255,.62);transition:color .3s}
+.film-steps li{counter-increment:fs;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:rgba(255,255,255,.88);transition:color .3s}
 .film-steps li::before{content:counter(fs);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;font-size:12px}
 .film-steps li+li::after{content:none}
 .film-steps li+li{padding-left:18px;position:relative}
 .film-steps li+li::before{margin-left:0}
 .film-steps li+li:not(:empty){background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) left center/10px 1px no-repeat}
-.film-steps li.on{color:#fff}
+.film-steps li::before{transition:background .3s,color .3s}.film-top{position:relative;z-index:2}.film-steps li.on{color:#fff;font-weight:800}.film-steps li.on::before{background:#fff;border-color:#fff;color:#00696c}
 @media (max-width:820px){.film-steps li{font-size:13px}}
 .film-bar{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px}
 .film-bar .film-steps{margin:0}
@@ -1305,7 +1305,7 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
             const t=new THREE.CanvasTexture(c);t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=r.capabilities.getMaxAnisotropy();lm.material.map=t;lm.material.needsUpdate=true;res()};lg.src='img/logo.png'})}}
       /* 볼륨 휠: 가로 홈을 새겨 둥근 휠로 보이게 */
       {const gm=new THREE.MeshStandardMaterial({color:0x7d838b,roughness:.7,metalness:0}),x0=-33.35,zc=5.5,R=21.6,cx=x0+R;
-        for(let k=-5;k<=5;k++){const dz=k*.95,g=new THREE.Mesh(new THREE.BoxGeometry(.34,4.3,.2),gm);g.position.set(cx-Math.sqrt(R*R-dz*dz)-.03,13.8,zc+dz);g.rotation.y=Math.atan(dz/Math.sqrt(R*R-dz*dz))*-1;root.add(g)}}
+        for(let k=-5;k<=5;k++){const dz=k*.95,g=new THREE.Mesh(new THREE.BoxGeometry(.34,1.7,.2),gm);g.position.set(cx-Math.sqrt(R*R-dz*dz)-.03,15.05,zc+dz);g.rotation.y=Math.atan(dz/Math.sqrt(R*R-dz*dz))*-1;root.add(g)}}
 
       const ms=[];root.traverse(o=>{if(o.isMesh)ms.push(o)});const cov=ms[0],oldPc=[ms[18],ms[19]];
       const piv=new THREE.Object3D();piv.position.set(0,0.4,-25.8);root.parent.add(piv);root.updateMatrixWorld(true);piv.updateMatrixWorld(true);piv.attach(cov);oldPc.forEach(m=>piv.attach(m));

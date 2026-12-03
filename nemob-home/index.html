@@ -247,7 +247,7 @@ img{height:auto}
 .sec-head .lead{margin-inline:auto}
 /* hero: 민트 풀블리드 */
 .hero{background:var(--hero);color:#fff;padding-block:72px 80px;overflow:hidden}
-.hero{position:relative}.hero-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.hero>.wrap{position:relative;z-index:1}
+.hero{position:relative;overflow:hidden}.hero-lines{overflow:visible;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.hero>.wrap{position:relative;z-index:1}
 
 /* nemoz.io와 같은 구성비: 상단 바 90px, 첫 화면 780px, 선 장식은 1920x780 기준으로 가운데 정렬 */
 @media (min-width:901px){
@@ -1118,7 +1118,7 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
 
 <main id="top">
   <section class="hero">
-    <svg class="hero-lines" viewBox="0 0 1920 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M214.5,0L-188.0,780M555.5,0L153.0,780M864.5,0L462.0,780M1632.5,0L1230.0,780M1942.5,0L1540.0,780M1292.5,0L1031.5,506Q953.5,657 783.5,657L-10,657" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="hero-lines" viewBox="0 0 1920 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" overflow="visible"><path d="M1246.6,-2000L-1333.6,3000M1587.6,-2000L-992.6,3000M1896.6,-2000L-683.6,3000M2664.6,-2000L84.4,3000M2974.6,-2000L394.4,3000M2324.1,-2000L1031.5,506Q953.5,657 783.5,657L-4000,657" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
     <div class="wrap">
       <div class="hero-txt">
         <p class="eyebrow">Collectible Music Player</p>

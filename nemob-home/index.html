@@ -1037,6 +1037,21 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
  .sp-left [data-z="reset"]{order:1}.sp-left .sp-auto{order:2}.sp-left [data-z="in"]{order:3}.sp-left [data-z="out"]{order:4}.sp-left [data-tr="-1"]{order:5}.sp-left #sp-play{order:6}.sp-left [data-tr="1"]{order:7}.sp-left .z-fs{order:8}}
 @media (max-width:400px){.ctl-ph .cb{width:18px;height:18px;line-height:18px}}
 .pc-ex{align-items:flex-end}.ex-tall .ex-card{width:calc(var(--mm)*54)}@media (max-width:600px){.pc-ex{align-items:end}.ex-tall{grid-column:1/-1;justify-self:center}}
+
+/* 피스 고르기 */
+.spin-pieces{display:flex;align-items:center;justify-content:center;gap:8px;max-width:880px;margin:var(--sp-item) auto 0;flex-wrap:nowrap}
+.spin-pieces .spg{flex:none;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#737373;margin:0 2px 0 10px}
+.spin-pieces .spg:first-child{margin-left:0}
+.sp-pc{flex:none;box-sizing:border-box;width:60px;height:44px;padding:4px;border:1px solid rgba(38,38,38,.16);border-radius:4px;background:#fff;cursor:pointer;display:grid;place-items:center}
+.sp-pc img{display:block;width:100%;height:auto;border-radius:2px;pointer-events:none}
+.sp-pc[aria-pressed="true"]{border-color:#02c6cc;box-shadow:inset 0 0 0 1px #02c6cc}
+.sp-pc:hover{border-color:#02c6cc}
+.sp-pc:focus-visible{outline:2px solid #02c6cc;outline-offset:2px}
+.sp-pname{max-width:880px;margin:8px auto 0;text-align:center;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#737373;min-height:var(--lh-sm)}
+.spin-fail .spin-pieces,.spin-fail .sp-pname,body.spin-fs .spin-pieces,body.spin-fs .sp-pname{display:none!important}
+@media (max-width:900px){.spin-pieces{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:2px 20px}.spin-pieces::-webkit-scrollbar{display:none}}
+@media (max-width:600px){.pc-ex>.ex:last-child:nth-child(odd){grid-column:1/-1;justify-self:center}.pc-ex:has(.ex-tall)>.ex:nth-last-child(2){grid-column:1/-1;justify-self:center}}
+.ex-tall figcaption{max-width:calc(var(--mm)*54 + 40px);text-wrap:balance}
 </style>
 
 <header class="hd">
@@ -1178,6 +1193,21 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
         <button type="button" class="spin-x" aria-label="전체 화면 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 
       </div>
+      <div class="spin-pieces" role="group" aria-label="장착할 피스 고르기">
+        <span class="spg">앨범</span>
+        <button type="button" class="sp-pc" data-p="justb" aria-pressed="false" aria-label="앨범 피스 JUST B 장착" title="앨범 JUST B"><img src="img/ex/justb_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
+        <button type="button" class="sp-pc" data-p="alice_album" aria-pressed="false" aria-label="앨범 피스 앨리스 장착" title="앨범 앨리스"><img src="img/ex/alice_album_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
+        <button type="button" class="sp-pc" data-p="seorap" aria-pressed="false" aria-label="앨범 피스 이보람 서랍 장착" title="앨범 이보람 서랍"><img src="img/ex/seorap_f.webp" alt="" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></button>
+        <span class="spg">아트</span>
+        <button type="button" class="sp-pc" data-p="alice_art" aria-pressed="false" aria-label="아트 피스 앨리스 장착" title="아트 앨리스"><img src="img/ex/alice_art_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
+        <span class="spg">공피스</span>
+        <button type="button" class="sp-pc" data-p="alice_blank" aria-pressed="false" aria-label="공피스 피스 앨리스 장착" title="공피스 앨리스"><img src="img/ex/alice_blank_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
+        <button type="button" class="sp-pc" data-p="tapeA1" aria-pressed="false" aria-label="공피스 피스 카세트 오렌지 장착" title="공피스 카세트 오렌지"><img src="img/ex/tapeA1_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
+        <button type="button" class="sp-pc" data-p="tapeA3" aria-pressed="false" aria-label="공피스 피스 카세트 핑크 장착" title="공피스 카세트 핑크"><img src="img/ex/tapeA3_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
+        <button type="button" class="sp-pc" data-p="tapeB1" aria-pressed="false" aria-label="공피스 피스 카세트 블루 장착" title="공피스 카세트 블루"><img src="img/ex/tapeB1_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
+        <button type="button" class="sp-pc" data-p="tapeB5" aria-pressed="false" aria-label="공피스 피스 카세트 와인 장착" title="공피스 카세트 와인"><img src="img/ex/tapeB5_f.webp" alt="" width="706" height="470" loading="lazy" decoding="async" draggable="false"></button>
+      </div>
+      <p class="sp-pname" id="sp-pname" aria-live="polite"></p>
       <div class="spin-bar">
         <div class="sp-left" role="group" aria-label="3D 보기 조작">
           <button type="button" class="sp-btn" data-z="reset" aria-label="처음 위치로" title="처음 위치"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5"/></svg></button>
@@ -1343,8 +1373,27 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
     const autoB=document.getElementById('sp-auto');function syncAuto(){if(autoB)autoB.setAttribute('aria-pressed',oc.autoRotate)}
     function markView(k){document.querySelectorAll('.spin-views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k))}
     function extras(root){
-      const ms=[];root.traverse(o=>{if(o.isMesh)ms.push(o)});const cov=ms[0],pc=[ms[18],ms[19]];
-      const piv=new THREE.Object3D();piv.position.set(0,0.4,-25.8);root.parent.add(piv);root.updateMatrixWorld(true);piv.updateMatrixWorld(true);piv.attach(cov);pc.forEach(m=>piv.attach(m));
+      const ms=[];root.traverse(o=>{if(o.isMesh)ms.push(o)});const cov=ms[0],oldPc=[ms[18],ms[19]];
+      const piv=new THREE.Object3D();piv.position.set(0,0.4,-25.8);root.parent.add(piv);root.updateMatrixWorld(true);piv.updateMatrixWorld(true);piv.attach(cov);oldPc.forEach(m=>piv.attach(m));
+      const holder=new THREE.Group();holder.position.copy(oldPc[0].position);holder.quaternion.copy(oldPc[0].quaternion);holder.scale.copy(oldPc[0].scale);piv.add(holder);oldPc.forEach(m=>{piv.remove(m);m.geometry.dispose()});const pc=[holder];
+
+      /* 피스: 60x40mm, 두께 1.2mm, 모서리 2.5mm. 앞뒤 면은 실제 디자인 이미지 */
+      const PW=60,PH=40,PT=1.2,PR=2.5,PL={justb:'JUST B',alice_album:'앨범 피스 앨리스',seorap:'이보람 서랍',alice_art:'아트 피스 앨리스',alice_blank:'공피스 앨리스',tapeA1:'카세트 오렌지',tapeA3:'카세트 핑크',tapeB1:'카세트 블루',tapeB5:'카세트 와인'};
+      const shp=new THREE.Shape();{const x=-PW/2,y=-PH/2;shp.moveTo(x+PR,y);shp.lineTo(x+PW-PR,y);shp.absarc(x+PW-PR,y+PR,PR,-Math.PI/2,0,false);shp.lineTo(x+PW,y+PH-PR);shp.absarc(x+PW-PR,y+PH-PR,PR,0,Math.PI/2,false);shp.lineTo(x+PR,y+PH);shp.absarc(x+PR,y+PH-PR,PR,Math.PI/2,Math.PI,false);shp.lineTo(x,y+PR);shp.absarc(x+PR,y+PR,PR,Math.PI,Math.PI*1.5,false)}
+      const bodyG=new THREE.ExtrudeGeometry(shp,{depth:PT,bevelEnabled:false,curveSegments:12});bodyG.translate(0,0,-PT/2);
+      function faceG(){const g=new THREE.ShapeGeometry(shp,12),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/PW+.5,p.getY(i)/PH+.5);return g}
+      const eg=oldPc[0].material&&oldPc[0].material.map?oldPc[0].material.map.encoding:THREE.sRGBEncoding;
+      const bodyM=new THREE.MeshStandardMaterial({color:0xdddddd,roughness:.55,metalness:0});
+      const mkF=()=>new THREE.MeshBasicMaterial({color:0xffffff,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+      const fm=mkF(),bm=mkF();
+      const body=new THREE.Mesh(bodyG,bodyM),front=new THREE.Mesh(faceG(),fm),back=new THREE.Mesh(faceG(),bm);
+      front.position.z=PT/2+.01;back.position.z=-PT/2-.01;back.rotation.y=Math.PI;holder.add(body,front,back);
+      const TL=new THREE.TextureLoader(),texC={};
+      function tex(url){return texC[url]||(texC[url]=new Promise(ok=>TL.load(url,t=>{t.encoding=eg;t.anisotropy=r.capabilities.getMaxAnisotropy();ok(t)},undefined,()=>ok(null))))}
+      function edgeColor(t){try{const im=t.image,c=document.createElement('canvas');c.width=60;c.height=40;const x=c.getContext('2d');x.drawImage(im,0,0,60,40);const d=x.getImageData(0,0,60,40).data;let R=0,G=0,B=0,n=0;for(let i=0;i<60;i++)for(let j=0;j<40;j++){if(i>3&&i<56&&j>3&&j<36)continue;const k=(j*60+i)*4;if(d[k+3]<200)continue;R+=d[k];G+=d[k+1];B+=d[k+2];n++}if(!n)return null;const q=.88;return new THREE.Color(R/n/255*q,G/n/255*q,B/n/255*q)}catch(e){return null}}
+      let curP='',pcBtns=[...document.querySelectorAll('.sp-pc')];const pname=document.getElementById('sp-pname');
+      async function applyPiece(k){const [tf,tb]=await Promise.all([tex('img/ex/'+k+'_f.webp'),tex('img/ex/'+k+'_b.webp')]);if(!tf)return false;fm.map=tf;fm.needsUpdate=true;if(tb){bm.map=tb;bm.needsUpdate=true}const ec=edgeColor(tf);if(ec)bodyM.color.copy(THREE.sRGBEncoding===r.outputEncoding?ec.convertSRGBToLinear():ec);curP=k;pcBtns.forEach(b=>{const on=b.dataset.p===k;b.setAttribute('aria-pressed',on);if(on){const row=b.parentElement;if(row.scrollWidth>row.clientWidth)row.scrollTo({left:b.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:RM?'auto':'smooth'})}});if(pname)pname.textContent='장착한 피스: '+PL[k];return true}
+      window.__applyPiece=applyPiece;
       let open=0,anim=0,showPiece=true,playing=false,ti=0;const au=new Audio();au.preload='none';
       const cb=document.getElementById('sp-cover'),pb=document.getElementById('sp-piece'),play=document.getElementById('sp-play'),trk=document.getElementById('sp-track');
       function setCover(to,done){cancelAnimationFrame(anim);const a0=piv.rotation.x,a1=to?35*Math.PI/180:0,t0=performance.now(),Dur=RM?1:600;(function st(n){const k=Math.min(1,(n-t0)/Dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;piv.rotation.x=a0+(a1-a0)*e;if(k<1)anim=requestAnimationFrame(st);else if(done)done()})(t0);open=to;cb.textContent=to?'커버 닫기':'커버 열기'}
@@ -1357,6 +1406,15 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
       au.addEventListener('ended',()=>{load(ti+1);startMusic()});
       cb.addEventListener('click',()=>{if(open){setCover(0,()=>{if(showPiece)startMusic()})}else{stopMusic();setCover(1)}});
       pb.addEventListener('click',()=>{showPiece=!showPiece;pc.forEach(m=>m.visible=showPiece);pb.setAttribute('aria-pressed',showPiece);if(!showPiece)stopMusic()});
+      let busy=false,want='';const wait=ms=>new Promise(r=>setTimeout(r,ms));
+      async function choose(k){want=k;if(busy)return;busy=true;let mine=false;try{if(!showPiece)pb.click();
+        while(want&&want!==curP){const t=want;if(!await tex('img/ex/'+t+'_f.webp')){if(want===t)want='';continue}
+          if(!open){stopMusic();mine=true;await new Promise(r=>setCover(1,r))}
+          await applyPiece(t)}
+        if(mine){await wait(RM?0:300);if(want===curP||!want)await new Promise(r=>setCover(0,r))}
+      }finally{busy=false}}
+      pcBtns.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p===curP&&showPiece&&!busy)return;choose(b.dataset.p)}));
+      (async()=>{await tex('img/ex/alice_album_f.webp');if(!curP)await applyPiece('alice_album')})();
       function wantPlay(){if(!showPiece)pb.click();if(open){cb.click();return}startMusic()}
       play.addEventListener('click',()=>playing?stopMusic():wantPlay());
       document.querySelectorAll('.spin-bar [data-tr]').forEach(b=>b.addEventListener('click',()=>{const was=playing;load(ti+ +b.dataset.tr);wantPlay()}));

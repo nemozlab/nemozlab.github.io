@@ -634,8 +634,7 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
  .pc-row .pc-m{max-width:170px}
 }
 @media (max-width:767px){.ft-sns a{width:44px;height:44px}}
-section[id],footer[id]{scroll-margin-top:73px}
-@media (max-width:900px){section[id],footer[id]{scroll-margin-top:99px}}
+section[id],footer[id]{scroll-margin-top:var(--hdh,73px)}
 
 @media (max-width:600px){
  .hero{padding-block:0 28px}
@@ -876,12 +875,12 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 #about .cmp-card{width:calc(var(--mm)*85.6)}
 @media (max-width:600px){#about .cmp{flex-direction:column;align-items:center;gap:20px}}
 #piece .pc-row{grid-template-columns:minmax(0,1fr) auto auto auto;justify-content:start;align-items:end}
-#piece .pc-row .pc-m img{width:calc(var(--mm)*85)}
+#piece .pc-row .pc-m img{width:calc(var(--mm)*66)}
 #piece .pc-row figure:not(.pc-m) img{width:calc(var(--mm)*60)}
 #piece .pc-row figure{justify-items:center}
 @media (max-width:900px){#piece .pc-row{grid-template-columns:auto auto;justify-content:center}#piece .pc-row .pc-txt{grid-column:1/-1}#piece .pc-row .pc-m{grid-column:1/-1;grid-row:auto;max-width:none;justify-self:center}}
 #skin .skin-view{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:var(--sp-item) calc(var(--mm)*12)}
-#skin .skin-view figure:first-child img{width:calc(var(--mm)*106);max-width:none;aspect-ratio:auto;height:auto;object-position:50% 50%}
+#skin .skin-view figure:first-child img{width:calc(var(--mm)*79);max-width:none;aspect-ratio:auto;height:auto;object-position:50% 50%}
 #skin .skin-view figure:not(:first-child) img{width:calc(var(--mm)*68);max-width:none;aspect-ratio:740/728;height:auto;margin:0}
 @media (max-width:600px){#skin .skin-view figure:first-child{flex-basis:100%;display:grid;justify-items:center}#skin .skin-view{gap:12px 20px}}
 #piece .piece-hero img{width:calc(var(--mm)*60);max-width:none}
@@ -889,10 +888,14 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
  .steps img{width:calc(var(--mm)*125);max-width:100%;margin-inline:auto}.steps figure{max-width:none!important}
  .hero{padding-bottom:16px}}
 @media (min-width:901px){#piece .pc-row{align-items:end}#piece .pc-row figure{align-self:end}#piece .pc-row .pc-txt{align-self:center}}
-#skin .skin-view figure:first-child img{margin-top:calc(var(--mm)*-11)}
-@media (max-width:374px){:root{--mm:2.2px}}
-@media (max-width:600px){#about{--mm:1.8px}#about .cmp{flex-direction:row;align-items:flex-end;gap:calc(var(--mm)*6)}}
+#skin .skin-view figure:first-child img{margin-top:calc(var(--mm)*-8)}
+@media (min-width:601px) and (max-width:900px){:root{--mm:2.5px}}
+@media (max-width:600px){:root{--mm:2.2px}}
+@media (max-width:374px){:root{--mm:2px}}
+@media (max-width:340px){:root{--mm:1.7px}.ft-cols>div{min-width:0}.skin-tabs{gap:6px}.skin-tabs button{padding-inline:12px}}
+@media (max-width:600px){#about .cmp{flex-direction:row;align-items:flex-end;gap:calc(var(--mm)*6)}}
 @media (min-width:901px){.piece-top{grid-template-columns:auto auto;align-items:center;column-gap:calc(var(--mm)*24);justify-content:center}}
+[tabindex="-1"]:focus{outline:none}
 </style>
 
 <header class="hd">
@@ -1029,19 +1032,19 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
       <div class="pieces">
         <div class="pc-row">
           <div class="pc-txt"><h3>앨범 피스</h3><p>K-POP 아티스트의 앨범을 담은 피스입니다.</p></div>
-          <figure class="pc-m"><img width="600" height="681" loading="lazy" decoding="async" src="img/pm_album.webp" alt="용용 앨범 피스 장착 모습"><figcaption>장착 모습</figcaption></figure>
+          <figure class="pc-m"><img width="886" height="716" loading="lazy" decoding="async" src="img/pm_album.webp" alt="용용 앨범 피스 장착 모습"><figcaption>장착 모습</figcaption></figure>
           <figure><img width="700" height="466" loading="lazy" decoding="async" src="img/pf_album.webp" alt="용용 앨범 피스 앞면"><figcaption>앞면</figcaption></figure>
           <figure><img width="700" height="466" loading="lazy" decoding="async" src="img/pb_album.webp" alt="용용 앨범 피스 뒷면"><figcaption>뒷면</figcaption></figure>
         </div>
         <div class="pc-row">
           <div class="pc-txt"><h3>아트 피스</h3><p>캐릭터 작가와 함께 만드는 피스입니다.</p></div>
-          <figure class="pc-m"><img width="600" height="681" loading="lazy" decoding="async" src="img/pm_art.webp" alt="이상한 나라의 앨리스 아트 피스 장착 모습"><figcaption>장착 모습</figcaption></figure>
+          <figure class="pc-m"><img width="886" height="716" loading="lazy" decoding="async" src="img/pm_art.webp" alt="이상한 나라의 앨리스 아트 피스 장착 모습"><figcaption>장착 모습</figcaption></figure>
           <figure><img width="700" height="466" loading="lazy" decoding="async" src="img/pf_art.webp" alt="이상한 나라의 앨리스 아트 피스 앞면"><figcaption>앞면</figcaption></figure>
           <figure><img width="700" height="466" loading="lazy" decoding="async" src="img/pb_art.webp" alt="이상한 나라의 앨리스 아트 피스 뒷면"><figcaption>뒷면</figcaption></figure>
         </div>
         <div class="pc-row">
           <div class="pc-txt"><h3>공피스</h3><p>원하는 오디오를 직접 담아 나만의 피스를 만듭니다.</p></div>
-          <figure class="pc-m"><img width="600" height="681" loading="lazy" decoding="async" src="img/pm_blank.webp" alt="어린 왕자 공피스 장착 모습"><figcaption>장착 모습</figcaption></figure>
+          <figure class="pc-m"><img width="886" height="716" loading="lazy" decoding="async" src="img/pm_blank.webp" alt="어린 왕자 공피스 장착 모습"><figcaption>장착 모습</figcaption></figure>
           <figure><img width="700" height="466" loading="lazy" decoding="async" src="img/pf_blank.webp" alt="어린 왕자 공피스 앞면"><figcaption>앞면</figcaption></figure>
           <figure><img width="700" height="466" loading="lazy" decoding="async" src="img/pb_blank.webp" alt="어린 왕자 공피스 뒷면"><figcaption>뒷면</figcaption></figure>
         </div>
@@ -1215,6 +1218,7 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
         <li><a class="pr-a" href="https://biz.chosun.com/entertainment/enter_general/2026/12/03/MRTDKZDGMEYTKMJWGRRGKNZSGA/" target="_blank" rel="noopener"><span class="pr-meta"><span class="pr-d">2026.12.03</span><span class="pr-src">조선비즈</span></span><b class="pr-t">네모즈랩, 넣어서 듣는 수집형 뮤직 플레이어 ‘네모비’ 공개<span class="nw">…내년 1월 한·일 출시</span><span class="pr-ic" aria-hidden="true">↗</span></b></a></li>
         <li><a class="pr-a" href="https://www.koreadaily.com/article/20261202173427532" target="_blank" rel="noopener"><span class="pr-meta"><span class="pr-d">2026.12.03</span><span class="pr-src">미주중앙일보</span></span><b class="pr-t">네모즈랩, 넣어서 듣는 수집형 뮤직 플레이어 ‘네모비’ 공개<span class="nw">…내년 1월 한·일 출시</span><span class="pr-ic" aria-hidden="true">↗</span></b></a></li>
         <li><a class="pr-a" href="https://www.fntoday.co.kr/news/articleView.html?idxno=403259" target="_blank" rel="noopener"><span class="pr-meta"><span class="pr-d">2026.12.03</span><span class="pr-src">파이낸스투데이</span></span><b class="pr-t">네모즈랩, ‘네모비(NEMOB)’ 공개… <span class="nw">2027년 1월 한국·일본 출시</span><span class="pr-ic" aria-hidden="true">↗</span></b></a></li>
+        <li><a class="pr-a" href="https://m.segyebiz.com/adxView/20261203515637" target="_blank" rel="noopener"><span class="pr-meta"><span class="pr-d">2026.12.03</span><span class="pr-src">세계비즈</span></span><b class="pr-t">네모즈랩, 수집형 뮤직 플레이어 <span class="nw">‘네모비’ 공개</span><span class="pr-ic" aria-hidden="true">↗</span></b></a></li>
       </ul>
     </div>
   </section>
@@ -1387,4 +1391,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(fals
 p.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>{if(x.getAttribute('aria-disabled')!=='true'){set(false);b.focus()}}));
 b.parentNode.addEventListener('focusout',e=>{if(!p.hidden&&e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))set(false)});
 addEventListener('scroll',()=>{if(!p.hidden)set(false)},{passive:true});})();
+
+/* 주소에 #이 붙지 않게: 같은 페이지 이동은 스크롤만 */
+(function(){const RMs=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HD=document.querySelector('.hd');function hdh(){if(HD)document.documentElement.style.setProperty('--hdh',HD.offsetHeight+'px')}hdh();addEventListener('resize',hdh);addEventListener('load',hdh);
+  let fixT,fixOff=null;function unfix(){clearTimeout(fixT);if(fixOff){fixOff();fixOff=null}}
+  function fix(el){unfix();const m=()=>parseFloat(getComputedStyle(el).scrollMarginTop)||0;
+    const chk=()=>{const d=el.getBoundingClientRect().top-m();if(Math.abs(d)>2&&Math.abs(d)<240)el.scrollIntoView({behavior:'instant',block:'start'})};
+    const done=()=>{if(fixOff){fixOff();fixOff=null}chk();fixT=setTimeout(()=>{chk();unfix()},500)};
+    const ev=['wheel','touchstart','keydown','mousedown'],stop=()=>unfix();
+    ev.forEach(t=>addEventListener(t,stop,{passive:true}));const se='onscrollend' in window;if(se)addEventListener('scrollend',done);
+    fixOff=()=>{ev.forEach(t=>removeEventListener(t,stop));if(se)removeEventListener('scrollend',done)};
+    fixT=setTimeout(done,se?2500:1600)}
+  function go(id,smooth){const el=id?document.getElementById(id):null;if(id&&!el)return false;
+    unfix();if(el){const far=Math.abs(el.getBoundingClientRect().top-(parseFloat(getComputedStyle(el).scrollMarginTop)||0))>2;el.scrollIntoView({behavior:smooth&&!RMs?'smooth':'instant',block:'start'});if(smooth&&!RMs&&far)fix(el);if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}
+    else scrollTo({top:0,behavior:smooth&&!RMs?'smooth':'instant'});return true}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const id=decodeURIComponent(a.getAttribute('href').slice(1));if(go(id,true))e.preventDefault()});
+  if(location.hash){const id=decodeURIComponent(location.hash.slice(1));history.replaceState(null,'',location.pathname+location.search);addEventListener('load',()=>go(id,false),{once:true})}
+  addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));history.replaceState(null,'',location.pathname+location.search);go(id,false)});
+})();
 </script>

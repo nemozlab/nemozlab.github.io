@@ -37,7 +37,7 @@
   --line:#e9e9e9;
   --night:#0d0d0f;
   --night-ink:#f2f2f0;
-  --accent:#02c6cc;--brand:#02c6cc;
+  --accent:#02c6cc;--brand:#02c6cc;--hero:#01cdcc;
   --mint:#51c5c2;
   --f-display:Pretendard,sans-serif;
   --f-body:Pretendard,sans-serif;
@@ -247,8 +247,17 @@ img{height:auto}
 .sec-head{text-align:center;justify-items:center;gap:12px}
 .sec-head .lead{margin-inline:auto}
 /* hero: 민트 풀블리드 */
-.hero{background:var(--brand);color:#fff;padding-block:72px 80px;overflow:hidden}
+.hero{background:var(--hero);color:#fff;padding-block:72px 80px;overflow:hidden}
 .hero{position:relative}.hero-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.hero>.wrap{position:relative;z-index:1}
+
+/* nemoz.io와 같은 구성비: 상단 바 90px, 첫 화면 780px, 선 장식은 1920x780 기준으로 가운데 정렬 */
+@media (min-width:901px){
+.hd .wrap{height:90px}.hd .logo img{height:24px}.hd .logo{min-height:0}
+.menu a{padding:0 24px;font-weight:800}.menu{gap:0}
+.hero{min-height:780px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-block:0}
+.hero>.wrap{width:100%;box-sizing:border-box}
+.hero-lines{inset:auto;top:0;left:50%;width:1920px;height:780px;margin-left:-960px}
+}
 
 .hero .wrap{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
 .hero .eyebrow{color:rgba(255,255,255,.85);font-size:15px}
@@ -307,7 +316,7 @@ img{height:auto}
 /* 첫 화면 재생 장면: 상자 없이 민트 배경에 바로 */
 .film-stage{position:relative;margin-inline:-4%}
 @media (min-width:821px){.hero .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
-.film-stage video{display:block;width:100%;height:auto;background:var(--brand);
+.film-stage video{display:block;width:100%;height:auto;background:var(--hero);
   -webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 62%,transparent 100%)}
 .film-stage .now{left:50%;bottom:1%;transform:translate(-50%,6px)}
 .film-stage .now.on{transform:translate(-50%,0)}

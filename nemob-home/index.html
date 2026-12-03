@@ -247,6 +247,8 @@ img{height:auto}
 .sec-head .lead{margin-inline:auto}
 /* hero: 민트 풀블리드 */
 .hero{background:var(--brand);color:#fff;padding-block:72px 80px;overflow:hidden}
+.hero{position:relative}.hero-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.hero>.wrap{position:relative;z-index:1}
+
 .hero .wrap{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
 .hero .eyebrow{color:rgba(255,255,255,.85);font-size:15px}
 .hero h1{font-size:clamp(32px,3.9vw,54px);line-height:1.18;letter-spacing:-.03em;margin-top:14px}
@@ -964,6 +966,9 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 .ex-card:focus-visible{outline:2px solid #02c6cc;outline-offset:4px}
 .pc-ex figcaption{margin-top:8px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#737373;text-align:center}
 .pc-ex figcaption::after{content:" 앞면";color:#02c6cc}
+.pc-ex-s figcaption::after{content:none}.pc-ex-s figcaption span{color:#02c6cc}
+.pc-ex-s .ex-card{cursor:default}
+.pc-ex-s{display:grid;grid-template-columns:repeat(4,calc(var(--mm)*60));justify-content:end;gap:var(--sp-item)}@media (max-width:900px){.pc-ex-s{grid-template-columns:repeat(2,calc(var(--mm)*60));justify-content:center}}@media (max-width:600px){.pc-ex-s{justify-content:space-between;gap:16px 0}}
 .ex:has(.ex-card[aria-pressed="true"]) figcaption::after{content:" 뒷면"}
 @media (max-width:900px){.pc-ex{justify-content:center}}
 @media (max-width:600px){.pc-more{margin-top:0}.pc-ex{display:grid;grid-template-columns:repeat(2,calc(var(--mm)*60));justify-content:space-between;gap:16px 0}}
@@ -1099,6 +1104,7 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
 
 <main id="top">
   <section class="hero">
+    <svg class="hero-lines" viewBox="0 0 1900 779" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M207,0L-195,779M548,0L146,779M857,0L455,779M1625,0L1223,779M1935,0L1533,779M1285,0L1024,506Q946,657 776,657L0,657" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
     <div class="wrap">
       <div class="hero-txt">
         <p class="eyebrow">Collectible Music Player</p>
@@ -1119,7 +1125,7 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
           <button class="hot" type="button" data-act="next" style="left:45.23%;top:39.56%" aria-label="다음 곡" title="다음 곡" tabindex="-1"></button>
         </div>
         <div class="film-bar">
-          <ol class="film-steps" id="film-steps" aria-hidden="true"><li>피스 넣기</li><li>커버 닫기</li><li>재생</li></ol>
+          <ol class="film-steps" id="film-steps" aria-hidden="true"><li>피스 넣기</li><li>커버 닫기</li><li>듣기</li></ol>
           <div class="mu" role="group" aria-label="음악">
             <button class="vid-ctl" type="button" data-act="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm12 0v14L9 12z"/></svg></button>
             <button class="vid-ctl" id="vid-ctl" type="button" data-act="toggle" aria-label="음악 재생" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="vid-ico" d="M8 5v14l11-7z"/></svg></button>
@@ -1163,11 +1169,6 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
         <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step2.webp" alt="피스를 넣는 모습"></figure><h3>피스 넣기</h3><p>커버 안쪽 자리에 피스를 넣습니다.</p></li>
         <li><figure><img width="900" height="804" loading="lazy" decoding="async" src="img/step3.webp" alt="커버를 닫은 모습"></figure><h3>커버 닫기</h3><p>커버를 닫으면 바로 재생됩니다.</p></li>
       </ol>
-      <div class="offline">
-        <div><strong>1회</strong><span>처음 한 번만 Wi-Fi로 내려받기</span></div>
-        <div><strong>오프라인</strong><span>저장한 뒤에는 Wi-Fi 없이 재생</span></div>
-        <div><strong>이어 듣기</strong><span>같은 피스를 다시 넣으면 이어서 재생</span></div>
-      </div>
     </div>
   </section>
   <section class="sec spin" id="view">

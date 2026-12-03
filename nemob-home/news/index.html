@@ -248,6 +248,8 @@ img{height:auto}
 .sec-head .lead{margin-inline:auto}
 /* hero: 민트 풀블리드 */
 .hero{background:var(--brand);color:#fff;padding-block:72px 80px;overflow:hidden}
+.hero{position:relative}.hero-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.hero>.wrap{position:relative;z-index:1}
+
 .hero .wrap{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
 .hero .eyebrow{color:rgba(255,255,255,.85);font-size:15px}
 .hero h1{font-size:clamp(32px,3.9vw,54px);line-height:1.18;letter-spacing:-.03em;margin-top:14px}
@@ -965,6 +967,9 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 .ex-card:focus-visible{outline:2px solid #02c6cc;outline-offset:4px}
 .pc-ex figcaption{margin-top:8px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#737373;text-align:center}
 .pc-ex figcaption::after{content:" 앞면";color:#02c6cc}
+.pc-ex-s figcaption::after{content:none}.pc-ex-s figcaption span{color:#02c6cc}
+.pc-ex-s .ex-card{cursor:default}
+.pc-ex-s{display:grid;grid-template-columns:repeat(4,calc(var(--mm)*60));justify-content:end;gap:var(--sp-item)}@media (max-width:900px){.pc-ex-s{grid-template-columns:repeat(2,calc(var(--mm)*60));justify-content:center}}@media (max-width:600px){.pc-ex-s{justify-content:space-between;gap:16px 0}}
 .ex:has(.ex-card[aria-pressed="true"]) figcaption::after{content:" 뒷면"}
 @media (max-width:900px){.pc-ex{justify-content:center}}
 @media (max-width:600px){.pc-more{margin-top:0}.pc-ex{display:grid;grid-template-columns:repeat(2,calc(var(--mm)*60));justify-content:space-between;gap:16px 0}}

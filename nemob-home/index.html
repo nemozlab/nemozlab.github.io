@@ -527,6 +527,109 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
  .film-bar .vid-ctl{width:40px;height:40px}
  .film-bar{margin-top:2px}
 }
+
+@media (max-width:600px){.spin-view{width:auto;margin-inline:-20px;aspect-ratio:1/1.05}}
+
+/* LED accordion (12/3) */
+.ctl-list>.led-row{align-items:start}
+.ctl-list>.led-row dt{padding-top:0}
+.led-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;line-height:28px;color:#737373}
+.led-acc summary::-webkit-details-marker{display:none}
+.led-acc summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid #737373;border-bottom:2px solid #737373;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.led-acc[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.led-acc summary:hover{color:#262626}
+.led-acc summary:focus-visible{outline:2px solid #262626;outline-offset:2px}
+.led-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0;border-top:1px solid rgba(38,38,38,.1)}
+.led-list li{display:grid;grid-template-columns:14px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(38,38,38,.1);font-size:15px;line-height:22px}
+.led-list b{font-weight:600;color:#262626}.led-list span{color:#737373}
+.led{width:12px;height:12px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.led.green{background:#2ec46b}.led.red{background:#ee3b3b}.led.blue{background:#2f7bf5}.led.yellow{background:#f5c518}.led.white{background:#fff}.led.orange{background:#ff8a1f}
+.led.f,.led.f4{animation:ledb .35s steps(1) infinite}.led.s{animation:ledb 1s steps(1) infinite}
+@keyframes ledb{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.led{animation:none!important}}
+.led-note{margin:10px 0 4px;font-size:14px;line-height:22px;color:#737373}
+@media (max-width:560px){.led-list li{grid-template-columns:12px 1fr;row-gap:2px}.led-list li span{grid-column:2}}
+
+/* mobile pass (12/3) */
+@media (max-width:860px){.spec-grid{row-gap:0}.spec-img{margin-bottom:20px}.spec-note{margin-top:12px}}
+@media (max-width:600px){
+ .sec{padding-block:56px}
+ .sec-head{margin-bottom:28px}
+ .steps{display:grid;grid-template-columns:1fr;gap:18px;margin:0;padding:0;overflow:visible}
+ .steps li{display:grid;grid-template-columns:38% 1fr;column-gap:14px;flex:none}
+ .steps li figure{grid-row:1/3;border-bottom:0;padding-bottom:0;align-self:center}
+ .steps li h3{margin-top:0;align-self:end}
+ .steps li p{align-self:start}
+ .offline{margin-top:28px}
+ .spec-img{max-width:280px;justify-self:center;padding:0}
+}
+@media (max-width:600px){.ctl-side .ctl-ph{max-width:118px}.ctl-views{max-width:340px}}
+
+/* reviewer fixes (12/3) */
+@media (max-width:600px){
+ .hd .wrap{padding-block:8px 0;gap:4px 16px}
+ .menu a{font-size:14px;font-weight:600;padding:7px 0}
+ .film-stage{aspect-ratio:1.42;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+ .film-stage video{top:-46.8%}
+ .hero-meta{margin-top:10px;padding-top:10px}
+ .film-bar .vid-ctl{width:44px;height:44px}
+ .h2,h2.h2{font-size:22px}
+ p,.lead{text-wrap:pretty}
+ .intro .wrap{display:flex;flex-direction:column;gap:0}
+ .intro .wrap>div:first-child{display:contents}
+ .intro .eyebrow,.intro .h2,.intro .lead{text-align:center;margin-inline:auto}
+ .intro .about-fig{order:1;margin-top:32px}
+ .intro .feat{order:2;gap:24px;margin-top:36px}
+ .piece-top{gap:20px;margin-bottom:32px;text-align:center}
+ .piece-top .piece-hero{order:2;padding:0}
+ .piece-top .piece-hero img{width:min(78%,340px)}
+ .mode{padding-top:20px}.mode+.mode{margin-top:20px;border-top:1px solid rgba(38,38,38,.12)}
+ .mode .tag{margin-bottom:6px}
+ .skin-view figure:first-child img{aspect-ratio:5/4}
+ .skin-view figure:not(:first-child) img{aspect-ratio:4/3}
+ .skin-tabs button{height:44px;border-color:rgba(38,38,38,.16)}
+ .spin-view{aspect-ratio:5/4}
+ .offline div{display:grid;grid-template-columns:4.8em 1fr;gap:10px}
+ .ctl-side .ctl-ph{max-width:96px}
+ .ctl-list>div{grid-template-columns:1fr;row-gap:4px;align-items:start}
+ .ctl-list dt{white-space:nowrap}
+ .ctl-list dd{padding-left:34px}
+ .led-acc summary::after{align-self:flex-start;margin-top:10px}
+ .tbl th{width:96px}
+ .tbl th,.tbl td{padding:14px 0;border-bottom-color:rgba(38,38,38,.12)}
+ .tbl th{padding-right:12px}
+ .ctrl+.spec{padding-top:56px}
+ .ft h3{margin-bottom:16px}
+}
+@media (max-width:560px){
+ .pc-row{grid-template-columns:1fr 1fr;gap:12px 14px}
+ .pc-row .pc-txt{grid-column:1/-1}
+ .pc-row .pc-m{grid-column:1/-1;grid-row:auto;max-width:200px;justify-self:center}
+}
+.skin-desc{text-wrap:balance;min-height:56px;margin-top:20px;margin-bottom:8px}
+@media (max-width:600px){.skin-view{align-items:start;row-gap:8px}.skin-view figure:first-child img{aspect-ratio:16/11;object-position:50% 70%}.skin-view figure:not(:first-child) img{aspect-ratio:auto;width:100%;height:auto}}
+.nw{white-space:nowrap}
+.lead,.pc-txt p,.mode p{text-wrap:balance}
+.mode .tag{font-size:14px;line-height:20px;margin-bottom:6px}
+.faq-g{font-size:17px;border-bottom-width:1px}
+.faq .sec-head{margin-bottom:48px}
+@media (min-width:601px){.ctrl+.spec .wrap{border-top:1px solid rgba(38,38,38,.1);padding-top:80px}.skin-tabs button{height:40px;padding:0 20px;border:1px solid rgba(38,38,38,.16);background:#fff}.skin-tabs button[aria-selected="true"]{background:#262626;border-color:#262626}}
+@media (max-width:600px){.faq .sec-head{margin-bottom:40px}.ctrl+.spec .wrap{border-top:1px solid rgba(38,38,38,.1);padding-top:48px}.ctrl+.spec{padding-top:0}}
+
+
+@media (max-width:600px){
+ .spin-view.active{outline-offset:-2px;border-radius:0}
+ .led-acc summary{min-height:44px;padding-block:8px;box-sizing:border-box}
+ .skin-desc{min-height:48px;margin-bottom:0}
+ .skin-view figure:first-child img{object-position:50% 50%}
+ .contact{min-height:44px;display:inline-flex;align-items:center}
+ .menu a{padding:8px 0}
+ .pieces{gap:32px}.pc-row{padding-top:28px}
+ .pc-row .pc-m{max-width:170px}
+}
+@media (max-width:767px){.ft-sns a{width:44px;height:44px}}
+section[id],footer[id]{scroll-margin-top:73px}
+@media (max-width:900px){section[id],footer[id]{scroll-margin-top:99px}}
 </style>
 
 <header class="hd">
@@ -679,12 +782,12 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
         <button type="button" role="tab" id="t-najeon" aria-controls="sk-panel" tabindex="-1" aria-selected="false" data-k="najeon">나전칠기</button>
         <button type="button" role="tab" id="t-kids" aria-controls="sk-panel" tabindex="-1" aria-selected="false" data-k="kids">키즈</button>
       </div>
+      <p class="skin-desc" id="sk-d">밝은 회색의 기본 본체로, 어떤 피스와도 잘 어울립니다.</p>
       <div class="skin-view" role="tabpanel" id="sk-panel" aria-labelledby="t-basic">
         <figure><img loading="lazy" decoding="async" id="sk-h" src="img/ed_basic_h.webp" alt="기본 스킨 전체" width="900" height="900"><figcaption>전체</figcaption></figure>
         <figure><img loading="lazy" decoding="async" id="sk-f" src="img/ed_basic_f.webp" alt="기본 스킨 정면" width="900" height="900"><figcaption>정면</figcaption></figure>
         <figure><img loading="lazy" decoding="async" id="sk-b" src="img/ed_basic_b.webp" alt="기본 스킨 뒷면" width="900" height="900"><figcaption>뒷면</figcaption></figure>
       </div>
-      <p class="skin-desc" id="sk-d">밝은 회색의 기본 본체로, 어떤 피스와도 잘 어울립니다.</p>
     </div>
   </section>
 
@@ -729,7 +832,7 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
         <div><dt><span class="cn">2</span>재생·일시정지</dt><dd>짧게 눌러 재생하거나 멈춥니다.</dd></div>
         <div><dt><span class="cn">2</span>랜덤 재생</dt><dd>3초간 길게 누르면 랜덤 재생이 켜지거나 꺼집니다.</dd></div>
         <div><dt><span class="cn">3</span>다음</dt><dd>다음 곡으로 이동합니다.</dd></div>
-        <div><dt><span class="cn">4</span>상태 LED</dt><dd>색과 깜빡임으로 전원·연결·충전 상태를 알려 줍니다.</dd></div>
+        <div class="led-row"><dt><span class="cn">4</span>상태 LED</dt><dd><details class="led-acc"><summary>색과 깜빡임으로 상태를 알려 줍니다.</summary><ul class="led-list"><li><i class="led green f4" aria-hidden="true"></i><b>초록 빠르게 4번 깜빡임</b><span>전원 켜짐</span></li><li><i class="led red f4" aria-hidden="true"></i><b>빨강 빠르게 4번 깜빡임</b><span>전원 꺼짐</span></li><li><i class="led red f" aria-hidden="true"></i><b>빨강 빠르게 깜빡임</b><span>배터리 15% 이하</span></li><li><i class="led blue s" aria-hidden="true"></i><b>파랑 천천히 깜빡임</b><span>앱 연결 또는 Wi-Fi 설정 중</span></li><li><i class="led yellow s" aria-hidden="true"></i><b>노랑 깜빡임</b><span>Wi-Fi 미연결</span></li><li><i class="led white s" aria-hidden="true"></i><b>흰색 깜빡임</b><span>오디오 내려받는 중</span></li><li><i class="led orange " aria-hidden="true"></i><b>주황 켜짐</b><span>USB-C 충전 중</span></li><li><i class="led green " aria-hidden="true"></i><b>초록 켜짐</b><span>충전 완료</span></li></ul><p class="led-note">상태가 겹치면 배터리 부족, 앱 연결·Wi-Fi 설정, Wi-Fi 미연결, 오디오 내려받기 순으로 먼저 표시됩니다.</p></details></dd></div>
         <div><dt><span class="cn">5</span>볼륨 휠</dt><dd>휠을 돌려 음량을 조절합니다. 가장 작게 돌리면 무음입니다.</dd></div>
         <div><dt><span class="cn">6</span>USB-C 포트</dt><dd>충전 케이블을 연결합니다.</dd></div>
         <div><dt><span class="cn">7</span>전원 버튼</dt><dd>플레이어를 켜고 끌 때 사용합니다.</dd></div>
@@ -747,13 +850,13 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
         <div class="spec-img"><img width="900" height="736" loading="lazy" decoding="async" src="img/back.webp" alt="NEMOB 뒷면 스피커"></div>
         <table class="tbl">
           <caption class="sr">제품 사양</caption>
-          <tr><th scope="row">크기</th><td>65 × 52 × 22 mm</td></tr>
-          <tr><th scope="row">저장 공간</th><td>8 GB 내장 · 약 1,000곡 · 오프라인 재생</td></tr>
-          <tr><th scope="row">배터리</th><td>1,000 mAh 리튬폴리머 · 연속 재생 약 6시간 · USB-C 충전</td></tr>
-          <tr><th scope="row">스피커</th><td>Ø32 mm · 2 W 내장</td></tr>
-          <tr><th scope="row">연결</th><td>Wi-Fi 2.4 GHz · NEMOZ 앱 연동</td></tr>
-          <tr><th scope="row">전면 커버</th><td>투명 커버 · 35° 열림</td></tr>
-          <tr><th scope="row">피스 규격</th><td>60 × 40 mm · 두께 1.2 mm</td></tr>
+          <tr><th scope="row">크기</th><td><span class="nw">65 × 52 × 22 mm</span></td></tr>
+          <tr><th scope="row">저장 공간</th><td><span class="nw">8 GB 내장 ·</span> <span class="nw">약 1,000곡 ·</span> <span class="nw">오프라인 재생</span></td></tr>
+          <tr><th scope="row">배터리</th><td><span class="nw">1,000 mAh 리튬폴리머 ·</span> <span class="nw">연속 재생 약 6시간 ·</span> <span class="nw">USB-C 충전</span></td></tr>
+          <tr><th scope="row">스피커</th><td><span class="nw">Ø32 mm ·</span> <span class="nw">2 W 내장</span></td></tr>
+          <tr><th scope="row">연결</th><td><span class="nw">Wi-Fi 2.4 GHz ·</span> <span class="nw">NEMOZ 앱 연동</span></td></tr>
+          <tr><th scope="row">전면 커버</th><td><span class="nw">투명 커버 ·</span> <span class="nw">35° 열림</span></td></tr>
+          <tr><th scope="row">피스 규격</th><td><span class="nw">60 × 40 mm ·</span> <span class="nw">두께 1.2 mm</span></td></tr>
         </table>
         <p class="spec-note">사양은 제품 개선을 위해 바뀔 수 있습니다.</p>
       </div>
@@ -807,7 +910,7 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
         <div><b>회사명</b>&nbsp;&nbsp;<span>(주)네모즈랩</span></div>
         <div><b>대표이사</b>&nbsp;&nbsp;<span>전수진</span></div>
         <div><b>사업자 번호</b>&nbsp;&nbsp;<span>402-86-16551</span></div>
-        <div><b>주소</b>&nbsp;&nbsp;<span>서울 마포구 백범로31길 21 서울창업허브 본관 417호</span></div>
+        <div><b>주소</b>&nbsp;&nbsp;<span>서울 마포구 백범로31길 21 서울창업허브 <span class="nw">본관 417호</span></span></div>
         <div><b>이메일</b>&nbsp;&nbsp;<span>music@nemoz.io</span></div>
         <div><b>고객센터</b>&nbsp;&nbsp;<span>1533-7674 (10:00 AM ~ 6:00 PM)</span></div>
       </div>
@@ -883,20 +986,24 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
     const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;
     const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(28,16/10,1,2000);cam.up.set(0,0,1);
     sc.add(new THREE.HemisphereLight(0xffffff,0x9bafbc,.62));const k=new THREE.DirectionalLight(0xffffff,.49);k.position.set(-75,-80,135);const rl=new THREE.DirectionalLight(0xffffff,.34);rl.position.set(65,110,100);sc.add(k,rl);
-    const ctr=new THREE.Vector3(-0.31,12.26,0.64);const HOME=[0.62,0.32,150];
+    const ctr=new THREE.Vector3(-0.31,12.26,0.64);const HOME=[0.62,0.32,150];const hd=()=>{const a=v.clientWidth/Math.max(1,v.clientHeight);return 150*Math.max(1,1.35/a)};
     function place(y,p,d){cam.position.set(ctr.x+d*Math.cos(p)*Math.sin(y),ctr.y-d*Math.cos(p)*Math.cos(y),ctr.z+d*Math.sin(p));cam.lookAt(ctr)}
-    place(...HOME);
-    const oc=new THREE.OrbitControls(cam,cv);oc.target.copy(ctr);oc.enableDamping=true;oc.dampingFactor=.08;oc.enablePan=false;oc.minDistance=95;oc.maxDistance=320;oc.rotateSpeed=.8;oc.zoomSpeed=.8;oc.autoRotate=!RM;oc.autoRotateSpeed=1.2;oc.enableZoom=false;oc.update();
+    HOME[2]=hd();place(...HOME);
+    const oc=new THREE.OrbitControls(cam,cv);oc.target.copy(ctr);oc.enableDamping=true;oc.dampingFactor=.08;oc.enablePan=false;oc.minDistance=85;oc.maxDistance=320;oc.rotateSpeed=.8;oc.zoomSpeed=.8;oc.autoRotate=!RM;oc.autoRotateSpeed=1.2;oc.enableZoom=false;oc.update();
     if(oc.listenToKeyEvents)oc.listenToKeyEvents(cv);const coarse=matchMedia('(pointer:coarse)').matches;
-    if(coarse){oc.enabled=false;cv.style.touchAction='pan-y';const on=()=>{if(oc.enabled)return;oc.enabled=true;oc.enableZoom=true;oc.autoRotate=false;cv.style.touchAction='none';v.classList.add('active')};cv.addEventListener('click',on);document.addEventListener('touchstart',e=>{if(!v.contains(e.target)&&oc.enabled){oc.enabled=false;cv.style.touchAction='pan-y';v.classList.remove('active')}},{passive:true})}
-    const stopAuto=()=>{oc.autoRotate=false};cv.addEventListener('pointerdown',()=>{stopAuto();oc.enableZoom=true});v.addEventListener('pointerleave',()=>{oc.enableZoom=false});cv.addEventListener('touchstart',()=>{stopAuto();oc.enableZoom=true},{passive:true});
-    function size(){const w=v.clientWidth,h=v.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+    if(coarse){oc.enabled=false;cv.style.touchAction='pan-y';const on=()=>{if(oc.enabled)return;oc.enabled=true;oc.enableZoom=true;oc.autoRotate=false;cv.style.touchAction='none';v.classList.add('active');kick()};let it;const kick=()=>{clearTimeout(it);if(matchMedia('(pointer:coarse)').matches)it=setTimeout(()=>{if(oc.enabled){oc.enabled=false;cv.style.touchAction='pan-y';v.classList.remove('active')}},5000)};['touchstart','touchmove','touchend'].forEach(t=>cv.addEventListener(t,()=>{if(oc.enabled)kick()},{passive:true}));cv.addEventListener('click',on);document.addEventListener('touchstart',e=>{if(!v.contains(e.target)&&oc.enabled){oc.enabled=false;cv.style.touchAction='pan-y';v.classList.remove('active')}},{passive:true})}
+    const stopAuto=()=>{oc.autoRotate=false};
+    let pd=0;const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+    cv.addEventListener('touchstart',e=>{if(e.touches.length===2&&!oc.enabled){pd=tdist(e.touches);e.preventDefault()}},{passive:false});
+    cv.addEventListener('touchmove',e=>{if(e.touches.length===2&&!oc.enabled&&pd){e.preventDefault();const d=tdist(e.touches);if(d>0){zoom(pd/d);pd=d}}},{passive:false});
+    cv.addEventListener('touchend',e=>{if(e.touches.length<2)pd=0});cv.addEventListener('pointerdown',()=>{stopAuto();oc.enableZoom=true});v.addEventListener('pointerleave',()=>{oc.enableZoom=false});cv.addEventListener('touchstart',()=>{stopAuto();oc.enableZoom=true},{passive:true});
+    function size(){const w=v.clientWidth,h=v.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();HOME[2]=hd()}size();addEventListener('resize',size);
     let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop()}).observe(v);
     let raf=0;function loop(){cancelAnimationFrame(raf);if(!vis)return;oc.update();r.render(sc,cam);raf=requestAnimationFrame(loop)}
     function zoom(f){stopAuto();const d=cam.position.clone().sub(ctr);const n=THREE.MathUtils.clamp(d.length()*f,oc.minDistance,oc.maxDistance);cam.position.copy(ctr).add(d.setLength(n))}
     document.querySelectorAll('.spin-tools [data-z]').forEach(b=>b.addEventListener('click',()=>{const z=b.dataset.z;if(z==='in')zoom(.8);else if(z==='out')zoom(1.25);else goHome()}));
     function goHome(){stopAuto();const v0=cam.position.clone().sub(ctr),d0=v0.length(),y0=Math.atan2(v0.x,-v0.y),p0=Math.asin(v0.z/d0);let dy=HOME[0]-y0;dy=Math.atan2(Math.sin(dy),Math.cos(dy));const t0=performance.now(),D=RM?1:650;(function step(n){const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);place(y0+dy*e,p0+(HOME[1]-p0)*e,d0+(HOME[2]-d0)*e);if(k<1)requestAnimationFrame(step)})(t0)}
-    new THREE.GLTFLoader().load('img/nemob.glb',g=>{sc.add(g.scene);v.classList.add('ready');ld.textContent='';window.__spinReady=true;loop()},undefined,()=>{ld.textContent=''});}
+    new THREE.GLTFLoader().load('img/nemob.glb',g=>{sc.add(g.scene);v.classList.add('ready');ld.textContent='';window.__spinReady=true;window.__cam=cam;window.__oc=oc;loop()},undefined,()=>{ld.textContent=''});}
   new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();boot()}},{rootMargin:'300px'}).observe(v);
 })();
 const SK={

@@ -6,10 +6,22 @@
 <title>NEMOB · 수집형 뮤직 플레이어</title>
 <meta name="description" content="NEMOB는 음악이 담긴 피스를 넣고 커버를 닫으면 바로 재생되는 신용카드보다 작은 수집형 뮤직 플레이어입니다.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NEMOB · 피스를 넣어 듣는 뮤직 플레이어">
-<meta property="og:description" content="음악을 담은 피스(Piece)를 넣고 커버를 닫으면 바로 재생되는 수집형 뮤직 플레이어.">
-<meta property="og:image" content="https://nemozlab.github.io/nemob-home/img/film_poster.jpg">
+<meta property="og:site_name" content="NEMOB">
+<meta property="og:url" content="https://nemozlab.github.io/nemob-home/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="NEMOB · NFC MUSIC PLAYER">
+<meta property="og:description" content="음악을 소유하는 새로운 방식, 콜렉터블 피스 &amp; 뮤직 플레이어 네모비">
+<meta property="og:image" content="https://nemozlab.github.io/nemob-home/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="앨리스 아트 피스를 넣은 NEMOB 플레이어">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NEMOB · NFC MUSIC PLAYER">
+<meta name="twitter:description" content="음악을 소유하는 새로운 방식, 콜렉터블 피스 &amp; 뮤직 플레이어 네모비">
+<meta name="twitter:image" content="https://nemozlab.github.io/nemob-home/img/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -55,10 +67,7 @@ p{margin:0}
 .menu a:hover,.menu a:focus-visible{color:var(--ink)}
 .hd-r{display:flex;align-items:center;gap:14px}
 .contact{font-family:var(--f-display);font-size:13px;font-weight:700;letter-spacing:.08em;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:6px 14px}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{all:unset;cursor:pointer;font-family:var(--f-display);font-size:12px;font-weight:700;padding:5px 10px;color:var(--ink-2)}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.lang button:focus-visible,.contact:focus-visible,.menu a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.menu a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:900px){.hd .wrap{flex-wrap:wrap;height:auto;padding-block:12px 0;gap:10px 16px}.hd-r{margin-left:auto}
 .menu{order:3;width:100%;margin:0;gap:22px;overflow-x:auto;scrollbar-width:none;padding-block:4px 12px}.menu::-webkit-scrollbar{display:none}.menu a{white-space:nowrap}}
 
@@ -198,13 +207,11 @@ p{margin:0}
 .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px}.steps li{flex:0 0 78%;min-width:0;scroll-snap-align:start}}
 section[id],footer[id]{scroll-margin-top:80px}
 @media (max-width:900px){section[id],footer[id]{scroll-margin-top:112px}}
-@media (max-width:480px){.hd .logo img{height:22px}.lang button{padding:4px 8px}.contact{padding:5px 11px;font-size:12px}.hd-r{gap:8px}}
+@media (max-width:480px){.hd .logo img{height:22px}.hd-r{gap:8px}}
 @media (max-width:900px){.menu a{display:inline-block;padding:10px 0}.menu{padding-block:0 4px}}
 .ft a{display:inline-block;padding-block:4px}
 img{height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lang button[aria-disabled="true"]{opacity:.45;cursor:default}
-.lang button{min-height:32px;box-sizing:border-box;display:inline-flex;align-items:center}
 .contact{min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center}
 .vid-ctl{width:44px;height:44px}
 .sns a{font-size:13px;padding:8px 14px}
@@ -223,7 +230,7 @@ img{height:auto}
 .steps{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.steps li{flex-basis:82%}
 .gal{grid-template-columns:1fr 1fr}.gal .big{grid-column:1/-1;grid-row:auto}.gal .big img{aspect-ratio:auto;height:auto}}
 @media (max-width:480px){.hero-meta{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}.hero-meta strong{font-size:18px;white-space:nowrap}
-.lang{display:none}.pieces{grid-template-columns:1fr;gap:24px}.pc{grid-template-columns:132px 1fr;column-gap:16px;row-gap:4px}.pc img{grid-row:span 2;align-self:start}.pc h3{margin-top:0}}
+.pieces{grid-template-columns:1fr;gap:24px}.pc{grid-template-columns:132px 1fr;column-gap:16px;row-gap:4px}.pc img{grid-row:span 2;align-self:start}.pc h3{margin-top:0}}
 /* nemoz.io 브랜드 톤 */
 .hd{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
 .hd .wrap{height:72px}
@@ -231,7 +238,6 @@ img{height:auto}
 .menu a{font-family:var(--f-body);font-size:15px;font-weight:500;letter-spacing:.01em;color:var(--ink)}
 .menu a:hover{color:var(--accent)}
 .contact{border:0;padding:6px 2px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
-.lang button{font-family:var(--f-body)}
 .eyebrow{font-family:var(--f-body);font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--accent)}
 .h2{font-size:clamp(26px,2.6vw,34px);line-height:1.35;letter-spacing:-.02em}
 .lead{font-size:16px;line-height:1.75;color:var(--ink-2)}
@@ -409,7 +415,6 @@ h3{font-weight:600;line-height:1.2;color:#262626}
 h1,h2,h3,.hero h1{letter-spacing:normal}
 .ctrl-list b,.tbl th{color:#262626;font-size:16px}
 .skin-tabs button{border-radius:4px}
-.lang{border-radius:4px}
 .contact{border-radius:0;letter-spacing:normal}
 .contact span{margin-left:6px}
 .spec-img,.pc img{border-radius:4px}
@@ -769,11 +774,6 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 /* R3 fixes */
 .snd-note{max-width:860px;margin:var(--sp-tight) auto 0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#737373}
 .press-list .pr-row{display:grid;grid-template-columns:120px 1fr auto;gap:var(--sp-item);align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(38,38,38,.12)}
-.pr-links{display:flex;gap:8px}
-.pr-links a{display:inline-flex;align-items:center;height:44px;padding:0 14px;border:1px solid rgba(38,38,38,.16);border-radius:4px;background:#fff;font-size:var(--fs-sm);font-weight:600;color:#262626;text-decoration:none}
-.pr-links a::after{content:"↗";margin-left:6px;color:#02c6cc}
-.pr-links a:hover{border-color:#02c6cc}
-.pr-links a:focus-visible{outline:2px solid #02c6cc;outline-offset:2px}
 @media (max-width:600px){.press-list .pr-row{grid-template-columns:1fr;row-gap:8px;padding:12px 0}}
 .skin-view figure:not(:first-child) img{aspect-ratio:5/4;object-fit:contain;object-position:50% 100%;height:auto}
 .skin-view{row-gap:var(--sp-item)}
@@ -797,8 +797,6 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 
 @media (max-width:600px){.skin-view figure:not(:first-child) img{aspect-ratio:6/5;object-fit:cover;object-position:50% 100%}}
 .press-list .pr-t{color:#262626}
-.pr-links a{justify-content:center;gap:6px;width:auto}
-.pr-links a::after{margin-left:0}
 
 .pc-row figure,.ctl-views figure{gap:0}
 .pc-row figcaption,.ctl-views figcaption{margin-top:8px}
@@ -806,6 +804,55 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 .ctl-ph{padding-bottom:0;min-height:0}
 @media (max-width:600px){.ctl-list>div{row-gap:0}}
 .offline{gap:var(--sp-item)}
+
+/* press v3: whole row is link */
+.press-list .pr-a{display:grid;grid-template-columns:180px 1fr;gap:var(--sp-item);align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(38,38,38,.12);text-decoration:none;color:#262626}
+.pr-meta{display:flex;gap:10px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#737373}
+.pr-meta .pr-src{color:#737373;font-weight:400}
+.press-list .pr-t{font-size:var(--fs-body);line-height:var(--lh-body);font-weight:600;color:#262626}
+.pr-ic{margin-left:6px;font-weight:400;color:#737373}
+.press-list .pr-a:hover .pr-t,.press-list .pr-a:hover .pr-ic{color:#02c6cc}
+.press-list .pr-a:focus-visible{outline:2px solid #02c6cc;outline-offset:2px}
+@media (max-width:600px){.press-list .pr-a{grid-template-columns:1fr;row-gap:2px;padding:12px 0}}
+/* player size scale (12/3): L = showcase, M = step/detail. mobile L~200 M~140 body px */
+@media (max-width:600px){
+ .steps li{display:grid;grid-template-columns:1fr;justify-items:stretch;text-align:left;row-gap:0}
+ .steps li figure{grid-row:auto;width:100%;max-width:240px;justify-self:center}
+ .steps li h3{margin-top:8px}
+ .ctl-views{grid-template-columns:1fr 1fr;column-gap:var(--sp-item);row-gap:var(--sp-item);align-items:end}
+ .ctl-top{grid-column:auto}
+ .ctl-top{order:1}.ctl-back{order:2}.ctl-side{order:3}
+ .ctl-side .ctl-ph{max-width:66px}
+}
+@media (min-width:901px){
+ .ctl-views{grid-template-columns:1fr .36fr .36fr 1fr;max-width:1000px;column-gap:32px}
+ .ctl-back .ctl-ph{max-width:none}
+ .ctl-side .ctl-ph{max-width:120px}
+ .skin-view{grid-template-columns:1.4fr 1fr 1fr}
+}
+@media (max-width:600px){.skin-view figure:first-child img{aspect-ratio:5/4}}
+
+/* 언어 선택(스캔비 방식) */
+.hd .wrap{position:relative}
+.lng{position:relative}
+.lb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:5px;height:44px;margin-right:-6px;padding:0 6px;color:var(--ink);font:600 var(--fs-sm)/1 var(--f-body);cursor:pointer}
+.lb svg{width:22px;height:22px}
+.lb:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}
+.lp{position:absolute;right:-6px;top:calc(100% + 15px);width:220px;padding:0 16px 8px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,.08);z-index:60}
+.lp[hidden]{display:none}
+.lp ul{list-style:none;margin:0;padding:0;border-top:0}
+.lp button{all:unset;box-sizing:border-box;display:flex;align-items:center;width:100%;min-height:44px;border-bottom:1px solid var(--line);color:var(--ink);font:500 14px/1.25 var(--f-body);cursor:pointer}
+.lp li:last-child button{border-bottom:0}
+.lp button[aria-current="true"]{font-weight:700}
+.lp button[aria-current="true"]::after{content:"";width:5px;height:9px;margin:-3px 0 0 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lp button[aria-disabled="true"]{color:#9aa3a3;cursor:default}
+.lp button small{margin-left:auto;font-size:var(--fs-sm);font-weight:500;color:#9aa3a3}
+.lp button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:600px){.lng{position:static}.lp{position:absolute;left:0;right:0;top:100%;width:auto;border-radius:0;border-width:1px 0;padding:0 20px 4px;box-shadow:0 12px 24px rgba(0,0,0,.06)}}
+
+/* skin front/back: trimmed source, M level body ~ same as steps/piece */
+#skin .skin-view figure:not(:first-child) img{aspect-ratio:740/728;width:100%;height:auto;object-fit:contain;object-position:50% 100%}
+@media (min-width:601px){#skin .skin-view figure:not(:first-child) img{display:block;max-width:280px;margin-inline:auto}}
 </style>
 
 <header class="hd">
@@ -824,10 +871,15 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
       <li><a href="#contact">CONTACT</a></li>
     </ul>
     <div class="hd-r">
-      <div class="lang" role="group" aria-label="언어 선택">
-        <button type="button" aria-pressed="false" aria-disabled="true" title="준비 중">EN</button>
-        <button type="button" aria-pressed="true">KO</button>
-        <button type="button" aria-pressed="false" aria-disabled="true" title="준비 중">JP</button>
+      <div class="lng">
+        <button type="button" class="lb" id="langbtn" aria-haspopup="true" aria-expanded="false" aria-controls="langpanel" aria-label="언어 선택"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><span>KO</span></button>
+        <div class="lp" id="langpanel" role="group" aria-label="언어 선택" hidden>
+          <ul>
+            <li><button type="button" lang="ko" aria-current="true">한국어</button></li>
+            <li><button type="button" lang="en" aria-disabled="true">English<small>준비 중</small></button></li>
+            <li><button type="button" lang="ja" aria-disabled="true">日本語<small>準備中</small></button></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -1103,7 +1155,10 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
         <h2 class="h2">언론 보도</h2>
       </div>
       <ul class="press-list">
-        <li><div class="pr-row"><span class="pr-d">2026.12.03</span><b class="pr-t">네모즈랩, 수집형 뮤직 플레이어 ‘네모비(NEMOB)’ 공개</b><span class="pr-links"><a href="https://m.entertain.naver.com/home/article/109/0005648448" target="_blank" rel="noopener">OSEN</a><a href="https://www.chosun.com/entertainments/music/2026/12/03/GE3GKZJZMEYTAYLCHBRDCOLFMM/" target="_blank" rel="noopener">조선일보</a></span></div></li>
+        <li><a class="pr-a" href="https://m.entertain.naver.com/home/article/109/0005648448" target="_blank" rel="noopener"><span class="pr-meta"><span class="pr-d">2026.12.03</span><span class="pr-src">OSEN</span></span><b class="pr-t">네모즈랩, 넣어서 듣는 수집형 뮤직 플레이어 ‘네모비’ 공개<span class="nw">…내년 1월 한·일 출시</span><span class="pr-ic" aria-hidden="true">↗</span></b></a></li>
+        <li><a class="pr-a" href="https://www.chosun.com/entertainments/music/2026/12/03/GE3GKZJZMEYTAYLCHBRDCOLFMM/" target="_blank" rel="noopener"><span class="pr-meta"><span class="pr-d">2026.12.03</span><span class="pr-src">조선일보</span></span><b class="pr-t">네모즈랩, 넣어서 듣는 수집형 뮤직 플레이어 ‘네모비’ 공개<span class="nw">…내년 1월 한·일 출시</span><span class="pr-ic" aria-hidden="true">↗</span></b></a></li>
+        <li><a class="pr-a" href="https://biz.chosun.com/entertainment/enter_general/2026/12/03/MRTDKZDGMEYTKMJWGRRGKNZSGA/" target="_blank" rel="noopener"><span class="pr-meta"><span class="pr-d">2026.12.03</span><span class="pr-src">조선비즈</span></span><b class="pr-t">네모즈랩, 넣어서 듣는 수집형 뮤직 플레이어 ‘네모비’ 공개<span class="nw">…내년 1월 한·일 출시</span><span class="pr-ic" aria-hidden="true">↗</span></b></a></li>
+        <li><a class="pr-a" href="https://www.koreadaily.com/article/20261202173427532" target="_blank" rel="noopener"><span class="pr-meta"><span class="pr-d">2026.12.03</span><span class="pr-src">미주중앙일보</span></span><b class="pr-t">네모즈랩, 넣어서 듣는 수집형 뮤직 플레이어 ‘네모비’ 공개<span class="nw">…내년 1월 한·일 출시</span><span class="pr-ic" aria-hidden="true">↗</span></b></a></li>
       </ul>
     </div>
   </section>
@@ -1258,4 +1313,13 @@ document.querySelectorAll('.snd-play').forEach(b=>b.addEventListener('click',()=
 </script>
 <script>
 (()=>{const f=document.getElementById('inq');if(!f)return;const err=document.getElementById('f-err');f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const need=[['name','이름'],['tel','연락처'],['email','이메일'],['message','메시지']].filter(([k])=>!String(d.get(k)||'').trim()).map(x=>x[1]);const em=String(d.get('email')||'');if(need.length){err.textContent='필수 항목을 입력해 주세요: '+need.join(', ');f.querySelector('[name='+[['name','이름'],['tel','연락처'],['email','이메일'],['message','메시지']].find(([,v])=>v===need[0])[0]+']').focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='이메일 주소를 확인해 주세요.';f.email.focus();return}err.textContent='';const sub='[NEMOB 문의] '+d.get('type')+(d.get('company')?' · '+d.get('company'):'');const body=['문의 유형: '+d.get('type'),'이름: '+d.get('name'),'회사: '+(d.get('company')||'-'),'연락처: '+d.get('tel'),'이메일: '+em,'','메시지:',String(d.get('message')).replace(/\r?\n/g,'\r\n')].join('\r\n');location.href='mailto:music@nemoz.io?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)})})();
+
+(function(){const b=document.getElementById('langbtn'),p=document.getElementById('langpanel');if(!b)return;
+function set(o){p.hidden=!o;b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',e=>{e.stopPropagation();set(p.hidden)});
+document.addEventListener('click',e=>{if(!p.hidden&&!p.contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});
+p.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>{if(x.getAttribute('aria-disabled')!=='true'){set(false);b.focus()}}));
+b.parentNode.addEventListener('focusout',e=>{if(!p.hidden&&e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))set(false)});
+addEventListener('scroll',()=>{if(!p.hidden)set(false)},{passive:true});})();
 </script>

@@ -1149,7 +1149,6 @@ body.spin-fs .spin-view{aspect-ratio:auto!important;max-height:none!important;mi
         </div>
         <div class="sp-right" role="group" aria-label="피스 조작">
           <button type="button" class="sp-btn" id="sp-cover" aria-label="커버 열기" title="커버 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-shut" d="M4 8h16v11H4zM4 8l2-3h12l2 3"/><path class="i-opn" d="M4 12h16v7H4zM6 12l2-8h8l2 8"/></svg></button>
-          <button type="button" class="sp-btn" id="sp-eject" aria-label="피스 빼기" title="피스 빼기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 8H5zM5 18h14"/></svg></button>
           <button type="button" class="sp-btn" id="sp-insert" aria-label="피스 넣기" title="피스 넣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M7.5 10l4.5 5 4.5-5M5 19h14"/></svg></button>
         </div>
       </div>
@@ -1300,12 +1299,12 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
       async function applyPiece(k){const [tf,tb]=await Promise.all([tex('img/ex/'+k+'_f.webp'),tex('img/ex/'+k+'_b.webp')]);if(!tf)return false;fm.map=tf;fm.needsUpdate=true;if(tb){bm.map=tb;bm.needsUpdate=true}const ec=edgeColor(tf);if(ec)bodyM.color.copy(THREE.sRGBEncoding===r.outputEncoding?ec.convertSRGBToLinear():ec);curP=k;pcBtns.forEach(b=>{const on=showPiece&&b.dataset.p===k;b.setAttribute('aria-pressed',on);if(on){const row=b.parentElement;if(row.scrollWidth>row.clientWidth)row.scrollTo({left:b.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:RM?'auto':'smooth'})}});return true}
       window.__applyPiece=applyPiece;
       let open=0,anim=0,showPiece=true;
-      const cb=document.getElementById('sp-cover'),ej=document.getElementById('sp-eject'),ins=document.getElementById('sp-insert');
+      const cb=document.getElementById('sp-cover'),ins=document.getElementById('sp-insert');
       function setCover(to,done){cancelAnimationFrame(anim);const a0=piv.rotation.x,a1=to?35*Math.PI/180:0,t0=performance.now(),Dur=RM?1:600;(function st(n){const k=Math.min(1,(n-t0)/Dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;piv.rotation.x=a0+(a1-a0)*e;if(k<1)anim=requestAnimationFrame(st);else if(done)done()})(t0);open=to;const nm=to?'커버 닫기':'커버 열기';cb.classList.toggle('open',!!to);cb.setAttribute('aria-label',nm);cb.title=nm}
-      function syncPc(){const a=(b,d)=>{b.setAttribute('aria-disabled',d);b.tabIndex=d?-1:0};a(ej,!showPiece);a(ins,showPiece)}
+      function syncPc(){const a=(b,d)=>{b.setAttribute('aria-disabled',d);b.tabIndex=d?-1:0};a(ins,showPiece)}
       function setPiece(on){if(showPiece===on)return;showPiece=on;pc.forEach(m=>m.visible=on);syncPc();pcBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===''?!on:(on&&b.dataset.p===curP)))}
       cb.addEventListener('click',()=>setCover(open?0:1));
-      ej.addEventListener('click',()=>setPiece(false));ins.addEventListener('click',()=>setPiece(true));syncPc();
+      ins.addEventListener('click',()=>setPiece(true));syncPc();
       let want='';
       async function choose(k){want=k;setPiece(true);const ok=await tex('img/ex/'+k+'_f.webp');if(!ok||want!==k)return;await applyPiece(k)}
       pcBtns.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p===''){setPiece(false);return}if(b.dataset.p===curP&&showPiece)return;choose(b.dataset.p)}));

@@ -1029,7 +1029,7 @@ body{min-height:100vh;display:flex;flex-direction:column}main{flex:1 0 auto}
 .spin-bar .spin-hint{grid-column:1/-1;justify-content:flex-start;margin:0}
 @media (max-width:760px){.spin-bar{grid-template-columns:1fr}.sp-right{justify-content:flex-start}}
 @media (max-width:600px){.spin-views{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-inline:-20px;padding:0 20px 2px}.spin-views::-webkit-scrollbar{display:none}.spin-views button{flex:none}.sp-left{gap:8px}.sp-sep{display:none}.sp-left,.sp-right{justify-content:center}}
-body.spin-fs .spin-views{position:fixed;top:12px;left:0;right:72px;max-width:none;z-index:1001;margin:0;padding:0 16px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+body.spin-fs .spin-views{position:fixed;top:12px;left:0;right:0;max-width:none;z-index:1001;margin:0;padding:0 72px;box-sizing:border-box;flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:none}body.spin-fs .spin-views::-webkit-scrollbar{display:none}body.spin-fs .spin-views{pointer-events:none}body.spin-fs .spin-views button{pointer-events:auto}@media (max-width:600px){body.spin-fs .spin-views{right:64px;padding:0 16px;justify-content:flex-start}}
 body.spin-fs .spin-bar{background:rgba(255,255,255,.92);max-width:none;grid-template-columns:auto auto;justify-content:center}
 @media (max-width:760px){body.spin-fs .spin-bar{grid-template-columns:1fr;justify-content:stretch}}
 body.spin-fs .spin-bar .spin-hint{display:none}

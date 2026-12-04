@@ -991,6 +991,8 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 .menu a[aria-current="page"]{color:#02c6cc;font-weight:700}
 @media (max-width:900px){.menu{justify-content:center;gap:12px;-webkit-mask-image:none;mask-image:none}}
 @media (max-width:600px){.menu{gap:0;justify-content:center}.menu a{padding-inline:8px!important}}
+@media (max-width:900px){.menu{justify-content:safe center}}
+@media (max-width:600px){.menu a:first-child{padding-left:0!important}.menu li:first-child a{padding-left:0!important}}
 @media (max-width:374px){.menu a{padding-inline:2px!important}}
 /* 글자 5단계 정리(48/24, 32/24, 20/18, 16/15, 14/13): 정해진 변수만 쓴다 */
 .menu a,.menu a[aria-current="page"]{font-size:var(--fs-sm)!important}

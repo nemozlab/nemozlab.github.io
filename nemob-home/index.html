@@ -654,6 +654,8 @@ h1,h2,h3,.hero h1{letter-spacing:normal}
  .pc-row .pc-txt{grid-column:1/-1}
  .pc-row .pc-m{grid-column:1/-1;grid-row:auto;max-width:200px;justify-self:center}
 }
+@media (max-width:600px){.skin-desc span,#skin .lead .ln{display:block}}
+@media (max-width:600px){main>.sec.spin:first-child,main>.sec.piece:first-child,main>.sec.ctrl:first-child,main>.sec.press:first-child,main>.sec.inq:first-child{padding-top:32px}}
 .skin-desc{text-wrap:balance;min-height:56px;margin-top:20px;margin-bottom:8px}
 @media (max-width:600px){.skin-view{align-items:start;row-gap:8px}.skin-view figure:first-child img{aspect-ratio:16/11;object-position:50% 70%}.skin-view figure:not(:first-child) img{aspect-ratio:auto;width:100%;height:auto}}
 .nw{white-space:nowrap}
@@ -1107,6 +1109,8 @@ body.spin-fs .spin-pieces::-webkit-scrollbar{display:none}
 @media (min-width:901px){body.spin-fs .spin-pieces{justify-content:center}}
 @media (max-width:900px){.spin-pieces{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:2px 20px}.spin-pieces::-webkit-scrollbar{display:none}}
 @media (max-width:600px){body:not(.spin-fs) .spin-views{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;overflow:visible;margin-inline:0;padding:0}body:not(.spin-fs) .spin-views button{padding:0 6px;flex:1 1 auto;height:40px}.sp-row{flex-wrap:nowrap;gap:6px}.sp-sep{display:none}.spin-bar .sp-row .sp-btn{min-width:38px!important;width:38px!important;height:40px!important;flex:none}.spin-bar .sp-row .sp-lbl{min-width:0!important;width:auto!important;padding:0 8px}.spin-bar .sp-row{gap:5px}body:not(.spin-fs) .spin-bar{padding-inline:0;display:flex!important;justify-content:space-between;flex-wrap:nowrap;gap:6px}body:not(.spin-fs) .spin-bar .sp-fsb{position:static;min-width:38px!important;width:38px!important;height:40px!important;flex:none}body:not(.spin-fs) .spin-bar .sp-row{justify-content:flex-start}}
+@media (max-width:900px){body.spin-fs .spin-views{right:0;padding:0 64px 0 12px;flex-wrap:wrap;overflow:visible;justify-content:center;gap:4px}body.spin-fs .spin-views button{padding:0 7px;height:38px;font-size:var(--fs-xs,13px);flex:none}body.spin-fs .spin-bar{display:flex!important;justify-content:center}body.spin-fs .spin-bar .sp-row{justify-content:center}body.spin-fs .spin-pieces{justify-content:safe center}}
+@media (max-width:380px){body.spin-fs .spin-views{padding:0 60px 0 8px;gap:3px}body.spin-fs .spin-views button{padding:0 5px}}
 @media (min-width:901px){body:not(.spin-fs) .spin-views,body:not(.spin-fs) .spin-pieces,body:not(.spin-fs) .spin-bar{width:720px;max-width:100%;margin-inline:auto;box-sizing:border-box}body:not(.spin-fs) .spin-views,body:not(.spin-fs) .spin-pieces{justify-content:space-between;gap:0}body:not(.spin-fs) .spin-bar{padding-inline:0;justify-content:flex-start}body:not(.spin-fs) .spin-bar .sp-row{justify-content:flex-start}}
 @media (max-width:600px){.pc-ex>.ex:last-child:nth-child(odd){grid-column:1/-1;justify-self:center}.pc-ex:has(.ex-tall)>.ex:nth-last-child(2){grid-column:1/-1;justify-self:center}}
 .ex-tall figcaption{max-width:calc(var(--mm)*54 + 40px);text-wrap:balance}
@@ -1201,7 +1205,7 @@ body.spin-fs .spin-pieces::-webkit-scrollbar{display:none}
           <div><h3>투명 뚜껑</h3><p>투명 뚜껑 너머로 피스 디자인이 보여, 책상 위에 두면 작은 오브제가 됩니다.</p></div>
           <div><h3>스마트폰 없이 재생</h3><p>한 번 내려받은 음악은 스마트폰이나 인터넷 연결 없이도 들을 수 있습니다.</p></div>
           <div><h3>앱과 함께 소장</h3><p>피스를 네모즈 앱에 등록하면 스마트폰에서도 같은 음악을 즐길 수 있습니다.</p></div>
-          <div><h3>바꿔 끼우는 스킨</h3><p>교체형 스킨으로 외관을 바꾸고, 키링처럼 가방에 걸어 다닐 수 있습니다.</p></div>
+          <div><h3>다양한 에디션</h3><p>취향에 맞춘 에디션으로 외관을 바꾸고, 키링처럼 가방에 걸어 다닐 수 있습니다.</p></div>
         </div>
       </div>
       <figure class="about-fig size-cmp">
@@ -1230,21 +1234,21 @@ body.spin-fs .spin-pieces::-webkit-scrollbar{display:none}
   <section class="sec" id="skin">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Skin</p>
-        <h2 class="h2">교체형 스킨</h2>
-        <p class="lead">스킨 양 끝을 본체 홈에 맞추면 단단히 고정됩니다. 같은 본체에 스킨만 바꿔 다른 플레이어로 만듭니다.</p>
+        <p class="eyebrow">Edition</p>
+        <h2 class="h2">다양한 에디션</h2>
+        <p class="lead"><span class="ln">취향에 맞춘 다양한 에디션으로</span> <span class="ln">출시할 예정입니다.</span></p>
       </div>
-      <div class="skin-tabs" role="tablist" aria-label="스킨 선택">
+      <div class="skin-tabs" role="tablist" aria-label="에디션 선택">
         <button type="button" role="tab" id="t-basic" aria-controls="sk-panel" tabindex="0" aria-selected="true" data-k="basic">기본</button>
         <button type="button" role="tab" id="t-pop" aria-controls="sk-panel" tabindex="-1" aria-selected="false" data-k="pop">팝아트</button>
         <button type="button" role="tab" id="t-najeon" aria-controls="sk-panel" tabindex="-1" aria-selected="false" data-k="najeon">나전칠기</button>
         <button type="button" role="tab" id="t-kids" aria-controls="sk-panel" tabindex="-1" aria-selected="false" data-k="kids">키즈</button>
       </div>
-      <p class="skin-desc" id="sk-d">밝은 회색의 기본 본체로, 어떤 피스와도 잘 어울립니다.</p>
+      <p class="skin-desc" id="sk-d"><span>흰색 기본 본체로,</span> <span>어떤 피스와도 잘 어울립니다.</span></p>
       <div class="skin-view" role="tabpanel" id="sk-panel" aria-labelledby="t-basic">
-        <figure><img loading="lazy" decoding="async" id="sk-h" src="img/ed_basic_h.webp" alt="기본 스킨 전체" width="900" height="900"><figcaption>전체</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" id="sk-f" src="img/ed_basic_f.webp" alt="기본 스킨 정면" width="900" height="900"><figcaption>정면</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" id="sk-b" src="img/ed_basic_b.webp" alt="기본 스킨 뒷면" width="900" height="900"><figcaption>뒷면</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" id="sk-h" src="img/ed_basic_h.webp" alt="기본 에디션 전체" width="900" height="900"><figcaption>전체</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" id="sk-f" src="img/ed_basic_f.webp" alt="기본 에디션 정면" width="900" height="900"><figcaption>정면</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" id="sk-b" src="img/ed_basic_b.webp" alt="기본 에디션 뒷면" width="900" height="900"><figcaption>뒷면</figcaption></figure>
       </div>
     </div>
   </section>
@@ -1461,18 +1465,18 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
 })();
 if(document.querySelector('.skin-tabs')){
 const SK={
-  basic:{n:'기본',d:'밝은 회색의 기본 본체로, 어떤 피스와도 잘 어울립니다.'},
-  pop:{n:'팝아트',d:'노랑과 빨강, 망점 패턴으로 만든 팝아트 스킨으로, 뒷면 가득 일러스트가 들어갑니다.'},
-  najeon:{n:'나전칠기',d:'검은 옻칠 위에 자개 산수와 학을 올린 나전칠기 스킨입니다.'},
-  kids:{n:'키즈',d:'구름과 꽃 장식, 밝은 색의 캐릭터 일러스트를 담은 키즈 스킨입니다.'}
+  basic:{n:'기본',d:'흰색 기본 본체로,\n어떤 피스와도 잘 어울립니다.'},
+  pop:{n:'팝아트',d:'노랑과 빨강 망점 팝아트 에디션,\n뒷면 가득 일러스트가 담깁니다.'},
+  najeon:{n:'나전칠기',d:'검은 옻칠 위에 자개 산수와\n학을 올린 나전칠기 에디션입니다.'},
+  kids:{n:'키즈',d:'구름과 꽃 장식, 밝은 색의\n캐릭터를 담은 키즈 에디션입니다.'}
 };
 const tabs=[...document.querySelectorAll('.skin-tabs button')],VN={h:'전체',f:'정면',b:'뒷면'},panel=document.getElementById('sk-panel');
 function pick(b){const k=b.dataset.k;
   tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});
   panel.setAttribute('aria-labelledby',b.id);panel.classList.add('swap');
-  ['h','f','b'].forEach(v=>{const im=document.getElementById('sk-'+v);im.src='img/ed_'+k+'_'+v+'.webp';im.alt=SK[k].n+' 스킨 '+VN[v]});
+  ['h','f','b'].forEach(v=>{const im=document.getElementById('sk-'+v);im.src='img/ed_'+k+'_'+v+'.webp';im.alt=SK[k].n+' 에디션 '+VN[v]});
   setTimeout(()=>panel.classList.remove('swap'),160);
-  document.getElementById('sk-d').textContent=SK[k].d;}
+  document.getElementById('sk-d').innerHTML=SK[k].d.split('\n').map(t=>'<span>'+t+'</span>').join(' ');}
 tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{
   let j=null;if(e.key==='ArrowRight')j=(i+1)%tabs.length;if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;if(e.key==='Home')j=0;if(e.key==='End')j=tabs.length-1;
   if(j!==null){e.preventDefault();tabs[j].focus();pick(tabs[j])}})});

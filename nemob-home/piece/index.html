@@ -994,6 +994,7 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 @media (max-width:600px){.menu{gap:0;justify-content:center}.menu a{padding-inline:8px!important}}
 @media (max-width:900px){.menu{justify-content:safe center}}
 @media (max-width:600px){.menu a:first-child{padding-left:0!important}.menu li:first-child a{padding-left:0!important}}
+@media (max-width:600px){.menu{justify-content:flex-start}.menu a{padding-inline:11px!important}.menu li:first-child a{padding-left:0!important}.menu li:last-child a{padding-right:20px!important}}
 @media (max-width:374px){.menu a{padding-inline:2px!important}}
 /* 글자 5단계 정리(48/24, 32/24, 20/18, 16/15, 14/13): 정해진 변수만 쓴다 */
 .menu a,.menu a[aria-current="page"]{font-size:var(--fs-sm)!important}
@@ -1404,7 +1405,7 @@ const tabs=[...document.querySelectorAll('.skin-tabs button')],VN={h:'전체',f:
 function pick(b){const k=b.dataset.k;
   tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});
   panel.setAttribute('aria-labelledby',b.id);panel.classList.add('swap');
-  ['h','f','b'].forEach(v=>{const im=document.getElementById('sk-'+v);im.src='img/ed_'+k+'_'+v+'.webp';im.alt=SK[k].n+' 에디션 '+VN[v]});
+  ['h','f','b'].forEach(v=>{const im=document.getElementById('sk-'+v);im.src='img/ed_'+k+'_'+v+'.webp'+(v==='f'?'?v=nopiece2':'');im.alt=SK[k].n+' 에디션 '+VN[v]});
   setTimeout(()=>panel.classList.remove('swap'),160);
   document.getElementById('sk-d').innerHTML=SK[k].d.split('\n').map(t=>'<span>'+t+'</span>').join(' ');}
 tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{

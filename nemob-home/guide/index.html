@@ -994,6 +994,7 @@ figure>figcaption,.ctl-views figcaption,.pc-row figcaption,.skin-view figcaption
 @media (max-width:600px){.menu{gap:0;justify-content:center}.menu a{padding-inline:8px!important}}
 @media (max-width:900px){.menu{justify-content:safe center}}
 @media (max-width:600px){.menu a:first-child{padding-left:0!important}.menu li:first-child a{padding-left:0!important}}
+@media (max-width:600px){.menu{justify-content:flex-start}.menu a{padding-inline:11px!important}.menu li:first-child a{padding-left:0!important}.menu li:last-child a{padding-right:20px!important}}
 @media (max-width:374px){.menu a{padding-inline:2px!important}}
 /* 글자 5단계 정리(48/24, 32/24, 20/18, 16/15, 14/13): 정해진 변수만 쓴다 */
 .menu a,.menu a[aria-current="page"]{font-size:var(--fs-sm)!important}
@@ -1206,7 +1207,6 @@ body.spin-fs .spin-pieces::-webkit-scrollbar{display:none}
           <li><i class="led orange" aria-hidden="true"></i><b>USB-C 충전 중</b><span>주황 켜짐</span><span class="snd-sp" aria-hidden="true"></span></li>
           <li><i class="led green" aria-hidden="true"></i><b>충전 완료</b><span>초록 켜짐</span><span class="snd-sp" aria-hidden="true"></span></li>
         </ul>
-        <p class="snd-note">상태가 겹치면 배터리 부족, Wi-Fi 설정, Wi-Fi 미연결, 내려받기 순으로 표시됩니다. 충전 중과 충전 완료는 불빛으로만 알려 줍니다.</p>
       </div>
       <div class="faq-grid">
         <div class="faq-col">
@@ -1441,7 +1441,7 @@ const tabs=[...document.querySelectorAll('.skin-tabs button')],VN={h:'전체',f:
 function pick(b){const k=b.dataset.k;
   tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});
   panel.setAttribute('aria-labelledby',b.id);panel.classList.add('swap');
-  ['h','f','b'].forEach(v=>{const im=document.getElementById('sk-'+v);im.src='img/ed_'+k+'_'+v+'.webp';im.alt=SK[k].n+' 에디션 '+VN[v]});
+  ['h','f','b'].forEach(v=>{const im=document.getElementById('sk-'+v);im.src='img/ed_'+k+'_'+v+'.webp'+(v==='f'?'?v=nopiece2':'');im.alt=SK[k].n+' 에디션 '+VN[v]});
   setTimeout(()=>panel.classList.remove('swap'),160);
   document.getElementById('sk-d').innerHTML=SK[k].d.split('\n').map(t=>'<span>'+t+'</span>').join(' ');}
 tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{

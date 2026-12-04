@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <base href="../">
 <title>언론 보도 | NEMOB</title>
-<meta name="description" content="NEMOB는 음악이 담긴 피스를 넣고 뚜껑을 닫으면 바로 재생되는 신용카드보다 작은 수집형 뮤직 플레이어입니다.">
+<meta name="description" content="NEMOB는 음악이 담긴 피스를 넣고 커버를 닫으면 바로 재생되는 신용카드보다 작은 수집형 뮤직 플레이어입니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEMOB">
 <meta property="og:url" content="https://nemob.shop/news/">
@@ -1343,7 +1343,7 @@ if(RM){film.removeAttribute('autoplay');rest()}syncUi();
       async function applyPiece(k){const [tf,tb]=await Promise.all([tex('img/ex/'+k+'_f.webp'),tex('img/ex/'+k+'_b.webp')]);if(!tf)return false;fm.map=tf;fm.needsUpdate=true;if(tb){bm.map=tb;bm.needsUpdate=true}const ec=edgeColor(tf);if(ec)bodyM.color.copy(THREE.sRGBEncoding===r.outputEncoding?ec.convertSRGBToLinear():ec);curP=k;pcBtns.forEach(b=>{const on=showPiece&&b.dataset.p===k;b.setAttribute('aria-pressed',on);if(on){const row=b.parentElement;if(row.scrollWidth>row.clientWidth)row.scrollTo({left:b.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:RM?'auto':'smooth'})}});return true}
       window.__applyPiece=applyPiece;
       let open=0,anim=0,showPiece=true;
-            const stepB=document.getElementById('sp-step'),ST=[['뚜껑 열기','M4 12h16v7H4zM6 12l2-8h8l2 8'],['피스 빼기','M12 5l7 8H5zM5 18h14'],['피스 넣기','M12 4v10M8 10l4 4 4-4M5 19h14'],['뚜껑 닫기','M4 8h16v11H4zM4 8l2-3h12l2 3']];
+            const stepB=document.getElementById('sp-step'),ST=[['커버 열기','M4 12h16v7H4zM6 12l2-8h8l2 8'],['피스 빼기','M12 5l7 8H5zM5 18h14'],['피스 넣기','M12 4v10M8 10l4 4 4-4M5 19h14'],['커버 닫기','M4 8h16v11H4zM4 8l2-3h12l2 3']];
       let step=0,pieceOut=0,slE=0,slAnim=0,frAnim=0,shiftC=0,frK=1;const EJ=62,CX=ctr.x,CZ=ctr.z;piv.updateMatrixWorld(true);const R0=holder.getWorldPosition(new THREE.Vector3()),HP0=holder.position.clone(),HR0=holder.rotation.x;
       function paintStep(){const t=ST[step];if(!stepB)return;stepB.querySelector('span').textContent=t[0];stepB.querySelector('path').setAttribute('d',t[1]);stepB.setAttribute('aria-label',t[0]);stepB.title=t[0]}
       function syncPc(){step=!open?0:(pieceOut?2:(step===3?3:1));paintStep()}
